@@ -26,6 +26,7 @@ This directory contains GitHub Actions workflows for building, testing, document
 - **Features**:
   - Rebuilds the site with `python Scripts/build-site.py`, verifies `docs/` is committed and up to date, and validates HTML/SEO/links/JSON-LD.
   - Deploys with the official `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` actions.
+  - After deployment, the `notify` job submits the main URLs to IndexNow (Bing, Yandex, Seznam, Naver); failures are non-blocking.
   - **One-time setup**: Settings → Pages → Build and deployment → Source: GitHub Actions.
 
 ### 4. Validate Workflows (`validate-workflows.yml`)

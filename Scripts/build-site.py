@@ -39,6 +39,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
+INDEXNOW_KEY_FILE = ROOT / "Scripts" / "indexnow-key.txt"
 
 REPO_URL = "https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"
 DEFAULT_BASE_URL = "https://evangwt.github.io/QuickLook.Plugin.SqliteViewer"
@@ -274,6 +275,14 @@ def read_version() -> str:
     except (ET.ParseError, OSError):
         pass
     return ""
+
+
+def read_indexnow_key() -> str:
+    try:
+        key = INDEXNOW_KEY_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+    return key if re.fullmatch(r"[A-Za-z0-9-]{8,128}", key) else ""
 
 
 def normalize_newlines(value: str) -> str:
@@ -1211,6 +1220,9 @@ def generate_site() -> tuple[dict[str, bytes], dict]:
     if not license_path.is_file():
         raise FileNotFoundError(f"Missing {license_path}")
     files["LICENSE.txt"] = normalize_newlines(license_path.read_text(encoding="utf-8")).encode("utf-8")
+    indexnow_key = read_indexnow_key()
+    if indexnow_key:
+        files[f"{indexnow_key}.txt"] = indexnow_key.encode("utf-8")
     image_exts = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
     img_dir = ROOT / "img"
     if img_dir.is_dir():

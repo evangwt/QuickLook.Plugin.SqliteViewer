@@ -44,6 +44,8 @@ python -m http.server 8000 --directory output/site-preview/site
 
 `docs/assets/` 中的样式、脚本、图标与 Open Graph 图是手工维护的静态资源，生成器会保留；`docs/` 下的 HTML、`sitemap.xml`、`robots.txt`、`llms.txt` 由生成器写入，不要直接编辑。首次启用 GitHub Pages 时，在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions；之后推送 `main` 会由 `.github/workflows/pages.yml` 校验 `docs/` 最新、运行 `Scripts/validate-site.py` 并部署。CI 的 `docs` 任务也会运行 `--check` 与站点校验。`robots.txt` 位于项目子路径，搜索引擎只会读取站点根目录的 `/robots.txt`，请将 `sitemap.xml` 提交到 Google Search Console 与 Bing Webmaster Tools。
 
+部署后 `pages.yml` 的 `notify` 任务会运行 `python Scripts/submit-indexnow.py`，通过 IndexNow 通知 Bing、Yandex、Seznam 与 Naver 重新抓取首页、中文、英文与开发指南；密钥文件位于 `Scripts/indexnow-key.txt`，站点根目录会自动生成同名验证文件。也可手动执行该脚本。
+
 ## 验收
 
 数据库测试新建临时库，检查文件识别、嵌入资源、目录、分页、筛选、排序、只读 SQL、取消和文件哈希。发布前还需在目标 QuickLook 版本中安装包，检查切换文件、缩放、主题、快捷键、复制、保存与取消 CSV，以及关闭预览后能否释放文件。

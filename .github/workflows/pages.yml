@@ -24,6 +24,9 @@ on:
       - 'img/**'
       - 'Scripts/build-site.py'
       - 'Scripts/requirements-site.txt'
+      - 'Scripts/validate-site.py'
+      - 'Scripts/indexnow-key.txt'
+      - 'Scripts/submit-indexnow.py'
       - 'docs/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -82,3 +85,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Submit URLs to IndexNow
+        continue-on-error: true
+        run: python3 Scripts/submit-indexnow.py

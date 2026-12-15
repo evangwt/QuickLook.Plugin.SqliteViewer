@@ -326,6 +326,11 @@ check(home_desc and home_desc in llms, "llms summary should use the complete hom
 check("…" not in llms.split("## Documentation")[0], "llms summary should not end with ellipsis")
 check((DOCS / ".nojekyll").is_file() and (DOCS / ".nojekyll").stat().st_size == 0, ".nojekyll")
 check((DOCS / "LICENSE.txt").read_text(encoding="utf-8").startswith("MIT License"), "LICENSE.txt")
+key_path = ROOT / "Scripts" / "indexnow-key.txt"
+if key_path.is_file():
+    indexnow_key = key_path.read_text(encoding="utf-8").strip()
+    key_doc = DOCS / f"{indexnow_key}.txt"
+    check(key_doc.is_file() and key_doc.read_text(encoding="utf-8").strip() == indexnow_key, "IndexNow key file")
 for name in ("viewer-light.png", "viewer-dark.png"):
     check((DOCS / "assets/img" / name).read_bytes() == (ROOT / "img" / name).read_bytes(), f"img copy {name}")
 

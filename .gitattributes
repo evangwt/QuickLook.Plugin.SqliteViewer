@@ -9,6 +9,8 @@ LICENSE.txt text eol=lf
 Scripts/build-site.py text eol=lf
 Scripts/validate-site.py text eol=lf
 Scripts/requirements-site.txt text eol=lf
+Scripts/indexnow-key.txt text eol=lf
+Scripts/submit-indexnow.py text eol=lf
 docs/** text eol=lf
 .github/workflows/pages.yml text eol=lf
 
