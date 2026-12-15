@@ -65,3 +65,23 @@ jobs:
         path: dist/*.qlplugin
         if-no-files-found: error
         retention-days: 14
+
+  docs:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: Scripts/requirements-site.txt
+
+    - name: Install site dependencies
+      run: python -m pip install -r Scripts/requirements-site.txt
+
+    - name: Check GitHub Pages site is up to date
+      run: python Scripts/build-site.py --check
