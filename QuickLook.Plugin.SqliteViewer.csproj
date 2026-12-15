@@ -1,140 +1,39 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-        <OutputType>Library</OutputType>
-        <TargetFramework>net462</TargetFramework>
-        <RootNamespace>QuickLook.Plugin.SqliteViewer</RootNamespace>
-        <AssemblyName>QuickLook.Plugin.SqliteViewer</AssemblyName>
-	    <Platforms>AnyCPU;x64</Platforms>
-	    <UseWPF>true</UseWPF>
-	    <UseWindowsForms>true</UseWindowsForms>
-        <LangVersion>latest</LangVersion>
-	    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-	    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-	    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
-	    <DebugType>full</DebugType>
-	    <CodeAnalysisRuleSet Condition="Exists('MinimumRecommendedRules.ruleset')">MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-        <!-- 手动维护的插件版本号，用于打包文件名 -->
-        <PluginVersion>0.2.0</PluginVersion>
-        <UseGitTagVersion>true</UseGitTagVersion>
-    </PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Platforms>AnyCPU;x64</Platforms>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>0.6.0</Version>
+    <DefaultItemExcludes>$(DefaultItemExcludes);QuickLook.Common\**;tests\**;output\**;dist\**;Build\**</DefaultItemExcludes>
+  </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
-        <Optimize>false</Optimize>
-        <OutputPath>bin\Debug\</OutputPath>
-        <DefineConstants>DEBUG;TRACE</DefineConstants>
-    </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="GitVersion.cs" />
+    <Compile Include="GitVersion.cs" />
+    <None Remove="QuickLook.Plugin.Metadata.config" />
+    <None Include="QuickLook.Plugin.Metadata.config" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="static\index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="static\css\app.css" LogicalName="css/app.css" />
+    <EmbeddedResource Include="static\js\app.js" LogicalName="js/app.js" />
+    <EmbeddedResource Include="static\js\completion.js" LogicalName="js/completion.js" />
+    <EmbeddedResource Include="static\js\assistant.js" LogicalName="js/assistant.js" />
+    <EmbeddedResource Include="static\js\session.js" LogicalName="js/session.js" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3240.44" PrivateAssets="all" />
+    <ProjectReference Include="QuickLook.Common\QuickLook.Common.csproj" AdditionalProperties="SolutionDir=$(MSBuildProjectDirectory)\" />
+  </ItemGroup>
 
-    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-        <Optimize>true</Optimize>
-        <OutputPath>bin\Release\</OutputPath>
-        <DefineConstants>TRACE</DefineConstants>
-    </PropertyGroup>
-
-    <Target Name="CalcPluginVersion" BeforeTargets="PrepareForBuild" Condition="'$(UseGitTagVersion)' == 'true'">
-        <Exec Command="git describe --tags --always" IgnoreExitCode="true" StandardOutputImportance="Low">
-            <Output TaskParameter="ConsoleOutput" PropertyName="GitTagRaw" />
-        </Exec>
-        <PropertyGroup>
-            <GitTag>$(GitTagRaw.Replace('\n','').Replace('\r',''))</GitTag>
-            <PluginVersion Condition="'$(GitTag)' != '' and '$(PluginVersion)' == '0.2.0'">$(GitTag)</PluginVersion>
-        </PropertyGroup>
-    </Target>
-
-    <!-- 排除 QuickLook.Common 子目录中的源文件，避免与项目引用产生重复编译 -->
-    <ItemGroup>
-        <Compile Remove="QuickLook.Common\**" />
-        <EmbeddedResource Remove="QuickLook.Common\**" />
-        <None Remove="QuickLook.Common\**" />
-        <Page Remove="QuickLook.Common\**" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Content Include="static\\index.html">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="static\\tmpl_index.html">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="static\\styles.css">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="static\\scripts.js">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="static\\vue2.js">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-    </ItemGroup>
-
-    <ItemGroup>
-        <None Include="QuickLook.Plugin.Metadata.Base.config" />
-        <None Include="QuickLook.Plugin.Metadata.config">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </None>
-    </ItemGroup>
-
-    <ItemGroup>
-      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-      <PackageReference Include="System.Data.SQLite" Version="1.0.119" />
-      <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3240.44">
-        <PrivateAssets>all</PrivateAssets>
-      </PackageReference>
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="QuickLook.Common\\QuickLook.Common.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <None Update="script.js">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
-      <None Update="static\\scripts.js">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
-      <None Update="static\\vue2.js">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
-    </ItemGroup>
-
-    <!-- Release 构建后自动打包为 .qlplugin -->
-    <Target Name="CreateQlPlugin" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-        <PropertyGroup>
-            <PackageRoot>$(OutputPath)PackageRoot</PackageRoot>
-            <PluginFolder>$(PackageRoot)\\$(AssemblyName)</PluginFolder>
-            <DistDir>$(MSBuildProjectDirectory)\\dist</DistDir>
-            <PackageFile>$(DistDir)\\$(AssemblyName)-$(PluginVersion).qlplugin</PackageFile>
-        </PropertyGroup>
-
-        <!-- 清理并创建目录 -->
-        <RemoveDir Directories="$(PluginFolder)" />
-        <MakeDir Directories="$(PluginFolder)" />
-
-        <!-- 收集 static 资源 -->
-        <ItemGroup>
-            <PluginStatic Include="$(MSBuildProjectDirectory)\\static\\**\\*.*" />
-        </ItemGroup>
-        <Copy SourceFiles="@(PluginStatic)" DestinationFolder="$(PluginFolder)\\static\\%(RecursiveDir)" SkipUnchangedFiles="true" />
-
-        <!-- 复制主 DLL 和配置 -->
-        <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginFolder)" />
-        <Copy SourceFiles="$(MSBuildProjectDirectory)\\QuickLook.Plugin.Metadata.config" DestinationFolder="$(PluginFolder)" />
-        <Copy SourceFiles="$(MSBuildProjectDirectory)\\QuickLook.Plugin.Metadata.Base.config" DestinationFolder="$(PluginFolder)" Condition="Exists('$(MSBuildProjectDirectory)\\QuickLook.Plugin.Metadata.Base.config')" />
-        <Copy SourceFiles="$(OutputPath)$(AssemblyName).pdb" DestinationFolder="$(PluginFolder)" Condition="Exists('$(OutputPath)$(AssemblyName).pdb')" />
-
-        <!-- 复制依赖 dll (排除宿主提供的 QuickLook.Common.dll) -->
-        <ItemGroup>
-            <DependencyDlls Include="$(OutputPath)*.dll" Exclude="$(OutputPath)$(AssemblyName).dll;$(OutputPath)QuickLook.Common.dll" />
-        </ItemGroup>
-        <Copy SourceFiles="@(DependencyDlls)" DestinationFolder="$(PluginFolder)" />
-
-        <!-- 输出目录 -->
-        <MakeDir Directories="$(DistDir)" />
-
-        <!-- 仅压缩插件主目录（而非整个 PackageRoot） -->
-        <Exec Command="powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -Command &quot;Add-Type -AssemblyName System.IO.Compression.FileSystem; if (Test-Path '$(PackageFile)') { Remove-Item '$(PackageFile)' -Force }; $zip = Join-Path '$(PackageRoot)' 'archive.zip'; if (Test-Path $zip) { Remove-Item $zip -Force }; [IO.Compression.ZipFile]::CreateFromDirectory('$(PluginFolder)', $zip); Move-Item $zip '$(PackageFile)' -Force;&quot;" />
-
-        <Message Text="Created package: $(PackageFile)" Importance="High" />
-    </Target>
+  <Target Name="GeneratePluginVersion" BeforeTargets="PrepareForBuild">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Scripts\update-version.ps1&quot;" />
+  </Target>
+  <Target Name="CreateQlPlugin" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Scripts\pack-zip.ps1&quot; -Source &quot;$(TargetDir).&quot;" />
+  </Target>
 </Project>

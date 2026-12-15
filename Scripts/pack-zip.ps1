@@ -1,33 +1,32 @@
-$parentDir = Split-Path $PSScriptRoot -Parent
-$qlpluginPath = Join-Path $parentDir "QuickLook.Plugin.SqliteViewer.qlplugin"
-$binReleasePath = Join-Path $parentDir "bin\Release\"
+param([string]$Source = (Join-Path $PSScriptRoot '..\bin\Release'))
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$root = Split-Path $PSScriptRoot -Parent
+$metadata = [xml](Get-Content -Raw -LiteralPath (Join-Path $Source 'QuickLook.Plugin.Metadata.config'))
+$version = $metadata.Metadata.Version.TrimStart('v')
+$name = 'QuickLook.Plugin.SqliteViewer'
+$assembly = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $Source "$name.dll"))
+if ($assembly.Version.ToString(3) -ne $version) { throw 'Assembly and metadata versions differ.' }
 
-# Clean up any existing plugin file
-Remove-Item $qlpluginPath -ErrorAction SilentlyContinue
-
-# Check if bin\Release directory exists
-if (-not (Test-Path $binReleasePath)) {
-    Write-Error "❌ Build output directory not found: $binReleasePath"
-    Write-Host "Make sure to run this script after a successful Release build."
-    exit 1
+$files = @(
+    "$name.dll", 'QuickLook.Plugin.Metadata.config', 'Newtonsoft.Json.dll',
+    'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.Wpf.dll',
+    'System.Data.SQLite.dll', 'x64/SQLite.Interop.dll', 'x86/SQLite.Interop.dll',
+    'runtimes/win-x64/native/WebView2Loader.dll', 'runtimes/win-x86/native/WebView2Loader.dll'
+)
+$dist = New-Item -ItemType Directory -Path (Join-Path $root 'dist') -Force
+$package = Join-Path $dist.FullName "$name-$version.qlplugin"
+$temp = Join-Path $dist.FullName ([IO.Path]::GetRandomFileName())
+try {
+    $zip = [IO.Compression.ZipFile]::Open($temp, 'Create')
+    try {
+        foreach ($file in $files) {
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $Source $file), $file)
+        }
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, (Join-Path $root 'LICENSE.txt'), 'LICENSE.txt')
+    } finally { $zip.Dispose() }
+    Move-Item -LiteralPath $temp -Destination $package -Force
+    Write-Host "Created $package"
+} finally {
+    if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp }
 }
-
-# Get files from bin\Release excluding debug files
-$files = Get-ChildItem -Path $binReleasePath -Exclude *.pdb,*.xml
-if ($files.Count -eq 0) {
-    Write-Error "❌ No files found in build output directory: $binReleasePath"
-    exit 1
-}
-
-Write-Host "✅ Found $($files.Count) files to package:"
-$files | ForEach-Object { Write-Host "  - $($_.Name)" }
-
-# Create the zip package
-$zipPath = Join-Path $parentDir "QuickLook.Plugin.SqliteViewer.zip"
-Compress-Archive $files $zipPath -Force
-
-# Rename to .qlplugin
-Move-Item $zipPath $qlpluginPath
-
-Write-Host "✅ Successfully created plugin package: QuickLook.Plugin.SqliteViewer.qlplugin"
-Write-Host "   File size: $([math]::Round((Get-Item $qlpluginPath).Length / 1KB, 1)) KB"

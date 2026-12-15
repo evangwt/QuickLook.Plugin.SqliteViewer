@@ -331,3 +331,7 @@ ASALocalRun/
 /*.qlplugin
 /GitVersion.cs
 /QuickLook.Plugin.Metadata.config
+
+/dist/
+/output/
+/.playwright-cli/
