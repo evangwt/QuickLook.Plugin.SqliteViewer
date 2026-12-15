@@ -59,8 +59,12 @@
 
   function setInert() {
     if (!sidebar) return;
-    if (mobileQuery.matches) sidebar.inert = !navOpen;
-    else sidebar.inert = false;
+    const mobile = mobileQuery.matches;
+    sidebar.inert = mobile && !navOpen;
+    const main = document.getElementById('main');
+    const footer = document.querySelector('.site-footer');
+    if (main) main.inert = mobile && navOpen;
+    if (footer) footer.inert = mobile && navOpen;
   }
 
   function openNav() {
@@ -85,12 +89,32 @@
     if (returnFocus && menuButton) menuButton.focus();
   }
 
+  function trapNavFocus(event) {
+    if (!navOpen || event.key !== 'Tab' || !sidebar) return;
+    const focusable = Array.prototype.slice.call(sidebar.querySelectorAll('a[href], button:not([disabled])'))
+      .filter(function (el) { return el.getClientRects().length > 0; });
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!sidebar.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   if (menuButton && sidebar) {
     menuButton.addEventListener('click', function () { navOpen ? closeNav(true) : openNav(); });
     if (closeButton) closeButton.addEventListener('click', function () { closeNav(true); });
     if (backdrop) backdrop.addEventListener('click', function () { closeNav(true); });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && navOpen) { closeNav(true); }
+      trapNavFocus(event);
     });
     sidebar.addEventListener('click', function (event) {
       if (navOpen && event.target.closest('a')) closeNav(false);
@@ -127,6 +151,7 @@
   }
   document.querySelectorAll('.prose pre').forEach(function (pre) {
     if (pre.querySelector('.copy-btn')) return;
+    if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
     const code = pre.querySelector('code') || pre;
     const button = document.createElement('button');
     button.type = 'button';

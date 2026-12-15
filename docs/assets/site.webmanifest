@@ -1,7 +1,7 @@
 {
   "name": "QuickLook.Plugin.SqliteViewer",
   "short_name": "SQLite Viewer",
-  "description": "QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。",
+  "description": "QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。",
   "lang": "zh-CN",
   "start_url": "/QuickLook.Plugin.SqliteViewer/",
   "scope": "/QuickLook.Plugin.SqliteViewer/",

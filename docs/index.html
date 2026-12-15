@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件</title>
-  <meta name="description" content="QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。">
+  <meta name="description" content="QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。">
   <meta name="keywords" content="SQLite, QuickLook, QuickLook 插件, SQLite 预览, SQLite 查看器, 数据库预览, 只读 SQL, CSV 导出, 会话恢复, AI 助手, Windows, WebView2, WPF">
   <meta name="author" content="evangwt">
   <meta name="generator" content="Scripts/build-site.py">
@@ -13,12 +13,11 @@
   <script>(function(){try{var m=localStorage.getItem('ql-site-theme')||'auto';if(m!=='auto'&&m!=='light'&&m!=='dark')m='auto';var d=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themeMode=m;}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.themeMode='auto';}})();</script>
   <link rel="canonical" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/">
   <link rel="alternate" hreflang="zh-CN" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/">
-  <link rel="alternate" hreflang="en" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/">
   <link rel="alternate" hreflang="x-default" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QuickLook.Plugin.SqliteViewer">
   <meta property="og:title" content="QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件">
-  <meta property="og:description" content="QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。">
+  <meta property="og:description" content="QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。">
   <meta property="og:url" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
@@ -29,7 +28,7 @@
   <meta property="og:image:alt" content="QuickLook.Plugin.SqliteViewer 界面预览">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件">
-  <meta name="twitter:description" content="QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。">
+  <meta name="twitter:description" content="QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。">
   <meta name="twitter:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
   <meta name="twitter:image:alt" content="QuickLook.Plugin.SqliteViewer 界面预览">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -41,7 +40,8 @@
   <link rel="sitemap" type="application/xml" href="/QuickLook.Plugin.SqliteViewer/sitemap.xml">
   <link rel="alternate" type="text/plain" href="/QuickLook.Plugin.SqliteViewer/llms.txt" title="LLMs documentation">
   <link rel="stylesheet" href="/QuickLook.Plugin.SqliteViewer/assets/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"sameAs":["https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"]},{"@type":"WebPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","inLanguage":"zh-CN","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"breadcrumb":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png"}},{"@type":"SoftwareApplication","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#software","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"File Viewer","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"QuickLook 4.0 or later; .NET Framework 4.6.2 or later; Microsoft Edge WebView2 Runtime","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","installUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"featureList":["Read-only SQLite browsing","Schema viewer","Read-only SELECT and WITH queries","Local SQL completion","CSV export with formula protection","DPAPI-encrypted session recovery","Optional local or cloud AI assistant"],"softwareVersion":"0.6.0","screenshot":["https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png","https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png"]},{"@type":"FAQPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#faq","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"常见问题与排查","inLanguage":"zh-CN","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"mainEntity":[{"@type":"Question","name":"为什么按空格没有预览？","acceptedAnswer":{"@type":"Answer","text":"确认扩展名是 .db、.db3、.sqlite 或 .sqlite3，且前 16 字节为 SQLite format 3\\0；空文件、加密 SQLite 文件（如 SQLCipher）和仅修改扩展名的文件不会进入预览。若提示缺少 WebView2 运行时，安装后重新打开文件。详见 完整 FAQ。"}},{"@type":"Question","name":"为什么 SQL 被拒绝？","acceptedAnswer":{"@type":"Answer","text":"只支持一条只读 SELECT 或 WITH 查询；写操作、DDL、PRAGMA 语句、ATTACH、load_extension 和多条语句都会被拒绝。详见 完整 FAQ。"}},{"@type":"Question","name":"查询超时或结果过大怎么办？","acceptedAnswer":{"@type":"Answer","text":"单次读取限时 12 秒，SQL 结果最多 1,000 行、24,000 单元格，结果文本总量上限 2 Mi 个 UTF-16 代码单元；缩小查询范围、减少字段或每页行数后重试。详见 完整 FAQ。"}},{"@type":"Question","name":"会话为什么没有恢复？","acceptedAnswer":{"@type":"Answer","text":"会话按数据库完整路径哈希保存，移动或重命名文件后不会恢复；被“关闭并清除”停用后，可在“会话”中重新勾选“自动恢复上次会话”并点击“开启恢复”。恢复不会自动执行 SQL 或请求模型。详见 完整 FAQ。"}}]},{"@type":"BreadcrumbList","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/"}]}]}</script>
+  <noscript><style>.menu-toggle,.sidebar-close{display:none!important}.top-nav{display:none!important}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","description":"QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer","logo":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/icon-512.png","width":512,"height":512}},"sameAs":["https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"]},{"@type":"WebPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件","description":"QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。","inLanguage":"zh-CN","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png"}},{"@type":"SoftwareApplication","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#software","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","description":"QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"File Viewer","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"QuickLook 4.0 or later; .NET Framework 4.6.2 or later; Microsoft Edge WebView2 Runtime","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","installUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer","logo":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/icon-512.png","width":512,"height":512}},"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer","logo":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/icon-512.png","width":512,"height":512}},"inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"featureList":["Read-only SQLite browsing","Schema viewer","Read-only SELECT and WITH queries","Local SQL completion","CSV export with formula protection","DPAPI-encrypted session recovery","Optional local or cloud AI assistant"],"softwareVersion":"0.6.0","screenshot":["https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png","https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png"]},{"@type":"FAQPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#faq","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"常见问题（精选）","inLanguage":"zh-CN","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"mainEntity":[{"@type":"Question","name":"为什么按空格没有预览？","acceptedAnswer":{"@type":"Answer","text":"确认扩展名是 .db、.db3、.sqlite 或 .sqlite3，且前 16 字节为 SQLite format 3\\0；空文件、加密 SQLite 文件（如 SQLCipher）和仅修改扩展名的文件不会进入预览。若提示缺少 WebView2 运行时，安装后重新打开文件。详见 完整 FAQ。"}},{"@type":"Question","name":"为什么 SQL 被拒绝？","acceptedAnswer":{"@type":"Answer","text":"只支持一条只读 SELECT 或 WITH 查询；写操作、DDL、PRAGMA 语句、ATTACH、load_extension 和多条语句都会被拒绝。详见 完整 FAQ。"}},{"@type":"Question","name":"查询超时或结果过大怎么办？","acceptedAnswer":{"@type":"Answer","text":"单次读取限时 12 秒，SQL 结果最多 1,000 行、24,000 单元格，结果文本总量上限 2 Mi 个 UTF-16 代码单元；缩小查询范围、减少字段或每页行数后重试。详见 完整 FAQ。"}},{"@type":"Question","name":"会话为什么没有恢复？","acceptedAnswer":{"@type":"Answer","text":"会话按数据库完整路径哈希保存，移动或重命名文件后不会恢复；被“关闭并清除”停用后，可在“会话”中重新勾选“自动恢复上次会话”并点击“开启恢复”。恢复不会自动执行 SQL 或请求模型。详见 完整 FAQ。"}}]}]}</script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -121,11 +121,11 @@
       <article class="prose">
 <h1 id="quicklookpluginsqliteviewer">QuickLook.Plugin.SqliteViewer</h1>
 <p><strong>QuickLook SQLite 数据库只读预览插件（Windows）</strong></p>
-<p><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a>
-<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/release-GitHub%20Releases-blue.svg" alt="Releases" loading="lazy" decoding="async"></a>
-<a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" loading="lazy" decoding="async"></a>
-<a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg" alt="Docs" loading="lazy" decoding="async"></a>
-<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/downloads/evangwt/QuickLook.Plugin.SqliteViewer/total" alt="Downloads" loading="lazy" decoding="async"></a></p>
+<p><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="eager" decoding="async"></a>
+<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/release-GitHub%20Releases-blue.svg" alt="Releases" loading="eager" decoding="async"></a>
+<a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" loading="eager" decoding="async"></a>
+<a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg" alt="Docs" loading="eager" decoding="async"></a>
+<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/downloads/evangwt/QuickLook.Plugin.SqliteViewer/total" alt="Downloads" loading="eager" decoding="async"></a></p>
 <p>QuickLook.Plugin.SqliteViewer 是一款面向 Windows 的 QuickLook SQLite 插件，在资源管理器中按空格即可完成 SQLite 预览，无需安装单独的 SQLite 查看器或命令行工具。它以只读方式打开数据库，可浏览表和视图、筛选与排序记录、查看结构、运行只读 SQL 并导出 CSV；支持会话恢复、本地 SQL 自动提示，以及可选的 AI 助手（本机或云端模型生成 SQL）。</p>
 <p><a href="/QuickLook.Plugin.SqliteViewer/zh/">中文完整手册</a> · <a href="/QuickLook.Plugin.SqliteViewer/en/">English guide</a> · <a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer">在线文档（GitHub Pages）</a> · <a href="/QuickLook.Plugin.SqliteViewer/dev/">构建与验证</a> · <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a></p>
 <p><strong>目录</strong></p>
@@ -134,26 +134,26 @@
 <li><strong>使用</strong>：<a href="#%E5%BF%AB%E6%8D%B7%E9%94%AE%E9%80%9F%E8%A7%88">快捷键速览</a> · <a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%B2%BE%E9%80%89">常见问题（精选）</a></li>
 <li><strong>参考</strong>：<a href="#%E6%96%87%E6%A1%A3%E5%AF%BC%E8%88%AA">文档导航</a> · <a href="#%E5%8F%8D%E9%A6%88%E4%B8%8E%E8%B4%A1%E7%8C%AE">反馈与贡献</a> · <a href="#english">English</a> · <a href="#%E8%AE%B8%E5%8F%AF%E8%AF%81%E4%B8%8E%E8%87%B4%E8%B0%A2">许可证与致谢</a></li>
 </ul>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>浅色主题</th>
-<th>深色主题</th>
+<th scope="col">浅色主题</th>
+<th scope="col">深色主题</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png" alt="QuickLook SQLite 插件浅色界面：在 Windows 中只读预览 books 表、视图列表、筛选工具栏与分页" loading="lazy" decoding="async"></td>
-<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png" alt="QuickLook SQLite 插件深色界面：只读查看 SQLite 表数据、筛选与导出 CSV" loading="lazy" decoding="async"></td>
+<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png" alt="QuickLook SQLite 插件浅色界面：在 Windows 中只读预览 books 表、视图列表、筛选工具栏与分页" loading="eager" decoding="async" fetchpriority="high" width="1120" height="720"></td>
+<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png" alt="QuickLook SQLite 插件深色界面：只读查看 SQLite 表数据、筛选与导出 CSV" loading="eager" decoding="async" fetchpriority="high" width="900" height="590"></td>
 </tr>
 </tbody>
 </table>
 </div><h2 id="项目速览">项目速览</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>项目</th>
-<th>说明</th>
+<th scope="col">项目</th>
+<th scope="col">说明</th>
 </tr>
 </thead>
 <tbody>
@@ -229,11 +229,11 @@
 <p><strong>文件识别</strong>：仅当扩展名匹配且前 16 字节为 <code>SQLite format 3\0</code> 时才会进入预览；空文件、加密 SQLite 文件（如 SQLCipher）和仅修改扩展名的文件不受支持。</p>
 </blockquote>
 <h2 id="快捷键速览">快捷键速览</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>快捷键</th>
-<th>操作</th>
+<th scope="col">快捷键</th>
+<th scope="col">操作</th>
 </tr>
 </thead>
 <tbody>
@@ -295,13 +295,13 @@
 <h3 id="会话为什么没有恢复">会话为什么没有恢复？</h3>
 <p>会话按数据库完整路径哈希保存，移动或重命名文件后不会恢复；被“关闭并清除”停用后，可在“会话”中重新勾选“自动恢复上次会话”并点击“开启恢复”。恢复不会自动执行 SQL 或请求模型。详见 <a href="/QuickLook.Plugin.SqliteViewer/zh/#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98faq%E4%B8%8E%E6%8E%92%E6%9F%A5">完整 FAQ</a>。</p>
 <h2 id="文档导航">文档导航</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr>
-<th>文档</th>
-<th>仓库链接</th>
-<th>在线文档（GitHub Pages）</th>
-<th>内容</th>
+<th scope="col">文档</th>
+<th scope="col">仓库链接</th>
+<th scope="col">在线文档（GitHub Pages）</th>
+<th scope="col">内容</th>
 </tr>
 </thead>
 <tbody>
@@ -375,7 +375,7 @@
         <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a>
         <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT 许可证</a>
       </nav>
-      <p class="footer-meta">MIT License · Copyright (c) 2018 Paddy Xu · 版本 0.6.0 · 基于仓库 README 生成</p>
+      <p class="footer-meta">MIT License · Copyright (c) 2018 Paddy Xu · 版本 0.6.0 · 基于仓库文档生成</p>
     </div>
   </footer>
   <script src="/QuickLook.Plugin.SqliteViewer/assets/site.js" defer></script>

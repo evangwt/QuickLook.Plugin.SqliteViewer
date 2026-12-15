@@ -27,6 +27,7 @@ import html
 import json
 import re
 import shutil
+import struct
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -57,6 +58,7 @@ def configure(base_url: str) -> None:
     OG_IMAGE = absolute_url("/assets/og-image.png")
 
 THEME_STORAGE_KEY = "ql-site-theme"
+SITE_UPDATED = "2026-12-15"
 
 FILE_ROUTES = {
     "README.md": "/",
@@ -99,10 +101,10 @@ UI = {
         "theme_toggle": "切换主题",
         "brand_aria": "QuickLook.Plugin.SqliteViewer 首页",
         "footer_tagline": "在 QuickLook 中只读预览 SQLite 数据库",
-        "footer_generated": "基于仓库 README 生成",
+        "footer_generated": "基于仓库文档生成",
         "version": "版本",
         "not_found_title": "页面未找到",
-        "not_found_text": "你访问的页面不存在或已被移动。可以返回首页，或查看中文文档、English 指南和开发指南。",
+        "not_found_text": "你访问的页面不存在或已被移动。The page you requested does not exist or has moved. 可以返回首页，或查看中文文档、English 指南和开发指南。",
         "back_home": "返回首页",
     },
     "en": {
@@ -127,7 +129,7 @@ UI = {
         "theme_toggle": "Toggle theme",
         "brand_aria": "QuickLook.Plugin.SqliteViewer home",
         "footer_tagline": "Read-only SQLite viewer for QuickLook on Windows",
-        "footer_generated": "Generated from the repository READMEs",
+        "footer_generated": "Generated from the repository documentation",
         "version": "Version",
         "not_found_title": "Page not found",
         "not_found_text": "The page you requested does not exist or has moved. Return to the home page, or open the Chinese guide, English guide and developer guide.",
@@ -145,15 +147,16 @@ PAGES = [
         "ui_lang": "zh",
         "title": "QuickLook.Plugin.SqliteViewer — QuickLook SQLite 只读预览插件",
         "fallback_description": "在 QuickLook 中只读预览 SQLite 数据库：浏览表和视图、筛选与排序记录、查看结构、运行只读 SQL，支持自动提示、CSV 导出、会话恢复，以及可选的 AI 助手（本机或云端模型）。",
-        "description": "QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。",
+        "description": "QuickLook SQLite 插件：在 Windows 资源管理器中按空格只读预览 SQLite 数据库，支持表与视图浏览、筛选排序、结构查看、只读 SQL、CSV 导出、会话恢复与可选 AI 助手。",
         "keywords": "SQLite, QuickLook, QuickLook 插件, SQLite 预览, SQLite 查看器, 数据库预览, 只读 SQL, CSV 导出, 会话恢复, AI 助手, Windows, WebView2, WPF",
         "og_locale": "zh_CN",
         "og_locale_alternates": ["en_US"],
         "og_type": "website",
         "og_image_alt": "QuickLook.Plugin.SqliteViewer 界面预览",
-        "alternates": [("zh-CN", "/"), ("en", "/en/"), ("x-default", "/")],
+        "alternates": [("zh-CN", "/"), ("x-default", "/")],
         "breadcrumbs": [("首页", "/")],
         "kicker": "项目首页",
+        "faq_name": "常见问题（精选）",
     },
     {
         "key": "zh",
@@ -164,7 +167,7 @@ PAGES = [
         "ui_lang": "zh",
         "title": "QuickLook.Plugin.SqliteViewer 中文文档 — SQLite 只读预览插件",
         "fallback_description": "QuickLook.Plugin.SqliteViewer 中文完整说明：系统要求、安装、使用与快捷键、会话恢复、AI 助手、只读与隐私安全、预览限制、数据保存位置、常见问题与构建验证。",
-        "description": "QuickLook.Plugin.SqliteViewer 中文完整手册：涵盖系统要求、安装步骤、快捷键、表与视图浏览、只读 SQL 与自动提示、CSV 导出、会话恢复、AI 助手、只读与隐私安全、预览限制、数据保存位置、常见问题排查及构建验证。",
+        "description": "QuickLook SQLite Viewer 中文手册：安装、快捷键、表与视图浏览、筛选排序、只读 SQL 与自动提示、CSV 导出、会话恢复、AI 助手、隐私安全、预览限制与常见问题排查。",
         "keywords": "SQLite, QuickLook, QuickLook 插件, SQLite 预览, SQLite 查看器, 数据库预览, 只读 SQL, CSV 导出, 会话恢复, AI 助手, Windows, WebView2, WPF",
         "og_locale": "zh_CN",
         "og_locale_alternates": ["en_US"],
@@ -173,6 +176,7 @@ PAGES = [
         "alternates": [("zh-CN", "/zh/"), ("en", "/en/"), ("x-default", "/zh/")],
         "breadcrumbs": [("首页", "/"), ("中文完整说明", "/zh/")],
         "kicker": "中文文档",
+        "faq_name": "常见问题（FAQ）与排查",
     },
     {
         "key": "en",
@@ -181,9 +185,9 @@ PAGES = [
         "route": "/en/",
         "lang": "en",
         "ui_lang": "en",
-        "title": "QuickLook.Plugin.SqliteViewer — Read-only SQLite Viewer for QuickLook",
+        "title": "QuickLook SQLite Viewer — Read-only SQLite Preview Plugin",
         "fallback_description": "A read-only SQLite viewer plugin for QuickLook on Windows. Browse tables and views, filter and sort records, inspect schema, run read-only SQL with local completion, export CSV, restore DPAPI-encrypted sessions, and use an optional AI assistant.",
-        "description": "QuickLook SQLite viewer for Windows: browse tables and views, filter, sort, run read-only SQL, export CSV, restore sessions and use an optional AI assistant.",
+        "description": "Read-only SQLite viewer for QuickLook on Windows: browse tables, filter, sort, run read-only SQL, export CSV, restore sessions, plus an optional AI assistant.",
         "keywords": "SQLite, QuickLook, QuickLook plugin, SQLite viewer, SQLite preview, database viewer, read-only SQL, CSV export, session recovery, AI assistant, Windows, WebView2, WPF",
         "og_locale": "en_US",
         "og_locale_alternates": ["zh_CN"],
@@ -192,6 +196,7 @@ PAGES = [
         "alternates": [("zh-CN", "/zh/"), ("en", "/en/"), ("x-default", "/zh/")],
         "breadcrumbs": [("Home", "/"), ("English Guide", "/en/")],
         "kicker": "English Guide",
+        "faq_name": "FAQ and troubleshooting",
     },
     {
         "key": "dev",
@@ -202,7 +207,7 @@ PAGES = [
         "ui_lang": "zh",
         "title": "构建与验证 — QuickLook.Plugin.SqliteViewer",
         "fallback_description": "QuickLook.Plugin.SqliteViewer 的构建、打包与验证指南：环境要求、构建命令、代码入口、数据库测试与隔离界面回归测试。",
-        "description": "QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。",
+        "description": "QuickLook SQLite Viewer 构建与验证指南：Windows 构建环境、QuickLook.Common 子模块、版本与打包脚本、代码入口、数据库测试与隔离界面回归。",
         "keywords": "QuickLook, SQLite Viewer, 构建, 打包, 测试, 验证, 回归测试, WebView2, Playwright, GitHub Actions, .NET Framework",
         "og_locale": "zh_CN",
         "og_locale_alternates": [],
@@ -383,6 +388,17 @@ def create_markdown() -> MarkdownIt:
             token.attrSet("rel", "noopener noreferrer")
         return md.renderer.renderToken(tokens, idx, options, env)
 
+    def png_dimensions(path: Path) -> tuple[int, int] | None:
+        try:
+            with path.open("rb") as handle:
+                header = handle.read(24)
+            if header[:8] != b"\x89PNG\r\n\x1a\n":
+                return None
+            width, height = struct.unpack(">II", header[16:24])
+            return (width, height) if width and height else None
+        except OSError:
+            return None
+
     def render_image(tokens, idx, options, env):
         token = tokens[idx]
         src = rewrite_url(token.attrGet("src") or "", is_image=True)
@@ -391,23 +407,36 @@ def create_markdown() -> MarkdownIt:
         attrs = [
             f'src="{esc(src)}"',
             f'alt="{esc(alt)}"',
-            'loading="lazy"',
+            'loading="eager"',
             'decoding="async"',
         ]
+        local = src.startswith(BASE_PATH + "/assets/img/")
+        if local:
+            attrs.append('fetchpriority="high"')
+            dimensions = png_dimensions(ROOT / "img" / Path(src).name)
+            if dimensions:
+                attrs.append(f'width="{dimensions[0]}"')
+                attrs.append(f'height="{dimensions[1]}"')
         if title:
             attrs.append(f'title="{esc(title)}"')
         return "<img " + " ".join(attrs) + ">"
 
     def render_table_open(tokens, idx, options, env):
-        return '<div class="table-wrap">' + md.renderer.renderToken(tokens, idx, options, env)
+        return '<div class="table-wrap" tabindex="0">' + md.renderer.renderToken(tokens, idx, options, env)
 
     def render_table_close(tokens, idx, options, env):
         return md.renderer.renderToken(tokens, idx, options, env) + "</div>"
+
+    def render_th_open(tokens, idx, options, env):
+        token = tokens[idx]
+        token.attrSet("scope", "col")
+        return md.renderer.renderToken(tokens, idx, options, env)
 
     md.renderer.rules["link_open"] = render_link_open
     md.renderer.rules["image"] = render_image
     md.renderer.rules["table_open"] = render_table_open
     md.renderer.rules["table_close"] = render_table_close
+    md.renderer.rules["th_open"] = render_th_open
     return md
 
 
@@ -589,11 +618,30 @@ def build_jsonld(ctx: dict) -> dict:
         "@type": "Organization",
         "name": "QuickLook.Plugin.SqliteViewer contributors",
         "url": REPO_URL,
+        "logo": {
+            "@type": "ImageObject",
+            "url": absolute_url("/assets/icon-512.png"),
+            "width": 512,
+            "height": 512,
+        },
     }
     site_root = absolute_url("/")
     site_description = ctx.get("site_description") or ctx["description"]
     website_id = f"{site_root}#website"
     app_id = f"{site_root}#software"
+    has_breadcrumb = len(page["breadcrumbs"]) >= 2
+    webpage: dict = {
+        "@type": "WebPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": page["title"],
+        "description": ctx["description"],
+        "inLanguage": page["lang"],
+        "isPartOf": {"@id": website_id},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE},
+    }
+    if has_breadcrumb:
+        webpage["breadcrumb"] = {"@id": canonical + "#breadcrumb"}
     graph: list[dict] = [
         {
             "@type": "WebSite",
@@ -606,17 +654,7 @@ def build_jsonld(ctx: dict) -> dict:
             "publisher": publisher,
             "sameAs": [REPO_URL],
         },
-        {
-            "@type": "WebPage",
-            "@id": canonical,
-            "url": canonical,
-            "name": page["title"],
-            "description": ctx["description"],
-            "inLanguage": page["lang"],
-            "isPartOf": {"@id": website_id},
-            "breadcrumb": {"@id": canonical + "#breadcrumb"},
-            "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE},
-        },
+        webpage,
     ]
     app: dict = {
         "@type": "SoftwareApplication",
@@ -663,7 +701,7 @@ def build_jsonld(ctx: dict) -> dict:
                 "@type": "FAQPage",
                 "@id": canonical + "#faq",
                 "url": canonical,
-                "name": "常见问题与排查" if page["ui_lang"] == "zh" else "FAQ and troubleshooting",
+                "name": page.get("faq_name") or ("常见问题与排查" if page["ui_lang"] == "zh" else "FAQ and troubleshooting"),
                 "inLanguage": page["lang"],
                 "isPartOf": {"@id": website_id},
                 "mainEntity": [
@@ -686,6 +724,9 @@ def build_jsonld(ctx: dict) -> dict:
                 "description": ctx["description"],
                 "inLanguage": page["lang"],
                 "url": canonical,
+                "image": OG_IMAGE,
+                "datePublished": SITE_UPDATED,
+                "dateModified": SITE_UPDATED,
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
                 "isPartOf": {"@id": website_id},
                 "about": {"@type": "SoftwareApplication", "name": "QuickLook.Plugin.SqliteViewer", "url": site_root},
@@ -694,22 +735,23 @@ def build_jsonld(ctx: dict) -> dict:
                 "keywords": page["keywords"],
             }
         )
-    crumbs = [
-        {
-            "@type": "ListItem",
-            "position": position,
-            "name": name,
-            "item": absolute_url(route),
-        }
-        for position, (name, route) in enumerate(page["breadcrumbs"], start=1)
-    ]
-    graph.append(
-        {
-            "@type": "BreadcrumbList",
-            "@id": canonical + "#breadcrumb",
-            "itemListElement": crumbs,
-        }
-    )
+    if has_breadcrumb:
+        crumbs = [
+            {
+                "@type": "ListItem",
+                "position": position,
+                "name": name,
+                "item": absolute_url(route),
+            }
+            for position, (name, route) in enumerate(page["breadcrumbs"], start=1)
+        ]
+        graph.append(
+            {
+                "@type": "BreadcrumbList",
+                "@id": canonical + "#breadcrumb",
+                "itemListElement": crumbs,
+            }
+        )
     return {"@context": "https://schema.org", "@graph": graph}
 
 
@@ -748,6 +790,15 @@ def render_head(ctx: dict, *, is_404: bool = False) -> str:
     )
     for locale in page["og_locale_alternates"]:
         lines.append(f'  <meta property="og:locale:alternate" content="{esc(locale)}">')
+    if not is_404 and page["og_type"] == "article":
+        lines.extend(
+            [
+                f'  <meta property="article:published_time" content="{esc(SITE_UPDATED)}T00:00:00+08:00">',
+                f'  <meta property="article:modified_time" content="{esc(SITE_UPDATED)}T00:00:00+08:00">',
+                '  <meta property="article:author" content="evangwt">',
+                '  <meta property="article:section" content="Development">',
+            ]
+        )
     lines.extend(
         [
             f'  <meta property="og:image" content="{esc(OG_IMAGE)}">',
@@ -769,6 +820,7 @@ def render_head(ctx: dict, *, is_404: bool = False) -> str:
             f'  <link rel="sitemap" type="application/xml" href="{esc(site_path("/sitemap.xml"))}">',
             f'  <link rel="alternate" type="text/plain" href="{esc(site_path("/llms.txt"))}" title="LLMs documentation">',
             f'  <link rel="stylesheet" href="{esc(site_path("/assets/style.css"))}">',
+            '  <noscript><style>.menu-toggle,.sidebar-close{display:none!important}.top-nav{display:none!important}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>',
         ]
     )
     if not is_404:
@@ -998,7 +1050,7 @@ def render_404_html(version: str) -> str:
         "page": page,
         "headings": [],
         "faq": [],
-        "description": "你访问的页面不存在或已被移动。可以返回 QuickLook.Plugin.SqliteViewer 首页，或查看中文文档、English 指南和开发指南。",
+        "description": "你访问的页面不存在或已被移动。The page you requested does not exist or has moved. 可以返回 QuickLook.Plugin.SqliteViewer 首页，或查看中文文档、English 指南和开发指南。",
         "content": "",
         "toc": "",
         "version": version,
@@ -1142,7 +1194,9 @@ def generate_site() -> tuple[dict[str, bytes], dict]:
         PAGES[0]["fallback_description"],
     )
     for ctx in contexts:
-        ctx["site_description"] = home_description
+        ctx["site_description"] = home_description if ctx["page"]["ui_lang"] == "zh" else next(
+            page["description"] for page in PAGES if page["key"] == "en"
+        )
     files: dict[str, bytes] = {}
     for ctx in contexts:
         html_text = render_page_html(ctx)
