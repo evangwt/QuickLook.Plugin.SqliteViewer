@@ -172,6 +172,10 @@ for rel, (text, p) in parsed.items():
     check(len(re.findall(r"<th(?:\s|>)", text)) == text.count('<th scope="col">'), f"{label}: th scope mismatch")
     # meta basics
     check(p.title.strip() != "", f"{label}: empty title")
+    html_tag = re.search(r"<html[^>]*>", text)
+    check(html_tag is not None and "data-theme" not in html_tag.group(0), f"{label}: static data-theme blocks no-JS dark fallback")
+    expected_close = "Close search" if PAGES[rel]["lang"] == "en" else "关闭搜索"
+    check('id="search-close"' in text and f'aria-label="{expected_close}"' in text, f"{label}: search close label")
     title_limit = 65 if PAGES[rel]["lang"] == "en" else 60
     if rel != "404.html":
         check(len(p.title.strip()) <= title_limit, f"{label}: title length {len(p.title.strip())} > {title_limit}")
@@ -377,12 +381,16 @@ check(len(re.findall(r'class="feature-card"', home_text)) >= 6, "index.html: fea
 check(len(re.findall(r'class="thumb"', home_text)) >= 4, "index.html: gallery thumbnails")
 check(len(re.findall(r'<details class="faq-item"', home_text)) >= 5, "index.html: FAQ items")
 check(len(re.findall(r'fetchpriority="high"', home_text)) >= 1, "index.html: hero image priority")
+check('id="showcase-stage"' in home_text and 'role="tabpanel"' in home_text and 'aria-controls="showcase-stage"' in home_text, "index.html: gallery tab semantics")
+css_text = (DOCS / "assets" / "style.css").read_text(encoding="utf-8")
+check("html:not([data-theme])" in css_text, "style.css: no-JS dark fallback rule")
 search_index = json.loads((DOCS / "assets" / "search-index.json").read_text(encoding="utf-8"))
 search_items = search_index.get("items", [])
 check(len(search_items) >= 80, f"search-index: too few items ({len(search_items)})")
 for item in search_items:
     url = item.get("url", "")
     check(bool(item.get("title")) and bool(item.get("pageLabel")), f"search-index: incomplete item {item.get('title')}")
+    check(bool(item.get("snippet")), f"search-index: empty snippet for {item.get('title')}")
     if not url.startswith(BASE):
         errors.append(f"search-index: url without base {url}")
         continue

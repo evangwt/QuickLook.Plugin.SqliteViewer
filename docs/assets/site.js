@@ -309,6 +309,8 @@
     if (showcaseTitle) showcaseTitle.textContent = active.dataset.title || '';
     if (showcaseDesc) showcaseDesc.textContent = active.dataset.desc || '';
     if (showcaseIndex) showcaseIndex.textContent = String(galleryIndex + 1);
+    const stage = document.getElementById('showcase-stage');
+    if (stage && active.id) stage.setAttribute('aria-labelledby', active.id);
   }
 
   thumbs.forEach(function (thumb, index) {
@@ -402,6 +404,7 @@
     title.textContent = searchLabels.quick;
     wrap.appendChild(title);
     const seen = {};
+    let quickIndex = 0;
     (searchItems || []).forEach(function (item) {
       const baseUrl = item.url.split('#')[0];
       if (seen[baseUrl]) return;
@@ -409,6 +412,10 @@
       const link = document.createElement('a');
       link.className = 'search-result';
       link.href = baseUrl;
+      link.id = 'search-quick-' + quickIndex++;
+      link.setAttribute('role', 'option');
+      link.setAttribute('aria-selected', 'false');
+      link.addEventListener('click', function () { closeSearch(false); });
       const head = document.createElement('span');
       head.className = 'search-result-head';
       const page = document.createElement('span');

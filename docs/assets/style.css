@@ -374,6 +374,7 @@ html[data-theme="dark"] .grad-text { background: linear-gradient(120deg, #93c5fd
 .dg-arrow.dashed { stroke-dasharray: 4 4; }
 .dg-arrow-head { fill: none; stroke: var(--primary); stroke-width: 1.8; }
 .dg-label { fill: var(--text-soft); font-size: 10.5px; font-weight: 600; }
+.diagram-hint { display: none; margin: 10px 4px 0; text-align: center; color: var(--text-muted); font-size: 0.76rem; }
 
 /* Steps & formats */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -551,6 +552,7 @@ html[data-theme="dark"] .grad-text { background: linear-gradient(120deg, #93c5fd
   .feature-grid { grid-template-columns: 1fr; }
   .diagram-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .arch-diagram { min-width: 540px; }
+  .diagram-hint { display: block; }
   .stage-caption { align-items: flex-start; flex-direction: column; gap: 4px; }
   .search-overlay { padding-top: 8vh; }
   .search-foot { flex-direction: column; gap: 4px; }

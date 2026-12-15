@@ -149,6 +149,7 @@ UI = {
         "edit": "在 GitHub 上编辑本页",
         "menu_open": "打开导航",
         "menu_close": "关闭导航",
+        "search_close": "关闭搜索",
         "theme_toggle": "切换主题",
         "brand_aria": "QuickLook.Plugin.SqliteViewer 首页",
         "footer_tagline": "在 QuickLook 中只读预览 SQLite 数据库",
@@ -209,6 +210,7 @@ UI = {
         "edit": "Edit this page on GitHub",
         "menu_open": "Open navigation",
         "menu_close": "Close navigation",
+        "search_close": "Close search",
         "theme_toggle": "Toggle theme",
         "brand_aria": "QuickLook.Plugin.SqliteViewer home",
         "footer_tagline": "Read-only SQLite viewer for QuickLook on Windows",
@@ -970,7 +972,7 @@ def render_head(ctx: dict, *, is_404: bool = False) -> str:
             f'  <link rel="sitemap" type="application/xml" href="{esc(site_path("/sitemap.xml"))}">',
             f'  <link rel="alternate" type="text/plain" href="{esc(site_path("/llms.txt"))}" title="LLMs documentation">',
             f'  <link rel="stylesheet" href="{esc(site_path("/assets/style.css"))}">',
-            '  <noscript><style>.menu-toggle,.sidebar-close,.search-trigger,.theme-toggle{display:none!important}@media (max-width:1024px){.top-nav{display:none!important}}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>',
+            '  <noscript><style>.menu-toggle,.sidebar-close,.search-trigger,.theme-toggle{display:none!important}@media (max-width:1024px){.top-nav{display:none!important}.landing-mobile-nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin:10px 16px 0!important;padding:10px!important;box-shadow:none!important;max-height:none!important}.landing-mobile-nav a{padding:6px 10px!important}.landing-mobile-search,.landing-mobile-backdrop{display:none!important}}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>',
         ]
     )
     if not is_404 and page["key"] == "home" and (ROOT / "img" / "viewer-light.png").is_file():
@@ -1144,7 +1146,7 @@ def render_gallery_html() -> str:
     dims = png_dimensions(ROOT / "img" / first[0]) or (1120, 720)
     parts = [
         '<div class="showcase">',
-        '  <div class="showcase-stage">',
+        '  <div class="showcase-stage" id="showcase-stage" role="tabpanel" aria-labelledby="gallery-tab-0">',
         '    <button class="stage-frame" id="showcase-open" type="button" aria-label="查看大图">',
         f'      <img id="showcase-image" src="{esc(site_path("/assets/img/" + first[0]))}" width="{dims[0]}" height="{dims[1]}" loading="lazy" decoding="async" alt="{esc(first[3])}">',
         f'      <span class="stage-zoom" aria-hidden="true">{svg_icon("search")}</span>',
@@ -1160,7 +1162,7 @@ def render_gallery_html() -> str:
         dims = png_dimensions(ROOT / "img" / file) or (1120, 720)
         selected = ' aria-selected="true"' if index == 0 else ' aria-selected="false"'
         parts.append(
-            f'    <button class="thumb" type="button" role="tab" id="gallery-tab-{index}"{selected} '
+            f'    <button class="thumb" type="button" role="tab" id="gallery-tab-{index}" aria-controls="showcase-stage"{selected} '
             f'data-index="{index}" data-src="{esc(site_path("/assets/img/" + file))}" data-alt="{esc(alt)}" '
             f'data-title="{esc(title)}" data-desc="{esc(desc)}" aria-label="{esc(title)}">'
             f'<img src="{esc(site_path("/assets/img/" + file))}" width="{dims[0]}" height="{dims[1]}" loading="lazy" decoding="async" alt="{esc(title)}">'
@@ -1172,9 +1174,10 @@ def render_gallery_html() -> str:
 
 def render_faq_html() -> str:
     items = []
-    for question, answer in LANDING_FAQ:
+    for index, (question, answer) in enumerate(LANDING_FAQ):
+        open_attr = " open" if index == 0 else ""
         items.append(
-            '<details class="faq-item">'
+            f'<details class="faq-item"{open_attr}>'
             f'<summary><span>{esc(question)}</span>{svg_icon("arrow", "faq-chevron")}</summary>'
             f'<div class="faq-answer"><p>{esc(answer)}</p></div>'
             '</details>'
@@ -1191,7 +1194,7 @@ def render_search_modal(ui: dict) -> str:
             '      <div class="search-bar">',
             f'        <span class="search-icon">{svg_icon("search")}</span>',
             f'        <input id="search-input" type="search" placeholder="{esc(ui["search_placeholder"])}" autocomplete="off" spellcheck="false" aria-label="{esc(ui["search_placeholder"])}">',
-            f'        <button class="search-close" id="search-close" type="button" aria-label="{esc(ui["menu_close"])}">{CLOSE_ICON}</button>',
+            f'        <button class="search-close" id="search-close" type="button" aria-label="{esc(ui["search_close"])}">{CLOSE_ICON}</button>',
             '        <kbd>Esc</kbd>',
             '      </div>',
             f'      <div class="search-results" id="search-results" role="listbox" aria-label="{esc(ui["search"])}"></div>',
@@ -1332,7 +1335,7 @@ def render_landing_html(ctx: dict) -> str:
     mobile_nav = render_landing_mobile_nav(ui, version)
     lines = [
         "<!doctype html>",
-        '<html lang="zh-CN" data-theme="light" data-theme-mode="auto">',
+        '<html lang="zh-CN">',
         "<head>",
         head,
         "</head>",
@@ -1384,7 +1387,7 @@ def build_search_index(contexts: list[dict]) -> str:
         def flush() -> None:
             nonlocal current
             if current and current["title"]:
-                snippet = truncate_text(" ".join(current["parts"]), 180)
+                snippet = truncate_text(" ".join(current["parts"]), 180) or ctx["description"]
                 items.append({
                     "page": page["key"],
                     "pageLabel": label,
@@ -1503,7 +1506,7 @@ def render_page_html(ctx: dict) -> str:
     body_class = f"page-{page['key']} page-doc"
     lines = [
         "<!doctype html>",
-        f'<html lang="{esc(page["lang"])}" data-theme="light" data-theme-mode="auto">',
+        f'<html lang="{esc(page["lang"])}">',
         "<head>",
         head,
         "</head>",
@@ -1576,7 +1579,7 @@ def render_404_html(version: str) -> str:
     ]
     lines = [
         "<!doctype html>",
-        '<html lang="zh-CN" data-theme="light" data-theme-mode="auto">',
+        '<html lang="zh-CN">',
         "<head>",
         head,
         "</head>",
