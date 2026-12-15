@@ -35,7 +35,7 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ~/.nuget/packages
-        key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.config') }}
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
         restore-keys: |
           ${{ runner.os }}-nuget-
 
@@ -51,17 +51,17 @@ jobs:
     - name: Build solution
       run: msbuild /m /p:Configuration=${{ matrix.configuration }} /p:Platform="Any CPU" ${{ env.SOLUTION_FILE_PATH }}
       
-    - name: Create plugin package (Release only)
+    - name: Test SQLite preview (Release only)
       if: matrix.configuration == 'Release'
       shell: powershell
       run: |
-        Set-Location Scripts
-        .\pack-zip.ps1
+        .\tests\database.ps1
 
     - name: Upload artifacts (Release only)
       if: matrix.configuration == 'Release'
       uses: actions/upload-artifact@v4
       with:
         name: CI-Build-${{ github.run_number }}
-        path: QuickLook.Plugin.SqliteViewer.qlplugin
+        path: dist/*.qlplugin
+        if-no-files-found: error
         retention-days: 14

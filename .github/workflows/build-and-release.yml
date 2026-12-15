@@ -46,11 +46,13 @@ jobs:
       env:
         BUILD_CONFIGURATION: Release
 
-    - name: Create plugin package
+    - name: Test SQLite preview
       shell: powershell
       run: |
-        Set-Location Scripts
-        .\pack-zip.ps1
+        .\tests\database.ps1
+        $package = @(Get-ChildItem -Path dist -Filter '*.qlplugin')
+        if ($package.Count -ne 1) { throw 'Expected exactly one package' }
+        Copy-Item -LiteralPath $package[0].FullName -Destination QuickLook.Plugin.SqliteViewer.qlplugin
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v4
@@ -110,7 +112,8 @@ jobs:
           # For main branch builds - create pre-release
           COMMIT_SHORT=$(echo $GITHUB_SHA | cut -c1-7)
           BUILD_NUMBER=$(date +%Y%m%d%H%M)
-          TAG_NAME="v0.3.0-dev.$BUILD_NUMBER"
+          VERSION=$(python -c "import xml.etree.ElementTree as ET; print(ET.parse('QuickLook.Plugin.SqliteViewer.csproj').findtext('PropertyGroup/Version'))")
+          TAG_NAME="v$VERSION-dev.$BUILD_NUMBER"
           RELEASE_NAME="QuickLook SQLite Viewer Development Build (${COMMIT_SHORT})"
           IS_PRERELEASE=true
         fi
@@ -137,11 +140,11 @@ jobs:
           - Performance optimizations for large databases
           - Modern UI with dark theme support
           - Custom SQL query execution
-          - Configurable logging and window sizing
+          - Read-only filtering, sorting, cell inspection and current-page CSV export
           
           ### Installation
           1. Download the `QuickLook.Plugin.SqliteViewer.qlplugin` file below
-          2. Copy it to your QuickLook plugins directory
+          2. Preview the package with QuickLook and click Install
           3. Restart QuickLook
           
           ### System Requirements
