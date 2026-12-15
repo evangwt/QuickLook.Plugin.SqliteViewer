@@ -27,8 +27,8 @@
   <meta name="twitter:description" content="你访问的页面不存在或已被移动。The page you requested does not exist or has moved. 可以返回 QuickLook.Plugin.SqliteViewer 首页，或查看中文文档、English 指南和开发指南。">
   <meta name="twitter:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
   <meta name="twitter:image:alt" content="QuickLook.Plugin.SqliteViewer">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17191f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/QuickLook.Plugin.SqliteViewer/assets/apple-touch-icon.png">
@@ -36,7 +36,7 @@
   <link rel="sitemap" type="application/xml" href="/QuickLook.Plugin.SqliteViewer/sitemap.xml">
   <link rel="alternate" type="text/plain" href="/QuickLook.Plugin.SqliteViewer/llms.txt" title="LLMs documentation">
   <link rel="stylesheet" href="/QuickLook.Plugin.SqliteViewer/assets/style.css">
-  <noscript><style>.menu-toggle,.sidebar-close{display:none!important}.top-nav{display:none!important}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>
+  <noscript><style>.menu-toggle,.sidebar-close,.search-trigger,.theme-toggle{display:none!important}@media (max-width:1024px){.top-nav{display:none!important}}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>
 </head>
 <body class="page-404">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -54,6 +54,8 @@
         <a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <div class="header-actions">
+        <button class="search-trigger" id="search-open" type="button" aria-label="搜索文档 (Ctrl K)" title="搜索文档 (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0M16 16l5 5"/></svg><span class="search-trigger-text">搜索文档</span><kbd>Ctrl K</kbd></button>
+        <a class="btn primary sm header-download" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>下载 v0.6.0</span></a>
         <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
 
       </div>
@@ -70,28 +72,52 @@
           <a class="btn" href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
           <a class="btn" href="/QuickLook.Plugin.SqliteViewer/en/">English</a>
           <a class="btn" href="/QuickLook.Plugin.SqliteViewer/dev/">开发指南</a>
+          <button class="btn" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0M16 16l5 5"/></svg>搜索文档</button>
         </div>
       </div>
     </main>
   </div>
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-grid">
       <div class="footer-brand">
-        <strong>QuickLook.Plugin.SqliteViewer</strong>
+        <a class="brand footer-brand-link" href="/QuickLook.Plugin.SqliteViewer/">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
+          <span class="brand-text"><span class="brand-full">QuickLook.Plugin.SqliteViewer</span><span class="brand-short">SQLite Viewer</span></span>
+        </a>
         <p>在 QuickLook 中只读预览 SQLite 数据库</p>
+        <div class="footer-chips"><span class="footer-chip">v0.6.0</span><span class="footer-chip">MIT License</span><span class="footer-chip">Windows 10/11</span></div>
       </div>
-      <nav class="footer-links" aria-label="页脚导航">
-        <a href="/QuickLook.Plugin.SqliteViewer/">首页</a>
-        <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
-        <a href="/QuickLook.Plugin.SqliteViewer/en/">English</a>
-        <a href="/QuickLook.Plugin.SqliteViewer/dev/">开发指南</a>
-        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a>
-        <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT 许可证</a>
-      </nav>
-      <p class="footer-meta">MIT License · Copyright (c) 2018 Paddy Xu · 版本 0.6.0 · 基于仓库文档生成</p>
+      <div class="footer-col">
+        <h3>文档</h3>
+        <ul><li><a href="/QuickLook.Plugin.SqliteViewer/">首页</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/en/">English</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/dev/">开发指南</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>项目</h3>
+        <ul><li><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a></li><li><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues" target="_blank" rel="noopener noreferrer">问题反馈</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT 许可证</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h3>生态与资源</h3>
+        <ul><li><a href="https://github.com/QL-Win/QuickLook" target="_blank" rel="noopener noreferrer">QuickLook 宿主</a></li><li><a href="https://github.com/QL-Win/QuickLook.Common" target="_blank" rel="noopener noreferrer">QuickLook.Common</a></li><li><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">WebView2 运行时</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/sitemap.xml">Sitemap</a></li><li><a href="/QuickLook.Plugin.SqliteViewer/llms.txt">llms.txt</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>MIT License · Copyright (c) 2018 Paddy Xu</span>
+      <span>v0.6.0 · 基于仓库文档生成</span>
     </div>
   </footer>
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <h2 class="sr-only" id="search-title">搜索文档</h2>
+      <div class="search-bar">
+        <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0M16 16l5 5"/></svg></span>
+        <input id="search-input" type="search" placeholder="搜索文档、功能、快捷键…" autocomplete="off" spellcheck="false" aria-label="搜索文档、功能、快捷键…">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <kbd>Esc</kbd>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="搜索文档"></div>
+      <div class="search-foot"><span>输入关键词搜索文档</span><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span></div>
+    </div>
+  </div>
   <script src="/QuickLook.Plugin.SqliteViewer/assets/site.js" defer></script>
 </body>
 </html>

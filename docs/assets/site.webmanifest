@@ -6,7 +6,7 @@
   "start_url": "/QuickLook.Plugin.SqliteViewer/",
   "scope": "/QuickLook.Plugin.SqliteViewer/",
   "display": "standalone",
-  "background_color": "#17191f",
+  "background_color": "#0b1018",
   "theme_color": "#2563eb",
   "icons": [
     {

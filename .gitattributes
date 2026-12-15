@@ -6,6 +6,7 @@ README_CN.md text eol=lf
 README_EN.md text eol=lf
 DEV_GUIDE.md text eol=lf
 LICENSE.txt text eol=lf
+site/** text eol=lf
 Scripts/build-site.py text eol=lf
 Scripts/validate-site.py text eol=lf
 Scripts/requirements-site.txt text eol=lf

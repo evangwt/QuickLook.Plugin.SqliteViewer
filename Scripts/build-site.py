@@ -2,7 +2,8 @@
 """Build the GitHub Pages site for QuickLook.Plugin.SqliteViewer.
 
 Sources (single source of truth):
-  README.md      -> docs/index.html
+  site/landing.html -> docs/index.html (dedicated landing page)
+  README.md         -> GitHub repository landing page (relative links map to site routes)
   README_CN.md   -> docs/zh/index.html
   README_EN.md   -> docs/en/index.html
   DEV_GUIDE.md   -> docs/dev/index.html
@@ -59,7 +60,56 @@ def configure(base_url: str) -> None:
     OG_IMAGE = absolute_url("/assets/og-image.png")
 
 THEME_STORAGE_KEY = "ql-site-theme"
-SITE_UPDATED = "2026-12-15"
+SITE_UPDATED = "2026-12-16"
+LANDING_TEMPLATE = ROOT / "site" / "landing.html"
+SEARCH_INDEX_FILE = "assets/search-index.json"
+
+SCREENSHOT_META = [
+    ("viewer-light.png", "数据浏览", "表与视图、字面筛选、排序、分页、单元格详情与复制", "QuickLook SQLite 插件浅色界面：浏览 books 表、视图列表、筛选工具栏与分页"),
+    ("viewer-dark.png", "深色主题", "浅色、深色与跟随系统主题，窄窗口自动切换抽屉侧栏", "QuickLook SQLite 插件深色界面：只读查看 SQLite 表数据、筛选与导出 CSV"),
+    ("viewer-schema.png", "结构查看", "字段类型、主键顺序、非空、默认值与生成列一目了然", "QuickLook SQLite 插件结构页：显示字段类型、主键顺序、非空、默认值与生成列"),
+    ("viewer-sql.png", "只读 SQL 查询", "运行单条 SELECT / WITH 查询，支持取消、超时保护与结果导出", "QuickLook SQLite 插件 SQL 查询页：按分类统计 books 表数量与库存"),
+    ("viewer-ai.png", "AI 助手", "本机或云端模型生成 SQL，预览后填入编辑器手动运行", "QuickLook SQLite 插件 AI 助手：根据问题生成只读 SQL 预览"),
+    ("viewer-session.png", "会话恢复", "按文件路径加密保存 SQL 草稿、筛选条件与浏览位置", "QuickLook SQLite 插件会话设置：按文件加密保存 SQL 草稿与浏览位置"),
+    ("viewer-completion.png", "SQL 自动提示", "关键字、函数、表、视图与字段补全，支持别名与 Ctrl+Space", "QuickLook SQLite 插件 SQL 自动提示：字段与表别名补全列表"),
+]
+
+LANDING_FEATURES = [
+    ("grid", "只读数据浏览", "浏览表与视图，搜索、筛选、排序、分页与单元格详情；始终只读，不修改数据库文件。"),
+    ("columns", "结构查看", "查看字段类型、主键顺序、非空约束、默认值与生成列，支持视图与空表。"),
+    ("terminal", "只读 SQL 与自动提示", "单条 SELECT / WITH 查询，本地关键字、函数、表、视图与字段补全，12 秒超时保护。"),
+    ("download", "CSV 导出", "导出当前页、表结构或 SQL 结果；UTF-8 带 BOM、公式前缀防护与统一引号转义。"),
+    ("history", "会话恢复", "按数据库完整路径哈希保存草稿、筛选、排序与浏览位置，Windows DPAPI 当前用户加密。"),
+    ("spark", "可选 AI 助手", "11 个平台预设与 5 种接口格式；支持本机 Ollama 模型下载、LM Studio 与 HTTPS 云端服务。"),
+    ("shield", "隐私与只读安全", "内嵌页面与 CSP、query_only、SQLite 授权回调、禁用扩展加载；除主动 AI 请求外不联网。"),
+    ("monitor", "主题与快捷键", "浅色、深色、跟随系统主题；QuickLook 4.6 按焦点适配冲突按键，F5 / F11 交给宿主。"),
+]
+
+LANDING_FAQ = [
+    ("支持哪些 SQLite 文件？", "支持 .db、.db3、.sqlite、.sqlite3，并校验前 16 字节是否为 SQLite 3 文件头；空文件、加密 SQLite（如 SQLCipher）和仅修改扩展名的文件不会进入预览。"),
+    ("插件会修改数据库吗？", "不会。每个请求使用独立只读连接，并启用 query_only、SQLite 授权回调与禁用扩展加载；自动化测试会对比操作前后的文件哈希。"),
+    ("SQL 查询有哪些限制？", "仅支持单条只读 SELECT 或 WITH 查询，最多返回 1,000 行、24,000 个单元格，单次读取限时 12 秒；超时或取消后可重试。"),
+    ("会话和 API 密钥保存在哪里？", "会话按数据库完整路径哈希保存，模型设置保存在 QuickLook 用户目录的 QuickLook.Plugin.SqliteViewer 下；会话与密钥均使用 Windows DPAPI 当前用户加密。"),
+    ("AI 助手必须联网吗？", "可选。可连接本机 Ollama（支持下载 Qwen2.5 Coder 1.5B）或 LM Studio，也可配置 HTTPS 云端服务；不配置 AI 助手时其余功能完全离线可用。"),
+    ("界面可以切换成英文吗？", "当前预览界面为简体中文；网站提供完整的中文与英文文档，按钮与报错在英文文档中保留中文原文对照。"),
+]
+
+FEATURE_ICONS = {
+    "grid": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 9h18M3 15h18M10 9v12",
+    "columns": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M9 3v18M15 3v18",
+    "terminal": "m5 6 6 6-6 6m8 0h7",
+    "download": "M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
+    "history": "M3 11a9 9 0 1 1 2.3 7M3 5v6h6M12 7v5l3 2",
+    "spark": "M10 3c1.4 7 2.3 8 9 9-6.7 1-7.6 2-9 9-1.4-7-2.3-8-9-9 6.7-1 7.6-2 9-9ZM19 2v6m-3-3h6",
+    "shield": "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3ZM9 12l2 2 4-4",
+    "monitor": "M4 4h16a2 2 0 0 1 2 2v10H2V6a2 2 0 0 1 2-2M12 16v4M8 20h8",
+    "search": "M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0M16 16l5 5",
+    "check": "m5 12 4 4 10-10",
+    "arrow": "m9 6 6 6-6 6",
+    "edit": "M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4",
+    "home": "m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+    "book": "M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5v16M8 7h8M8 11h6",
+}
 
 FILE_ROUTES = {
     "README.md": "/",
@@ -107,6 +157,38 @@ UI = {
         "not_found_title": "页面未找到",
         "not_found_text": "你访问的页面不存在或已被移动。The page you requested does not exist or has moved. 可以返回首页，或查看中文文档、English 指南和开发指南。",
         "back_home": "返回首页",
+        "search": "搜索文档",
+        "search_kbd": "Ctrl K",
+        "search_placeholder": "搜索文档、功能、快捷键…",
+        "search_hint": "输入关键词搜索文档",
+        "search_empty": "没有找到匹配内容，试试其他关键词",
+        "search_foot": "↑↓ 选择 · Enter 打开 · Esc 关闭",
+        "search_open": "搜索文档 (Ctrl K)",
+        "download": "下载",
+        "updated": "更新于",
+        "reading_time": "约 {minutes} 分钟阅读",
+        "lang_zh": "简体中文",
+        "lang_en": "English",
+        "edit_short": "编辑本页",
+        "prev_next": "继续阅读",
+        "back_top": "返回顶部",
+        "footer_docs": "文档",
+        "footer_project": "项目",
+        "footer_ecosystem": "生态与资源",
+        "footer_quicklook": "QuickLook 宿主",
+        "footer_common": "QuickLook.Common",
+        "footer_webview2": "WebView2 运行时",
+        "footer_sitemap": "Sitemap",
+        "footer_llms": "llms.txt",
+        "footer_copyright": "Copyright (c) 2018 Paddy Xu",
+        "doc_home_title": "首页",
+        "doc_home_desc": "项目概览、功能特性、界面预览与快速安装",
+        "doc_zh_title": "中文完整手册",
+        "doc_zh_desc": "安装、快捷键、只读 SQL、会话恢复、AI 助手与常见问题",
+        "doc_en_title": "English Guide",
+        "doc_en_desc": "完整英文说明：安装、快捷键、只读 SQL、会话与 AI 助手",
+        "doc_dev_title": "构建与验证",
+        "doc_dev_desc": "构建、打包、测试与隔离界面回归",
     },
     "en": {
         "skip": "Skip to main content",
@@ -135,13 +217,45 @@ UI = {
         "not_found_title": "Page not found",
         "not_found_text": "The page you requested does not exist or has moved. Return to the home page, or open the Chinese guide, English guide and developer guide.",
         "back_home": "Back to home",
+        "search": "Search docs",
+        "search_kbd": "Ctrl K",
+        "search_placeholder": "Search docs, features, shortcuts…",
+        "search_hint": "Type to search the documentation",
+        "search_empty": "No matches. Try another keyword.",
+        "search_foot": "↑↓ select · Enter open · Esc close",
+        "search_open": "Search docs (Ctrl K)",
+        "download": "Download",
+        "updated": "Updated",
+        "reading_time": "{minutes} min read",
+        "lang_zh": "简体中文",
+        "lang_en": "English",
+        "edit_short": "Edit page",
+        "prev_next": "Continue reading",
+        "back_top": "Back to top",
+        "footer_docs": "Documentation",
+        "footer_project": "Project",
+        "footer_ecosystem": "Ecosystem & resources",
+        "footer_quicklook": "QuickLook host",
+        "footer_common": "QuickLook.Common",
+        "footer_webview2": "WebView2 Runtime",
+        "footer_sitemap": "Sitemap",
+        "footer_llms": "llms.txt",
+        "footer_copyright": "Copyright (c) 2018 Paddy Xu",
+        "doc_home_title": "Home",
+        "doc_home_desc": "Overview, features, screenshots and quick install",
+        "doc_zh_title": "中文完整手册",
+        "doc_zh_desc": "Complete Chinese manual: install, shortcuts, SQL, sessions and AI assistant",
+        "doc_en_title": "English Guide",
+        "doc_en_desc": "Full guide: installation, shortcuts, SQL, sessions and AI assistant",
+        "doc_dev_title": "Build & verification",
+        "doc_dev_desc": "Build, packaging, tests and isolated UI regression",
     },
 }
 
 PAGES = [
     {
         "key": "home",
-        "source": "README.md",
+        "source": "site/landing.html",
         "output": "index.html",
         "route": "/",
         "lang": "zh-CN",
@@ -285,6 +399,38 @@ def read_indexnow_key() -> str:
     return key if re.fullmatch(r"[A-Za-z0-9-]{8,128}", key) else ""
 
 
+def png_dimensions(path: Path) -> tuple[int, int] | None:
+    try:
+        with path.open("rb") as handle:
+            header = handle.read(24)
+        if header[:8] != b"\x89PNG\r\n\x1a\n":
+            return None
+        width, height = struct.unpack(">II", header[16:24])
+        return (width, height) if width and height else None
+    except OSError:
+        return None
+
+
+def svg_icon(name: str, cls: str = "") -> str:
+    path = FEATURE_ICONS.get(name, "")
+    class_attr = f' class="{esc(cls)}"' if cls else ""
+    return (
+        f'<svg{class_attr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'<path d="{path}"/></svg>'
+    )
+
+
+def reading_minutes(text: str) -> int:
+    cjk = len(re.findall(r"[\u3400-\u9fff]", text))
+    words = len(re.findall(r"[A-Za-z0-9_]+", text))
+    return max(1, round(cjk / 450 + words / 230))
+
+
+def existing_screenshots() -> list[tuple[str, str, str, str]]:
+    return [item for item in SCREENSHOT_META if (ROOT / "img" / item[0]).is_file()]
+
+
 def normalize_newlines(value: str) -> str:
     return value.replace("\r\n", "\n").replace("\r", "\n")
 
@@ -396,17 +542,6 @@ def create_markdown() -> MarkdownIt:
             token.attrSet("target", "_blank")
             token.attrSet("rel", "noopener noreferrer")
         return md.renderer.renderToken(tokens, idx, options, env)
-
-    def png_dimensions(path: Path) -> tuple[int, int] | None:
-        try:
-            with path.open("rb") as handle:
-                header = handle.read(24)
-            if header[:8] != b"\x89PNG\r\n\x1a\n":
-                return None
-            width, height = struct.unpack(">II", header[16:24])
-            return (width, height) if width and height else None
-        except OSError:
-            return None
 
     def render_image(tokens, idx, options, env):
         token = tokens[idx]
@@ -600,6 +735,11 @@ def render_page_source(page: dict, version: str) -> dict:
     faq = extract_faq(tokens)
     description = page.get("description") or extract_description(tokens, page["fallback_description"])
     content = md.renderer.render(tokens, md.options, env)
+    content = re.sub(
+        r'<pre><code class="language-([^"]+)">',
+        lambda m: f'<pre data-lang="{esc(m.group(1))}"><code class="language-{esc(m.group(1))}">',
+        content,
+    )
     if not content.endswith("\n"):
         content += "\n"
     return {
@@ -610,6 +750,8 @@ def render_page_source(page: dict, version: str) -> dict:
         "content": content,
         "toc": build_toc_html(headings),
         "version": version,
+        "tokens": tokens,
+        "reading_minutes": reading_minutes(text),
     }
 
 
@@ -698,8 +840,7 @@ def build_jsonld(ctx: dict) -> dict:
         app["softwareVersion"] = version
     screenshots = [
         absolute_url(f"/assets/img/{name}")
-        for name in ("viewer-light.png", "viewer-dark.png")
-        if (ROOT / "img" / name).is_file()
+        for name, *_ in existing_screenshots()
     ]
     if screenshots:
         app["screenshot"] = screenshots
@@ -820,8 +961,8 @@ def render_head(ctx: dict, *, is_404: bool = False) -> str:
             f'  <meta name="twitter:description" content="{esc(description)}">',
             f'  <meta name="twitter:image" content="{esc(OG_IMAGE)}">',
             f'  <meta name="twitter:image:alt" content="{esc(page["og_image_alt"])}">',
-            '  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">',
-            '  <meta name="theme-color" content="#17191f" media="(prefers-color-scheme: dark)">',
+            '  <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">',
+            '  <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">',
             f'  <link rel="icon" href="{esc(site_path("/assets/favicon.svg"))}" type="image/svg+xml">',
             f'  <link rel="icon" href="{esc(site_path("/assets/icon-192.png"))}" type="image/png" sizes="192x192">',
             f'  <link rel="apple-touch-icon" href="{esc(site_path("/assets/apple-touch-icon.png"))}">',
@@ -829,15 +970,20 @@ def render_head(ctx: dict, *, is_404: bool = False) -> str:
             f'  <link rel="sitemap" type="application/xml" href="{esc(site_path("/sitemap.xml"))}">',
             f'  <link rel="alternate" type="text/plain" href="{esc(site_path("/llms.txt"))}" title="LLMs documentation">',
             f'  <link rel="stylesheet" href="{esc(site_path("/assets/style.css"))}">',
-            '  <noscript><style>.menu-toggle,.sidebar-close{display:none!important}.top-nav{display:none!important}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>',
+            '  <noscript><style>.menu-toggle,.sidebar-close,.search-trigger,.theme-toggle{display:none!important}@media (max-width:1024px){.top-nav{display:none!important}}.sidebar{position:static!important;transform:none!important;max-height:none!important;width:auto!important;border:1px solid var(--border);border-radius:12px;margin:0 16px}.layout{display:block!important}.sidebar-backdrop{display:none!important}.site-header{position:static!important}</style></noscript>',
         ]
     )
+    if not is_404 and page["key"] == "home" and (ROOT / "img" / "viewer-light.png").is_file():
+        lines.insert(
+            len(lines) - 2,
+            f'  <link rel="preload" as="image" href="{esc(site_path("/assets/img/viewer-light.png"))}" fetchpriority="high">',
+        )
     if not is_404:
         lines.append("  " + jsonld_script(build_jsonld(ctx)))
     return "\n".join(lines)
 
 
-def render_header(page: dict, ui: dict, *, include_menu: bool = True) -> str:
+def render_header(page: dict, ui: dict, version: str = "", *, include_menu: bool = True, landing: bool = False) -> str:
     current = page["key"]
     nav_items = [
         ("home", "/"),
@@ -852,11 +998,20 @@ def render_header(page: dict, ui: dict, *, include_menu: bool = True) -> str:
     links.append(
         f'<a class="external" href="{esc(REPO_URL)}" target="_blank" rel="noopener noreferrer">{esc(ui["github"])}</a>'
     )
+    search_button = (
+        f'<button class="search-trigger" id="search-open" type="button" aria-label="{esc(ui["search_open"])}" title="{esc(ui["search_open"])}">'
+        f'{svg_icon("search")}<span class="search-trigger-text">{esc(ui["search"])}</span><kbd>{esc(ui["search_kbd"])}</kbd></button>'
+    )
+    download_button = (
+        f'<a class="btn primary sm header-download" href="{esc(RELEASES_URL + "/latest")}" target="_blank" rel="noopener noreferrer">'
+        f'{svg_icon("download")}<span>{esc(ui["download"])} v{esc(version)}</span></a>'
+    )
     menu_button = ""
     if include_menu:
+        controls = "landing-mobile-nav" if landing else "sidebar"
         menu_button = (
             f'<button class="icon-btn menu-toggle" id="menu-toggle" type="button" '
-            f'aria-controls="sidebar" aria-expanded="false" aria-label="{esc(ui["menu_open"])}" '
+            f'aria-controls="{controls}" aria-expanded="false" aria-label="{esc(ui["menu_open"])}" '
             f'title="{esc(ui["menu_open"])}">{MENU_ICON}</button>'
         )
     return "\n".join(
@@ -871,6 +1026,8 @@ def render_header(page: dict, ui: dict, *, include_menu: bool = True) -> str:
             "        " + "\n        ".join(links),
             "      </nav>",
             '      <div class="header-actions">',
+            f'        {search_button}',
+            f'        {download_button}',
             f'        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="{esc(ui["theme_toggle"])}" title="{esc(ui["theme_toggle"])}">{MONITOR_ICON}</button>',
             f"        {menu_button}" if menu_button else "",
             "      </div>",
@@ -883,6 +1040,7 @@ def render_header(page: dict, ui: dict, *, include_menu: bool = True) -> str:
 def render_sidebar(ctx: dict) -> str:
     page = ctx["page"]
     ui = UI[page["ui_lang"]]
+    version = ctx["version"]
     edit_url = f"{REPO_URL}/edit/main/{page['source']}"
     side_links = [
         ("home", site_path("/"), False),
@@ -914,6 +1072,15 @@ def render_sidebar(ctx: dict) -> str:
                 "      </nav>",
             ]
         )
+    cta = "\n".join(
+        [
+            '      <div class="sidebar-cta">',
+            f'        <p class="sidebar-cta-title">QuickLook SQLite Viewer</p>',
+            f'        <p class="sidebar-cta-text">{esc(ui["footer_tagline"])}</p>',
+            f'        <a class="btn primary sm" href="{esc(RELEASES_URL + "/latest")}" target="_blank" rel="noopener noreferrer">{svg_icon("download")}{esc(ui["download"])} v{esc(version)}</a>',
+            '      </div>',
+        ]
+    )
     return "\n".join(
         [
             f'    <aside class="sidebar" id="sidebar" aria-label="{esc(ui["sidebar"])}">',
@@ -928,6 +1095,7 @@ def render_sidebar(ctx: dict) -> str:
             "\n".join(link_lines),
             "        </ul>",
             "      </nav>",
+            cta,
             "    </aside>",
         ]
     )
@@ -955,45 +1123,368 @@ def render_breadcrumbs(page: dict) -> str:
     )
 
 
-def render_footer(ctx: dict) -> str:
+def render_features_html() -> str:
+    cards = []
+    for icon, title, desc in LANDING_FEATURES:
+        cards.append(
+            '      <div class="feature-card">'
+            f'<div class="feature-icon">{svg_icon(icon)}</div>'
+            f'<h3>{esc(title)}</h3>'
+            f'<p>{esc(desc)}</p>'
+            '</div>'
+        )
+    return "\n".join(cards)
+
+
+def render_gallery_html() -> str:
+    items = existing_screenshots()
+    if not items:
+        return ""
+    first = items[0]
+    dims = png_dimensions(ROOT / "img" / first[0]) or (1120, 720)
+    parts = [
+        '<div class="showcase">',
+        '  <div class="showcase-stage">',
+        '    <button class="stage-frame" id="showcase-open" type="button" aria-label="查看大图">',
+        f'      <img id="showcase-image" src="{esc(site_path("/assets/img/" + first[0]))}" width="{dims[0]}" height="{dims[1]}" loading="lazy" decoding="async" alt="{esc(first[3])}">',
+        f'      <span class="stage-zoom" aria-hidden="true">{svg_icon("search")}</span>',
+        '    </button>',
+        '    <div class="stage-caption">',
+        f'      <div><strong id="showcase-title">{esc(first[1])}</strong><span id="showcase-desc">{esc(first[2])}</span></div>',
+        f'      <span class="stage-count"><span id="showcase-index">1</span> / {len(items)}</span>',
+        '    </div>',
+        '  </div>',
+        '  <div class="showcase-thumbs" role="tablist" aria-label="界面截图">',
+    ]
+    for index, (file, title, desc, alt) in enumerate(items):
+        dims = png_dimensions(ROOT / "img" / file) or (1120, 720)
+        selected = ' aria-selected="true"' if index == 0 else ' aria-selected="false"'
+        parts.append(
+            f'    <button class="thumb" type="button" role="tab" id="gallery-tab-{index}"{selected} '
+            f'data-index="{index}" data-src="{esc(site_path("/assets/img/" + file))}" data-alt="{esc(alt)}" '
+            f'data-title="{esc(title)}" data-desc="{esc(desc)}" aria-label="{esc(title)}">'
+            f'<img src="{esc(site_path("/assets/img/" + file))}" width="{dims[0]}" height="{dims[1]}" loading="lazy" decoding="async" alt="{esc(title)}">'
+            f'<span>{esc(title)}</span></button>'
+        )
+    parts.extend(["  </div>", "</div>"])
+    return "\n".join(parts)
+
+
+def render_faq_html() -> str:
+    items = []
+    for question, answer in LANDING_FAQ:
+        items.append(
+            '<details class="faq-item">'
+            f'<summary><span>{esc(question)}</span>{svg_icon("arrow", "faq-chevron")}</summary>'
+            f'<div class="faq-answer"><p>{esc(answer)}</p></div>'
+            '</details>'
+        )
+    return "\n".join(items)
+
+
+def render_search_modal(ui: dict) -> str:
+    return "\n".join(
+        [
+            '  <div class="search-overlay" id="search-overlay" hidden>',
+            '    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">',
+            f'      <h2 class="sr-only" id="search-title">{esc(ui["search"])}</h2>',
+            '      <div class="search-bar">',
+            f'        <span class="search-icon">{svg_icon("search")}</span>',
+            f'        <input id="search-input" type="search" placeholder="{esc(ui["search_placeholder"])}" autocomplete="off" spellcheck="false" aria-label="{esc(ui["search_placeholder"])}">',
+            f'        <button class="search-close" id="search-close" type="button" aria-label="{esc(ui["menu_close"])}">{CLOSE_ICON}</button>',
+            '        <kbd>Esc</kbd>',
+            '      </div>',
+            f'      <div class="search-results" id="search-results" role="listbox" aria-label="{esc(ui["search"])}"></div>',
+            f'      <div class="search-foot"><span>{esc(ui["search_hint"])}</span><span>{esc(ui["search_foot"])}</span></div>',
+            '    </div>',
+            '  </div>',
+        ]
+    )
+
+
+def render_doc_meta(ctx: dict) -> str:
     page = ctx["page"]
     ui = UI[page["ui_lang"]]
     version = ctx["version"]
+    edit_url = f"{REPO_URL}/edit/main/{page['source']}"
+    minutes = ctx.get("reading_minutes") or 1
+    lang_label = ui["lang_zh"] if page["lang"].startswith("zh") else ui["lang_en"]
+    chips = []
+    if version:
+        chips.append(f'<span class="meta-chip"><span class="meta-dot" aria-hidden="true"></span>v{esc(version)}</span>')
+    chips.append(f'<span class="meta-chip">{esc(ui["updated"])} {esc(SITE_UPDATED)}</span>')
+    chips.append(f'<span class="meta-chip">{esc(ui["reading_time"].replace("{minutes}", str(minutes)))}</span>')
+    chips.append(f'<span class="meta-chip">{esc(lang_label)}</span>')
+    return "\n".join(
+        [
+            '      <div class="doc-header">',
+            '        <div class="doc-meta">' + "".join(chips) + '</div>',
+            '        <div class="doc-actions">',
+            f'          <a class="btn sm" href="{esc(edit_url)}" target="_blank" rel="noopener noreferrer">{svg_icon("edit")}{esc(ui["edit_short"])}</a>',
+            f'          <a class="btn primary sm" href="{esc(RELEASES_URL + "/latest")}" target="_blank" rel="noopener noreferrer">{svg_icon("download")}{esc(ui["download"])} v{esc(version)}</a>',
+            '        </div>',
+            '      </div>',
+        ]
+    )
+
+
+DOC_PAGE_META = [
+    ("home", "/", "home"),
+    ("zh", "/zh/", "columns"),
+    ("en", "/en/", "book"),
+    ("dev", "/dev/", "terminal"),
+]
+
+
+def render_doc_pager(page: dict) -> str:
+    ui = UI[page["ui_lang"]]
+    cards = []
+    for key, route, icon in DOC_PAGE_META:
+        if key == page["key"]:
+            continue
+        title = ui.get(f"doc_{key}_title", key)
+        desc = ui.get(f"doc_{key}_desc", "")
+        cards.append(
+            f'        <a class="pager-card" href="{esc(site_path(route))}">'
+            f'<span class="pager-icon">{svg_icon(icon)}</span>'
+            f'<span class="pager-body"><strong>{esc(title)}</strong><span>{esc(desc)}</span></span>'
+            f'<span class="pager-arrow">{svg_icon("arrow")}</span>'
+            '</a>'
+        )
+    return "\n".join(
+        [
+            f'      <section class="doc-pager" aria-label="{esc(ui["prev_next"])}">',
+            f'        <p class="pager-heading">{esc(ui["prev_next"])}</p>',
+            '        <div class="pager-grid">',
+            "\n".join(cards),
+            '        </div>',
+            '      </section>',
+        ]
+    )
+
+
+def render_landing_mobile_nav(ui: dict, version: str) -> str:
     links = [
         (ui["home"], site_path("/"), False),
         (ui["zh"], site_path("/zh/"), False),
         (ui["en"], site_path("/en/"), False),
         (ui["dev"], site_path("/dev/"), False),
         ("GitHub", REPO_URL, True),
-        (ui["releases"], RELEASES_URL, True),
-        (ui["license"], site_path("/LICENSE.txt"), False),
+        (f'{ui["download"]} v{version}', RELEASES_URL + "/latest", True),
     ]
-    link_html = []
+    items = []
     for label, target, external in links:
-        if external:
-            link_html.append(
-                f'<a href="{esc(target)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
-            )
-        else:
-            link_html.append(f'<a href="{esc(target)}">{esc(label)}</a>')
-    meta_parts = ["MIT License", "Copyright (c) 2018 Paddy Xu"]
+        attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
+        items.append(f'    <a href="{esc(target)}"{attrs}>{esc(label)}</a>')
+    return "\n".join(
+        [
+            '  <nav class="landing-mobile-nav" id="landing-mobile-nav" aria-label="' + esc(ui["topnav"]) + '">',
+            '    <button class="landing-mobile-search" type="button" data-search-open>'
+            f'      {svg_icon("search")}<span>{esc(ui["search"])}</span><kbd>{esc(ui["search_kbd"])}</kbd>',
+            '    </button>',
+            "\n".join(items),
+            '  </nav>',
+            '  <div class="landing-mobile-backdrop" id="landing-mobile-backdrop" aria-hidden="true"></div>',
+        ]
+    )
+
+
+def render_landing_context(page: dict, version: str) -> dict:
+    return {
+        "page": page,
+        "headings": [],
+        "faq": LANDING_FAQ,
+        "description": page["description"],
+        "content": "",
+        "toc": "",
+        "version": version,
+        "tokens": [],
+        "reading_minutes": 1,
+        "site_description": page["description"],
+    }
+
+
+def render_landing_html(ctx: dict) -> str:
+    page = ctx["page"]
+    ui = UI[page["ui_lang"]]
+    version = ctx["version"]
+    if not LANDING_TEMPLATE.is_file():
+        raise FileNotFoundError(f"Missing landing template: {LANDING_TEMPLATE}")
+    template = normalize_newlines(LANDING_TEMPLATE.read_text(encoding="utf-8"))
+    replacements = {
+        "{{BASE}}": BASE_PATH,
+        "{{VERSION}}": version,
+        "{{UPDATED}}": SITE_UPDATED,
+        "{{REPO_URL}}": REPO_URL,
+        "{{RELEASES_URL}}": RELEASES_URL,
+        "{{RELEASES_LATEST}}": RELEASES_URL + "/latest",
+        "{{FEATURES_HTML}}": render_features_html(),
+        "{{GALLERY_HTML}}": render_gallery_html(),
+        "{{FAQ_HTML}}": render_faq_html(),
+    }
+    body = template
+    for key, value in replacements.items():
+        body = body.replace(key, value)
+    head = render_head(ctx)
+    header = render_header(page, ui, version, landing=True)
+    footer = render_footer(ctx)
+    search = render_search_modal(ui)
+    mobile_nav = render_landing_mobile_nav(ui, version)
+    lines = [
+        "<!doctype html>",
+        '<html lang="zh-CN" data-theme="light" data-theme-mode="auto">',
+        "<head>",
+        head,
+        "</head>",
+        '<body class="page-home page-landing">',
+        f'  <a class="skip-link" href="#main">{esc(ui["skip"])}</a>',
+        header,
+        mobile_nav,
+        '  <main class="landing-main" id="main">',
+        body.rstrip("\n"),
+        '  </main>',
+        footer,
+        search,
+        f'  <button class="back-to-top" id="back-to-top" type="button" aria-label="{esc(ui["back_top"])}" title="{esc(ui["back_top"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>',
+        f'  <script src="{esc(site_path("/assets/site.js"))}" defer></script>',
+        "</body>",
+        "</html>",
+        "",
+    ]
+    return "\n".join(line for line in lines if line != "")
+
+
+def build_search_index(contexts: list[dict]) -> str:
+    items: list[dict] = []
+    landing_entries = [
+        ("功能特性", "/#features", "只读浏览、结构查看、只读 SQL 与自动提示、CSV 导出、会话恢复、AI 助手、隐私安全与主题快捷键。"),
+        ("界面预览", "/#screenshots", "浅色与深色主题、表结构、SQL 查询、AI 助手与会话恢复截图。"),
+        ("安全与只读", "/#security", "只读连接、query_only、SQLite 授权回调、内嵌页面 CSP 与 DPAPI 加密。"),
+        ("快速开始", "/#quickstart", "下载安装包、在 QuickLook 中安装、按空格预览 .db/.sqlite 文件。"),
+        ("常见问题", "/#faq", "文件识别、只读保证、SQL 限制、会话与 API 密钥位置、AI 助手与界面语言。"),
+    ]
+    for title, route, snippet in landing_entries:
+        items.append({"page": "home", "pageLabel": "首页", "title": title, "url": site_path(route), "snippet": snippet})
+    for ctx in contexts:
+        page = ctx["page"]
+        if page["key"] == "home":
+            continue
+        ui = UI[page["ui_lang"]]
+        label = ui.get(page["key"], page["key"])
+        items.append({
+            "page": page["key"],
+            "pageLabel": label,
+            "title": page["title"],
+            "url": site_path(page["route"]),
+            "snippet": ctx["description"],
+        })
+        tokens = ctx.get("tokens") or []
+        current: dict | None = None
+
+        def flush() -> None:
+            nonlocal current
+            if current and current["title"]:
+                snippet = truncate_text(" ".join(current["parts"]), 180)
+                items.append({
+                    "page": page["key"],
+                    "pageLabel": label,
+                    "title": current["title"],
+                    "url": current["url"],
+                    "snippet": snippet,
+                })
+            current = None
+
+        index = 0
+        while index < len(tokens):
+            token = tokens[index]
+            if token.type == "heading_open":
+                level = int(token.tag[1:]) if token.tag[1:].isdigit() else 2
+                inline = tokens[index + 1] if index + 1 < len(tokens) else None
+                text = inline_text(inline).strip() if inline is not None else ""
+                heading_id = token.attrGet("id") or ""
+                if level in (2, 3):
+                    flush()
+                    if text and heading_id:
+                        current = {"title": text, "url": site_path(page["route"]) + "#" + heading_id, "parts": []}
+                elif level == 1:
+                    flush()
+                index += 3
+                continue
+            if current is not None and token.type in ("inline", "fence", "code_block"):
+                if token.type == "inline":
+                    text = clean_answer_text(token)
+                else:
+                    text = normalize_newlines(token.content).strip()
+                if text:
+                    current["parts"].append(text)
+            index += 1
+        flush()
+    return json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def render_footer(ctx: dict) -> str:
+    page = ctx["page"]
+    ui = UI[page["ui_lang"]]
+    version = ctx["version"]
+
+    def item(label: str, target: str, external: bool = False) -> str:
+        attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
+        return f'<li><a href="{esc(target)}"{attrs}>{esc(label)}</a></li>'
+
+    docs = [
+        item(ui["home"], site_path("/")),
+        item(ui["zh"], site_path("/zh/")),
+        item(ui["en"], site_path("/en/")),
+        item(ui["dev"], site_path("/dev/")),
+    ]
+    project = [
+        item("GitHub", REPO_URL, True),
+        item(ui["releases"], RELEASES_URL, True),
+        item(ui["issues"], ISSUES_URL, True),
+        item(ui["license"], site_path("/LICENSE.txt")),
+    ]
+    ecosystem = [
+        item(ui["footer_quicklook"], "https://github.com/QL-Win/QuickLook", True),
+        item(ui["footer_common"], "https://github.com/QL-Win/QuickLook.Common", True),
+        item(ui["footer_webview2"], "https://developer.microsoft.com/microsoft-edge/webview2/", True),
+        item(ui["footer_sitemap"], site_path("/sitemap.xml")),
+        item(ui["footer_llms"], site_path("/llms.txt")),
+    ]
+    chips = []
     if version:
-        meta_parts.append(f'{ui["version"]} {version}')
-    meta_parts.append(ui["footer_generated"])
+        chips.append(f'<span class="footer-chip">v{esc(version)}</span>')
+    chips.append('<span class="footer-chip">MIT License</span>')
+    chips.append('<span class="footer-chip">Windows 10/11</span>')
     return "\n".join(
         [
             '  <footer class="site-footer">',
-            '    <div class="footer-inner">',
+            '    <div class="footer-grid">',
             '      <div class="footer-brand">',
-            "        <strong>QuickLook.Plugin.SqliteViewer</strong>",
+            f'        <a class="brand footer-brand-link" href="{esc(site_path("/"))}">',
+            f'          <span class="brand-mark" aria-hidden="true">{DB_ICON}</span>',
+            '          <span class="brand-text"><span class="brand-full">QuickLook.Plugin.SqliteViewer</span><span class="brand-short">SQLite Viewer</span></span>',
+            '        </a>',
             f'        <p>{esc(ui["footer_tagline"])}</p>',
-            "      </div>",
-            f'      <nav class="footer-links" aria-label="{esc(ui["footer_nav"])}">',
-            "        " + "\n        ".join(link_html),
-            "      </nav>",
-            f'      <p class="footer-meta">{" · ".join(esc(part) for part in meta_parts)}</p>',
-            "    </div>",
-            "  </footer>",
+            f'        <div class="footer-chips">{"".join(chips)}</div>',
+            '      </div>',
+            '      <div class="footer-col">',
+            f'        <h3>{esc(ui["footer_docs"])}</h3>',
+            '        <ul>' + "".join(docs) + '</ul>',
+            '      </div>',
+            '      <div class="footer-col">',
+            f'        <h3>{esc(ui["footer_project"])}</h3>',
+            '        <ul>' + "".join(project) + '</ul>',
+            '      </div>',
+            '      <div class="footer-col">',
+            f'        <h3>{esc(ui["footer_ecosystem"])}</h3>',
+            '        <ul>' + "".join(ecosystem) + '</ul>',
+            '      </div>',
+            '    </div>',
+            '    <div class="footer-bottom">',
+            f'      <span>MIT License · {esc(ui["footer_copyright"])}</span>',
+            f'      <span>{("v" + esc(version) + " · ") if version else ""}{esc(ui["footer_generated"])}</span>',
+            '    </div>',
+            '  </footer>',
         ]
     )
 
@@ -1003,10 +1494,13 @@ def render_page_html(ctx: dict) -> str:
     ui = UI[page["ui_lang"]]
     breadcrumbs = render_breadcrumbs(page)
     head = render_head(ctx)
-    header = render_header(page, ui)
+    header = render_header(page, ui, ctx["version"])
     sidebar = render_sidebar(ctx)
     footer = render_footer(ctx)
-    body_class = f"page-{page['key']}"
+    doc_meta = render_doc_meta(ctx)
+    pager = render_doc_pager(page)
+    search = render_search_modal(ui)
+    body_class = f"page-{page['key']} page-doc"
     lines = [
         "<!doctype html>",
         f'<html lang="{esc(page["lang"])}" data-theme="light" data-theme-mode="auto">',
@@ -1015,18 +1509,23 @@ def render_page_html(ctx: dict) -> str:
         "</head>",
         f'<body class="{esc(body_class)}">',
         f'  <a class="skip-link" href="#main">{esc(ui["skip"])}</a>',
+        '  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>',
         header,
         '  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>',
         '  <div class="layout">',
         sidebar,
         '    <main class="main" id="main">',
         breadcrumbs if breadcrumbs else "",
+        doc_meta,
         '      <article class="prose">',
         ctx["content"].rstrip("\n"),
         "      </article>",
+        pager,
         "    </main>",
         "  </div>",
         footer,
+        search,
+        f'  <button class="back-to-top" id="back-to-top" type="button" aria-label="{esc(ui["back_top"])}" title="{esc(ui["back_top"])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>',
         f'  <script src="{esc(site_path("/assets/site.js"))}" defer></script>',
         "</body>",
         "</html>",
@@ -1065,13 +1564,15 @@ def render_404_html(version: str) -> str:
         "version": version,
     }
     head = render_head(ctx, is_404=True)
-    header = render_header(page, ui, include_menu=False)
+    header = render_header(page, ui, version, include_menu=False)
     footer = render_footer(ctx)
+    search = render_search_modal(ui)
     actions = [
         f'<a class="btn primary" href="{esc(site_path("/"))}">{esc(ui["back_home"])}</a>',
         f'<a class="btn" href="{esc(site_path("/zh/"))}">{esc(ui["zh"])}</a>',
         f'<a class="btn" href="{esc(site_path("/en/"))}">{esc(ui["en"])}</a>',
         f'<a class="btn" href="{esc(site_path("/dev/"))}">{esc(ui["dev"])}</a>',
+        f'<button class="btn" type="button" data-search-open>{svg_icon("search")}{esc(ui["search"])}</button>',
     ]
     lines = [
         "<!doctype html>",
@@ -1095,6 +1596,7 @@ def render_404_html(version: str) -> str:
         "    </main>",
         "  </div>",
         footer,
+        search,
         f'  <script src="{esc(site_path("/assets/site.js"))}" defer></script>',
         "</body>",
         "</html>",
@@ -1142,7 +1644,7 @@ def build_llms(home_description: str, version: str) -> str:
         "",
         "## Documentation",
         "",
-        f"- [首页（中文）]({absolute_url('/')}): 项目概览、核心功能、快速安装与快捷键速览。",
+        f"- [首页（中文）]({absolute_url('/')}): 项目概览、功能特性、界面预览、架构与只读安全、快速安装与常见问题。",
         f"- [中文完整说明]({absolute_url('/zh/')}): 系统要求、安装、使用与快捷键、会话恢复、AI 助手、只读与隐私安全、预览限制、数据保存位置、常见问题、构建与验证、许可证。",
         f"- [English Guide]({absolute_url('/en/')}): Full English documentation. The viewer interface is in Simplified Chinese.",
         f"- [构建与验证]({absolute_url('/dev/')}): 构建、打包与验证流程，包含隔离界面回归测试。",
@@ -1183,7 +1685,7 @@ def build_manifest(description: str) -> str:
         "start_url": site_path("/"),
         "scope": site_path("/"),
         "display": "standalone",
-        "background_color": "#17191f",
+        "background_color": "#0b1018",
         "theme_color": "#2563eb",
         "icons": [
             {"src": site_path("/assets/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
@@ -1197,7 +1699,10 @@ def generate_site() -> tuple[dict[str, bytes], dict]:
     version = read_version()
     contexts: list[dict] = []
     for page in PAGES:
-        contexts.append(render_page_source(page, version))
+        if page["key"] == "home":
+            contexts.append(render_landing_context(page, version))
+        else:
+            contexts.append(render_page_source(page, version))
     home_description = next(
         (ctx["description"] for ctx in contexts if ctx["page"]["key"] == "home"),
         PAGES[0]["fallback_description"],
@@ -1208,8 +1713,9 @@ def generate_site() -> tuple[dict[str, bytes], dict]:
         )
     files: dict[str, bytes] = {}
     for ctx in contexts:
-        html_text = render_page_html(ctx)
+        html_text = render_landing_html(ctx) if ctx["page"]["key"] == "home" else render_page_html(ctx)
         files[ctx["page"]["output"]] = html_text.encode("utf-8")
+    files[SEARCH_INDEX_FILE] = build_search_index(contexts).encode("utf-8")
     files["404.html"] = render_404_html(version).encode("utf-8")
     files["sitemap.xml"] = build_sitemap().encode("utf-8")
     files["robots.txt"] = build_robots().encode("utf-8")

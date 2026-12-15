@@ -4,7 +4,7 @@
 
 ## Documentation
 
-- [首页（中文）](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/): 项目概览、核心功能、快速安装与快捷键速览。
+- [首页（中文）](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/): 项目概览、功能特性、界面预览、架构与只读安全、快速安装与常见问题。
 - [中文完整说明](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/): 系统要求、安装、使用与快捷键、会话恢复、AI 助手、只读与隐私安全、预览限制、数据保存位置、常见问题、构建与验证、许可证。
 - [English Guide](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/): Full English documentation. The viewer interface is in Simplified Chinese.
 - [构建与验证](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/): 构建、打包与验证流程，包含隔离界面回归测试。
