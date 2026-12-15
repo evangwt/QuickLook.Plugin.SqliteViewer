@@ -1,74 +1,79 @@
 # CI/CD Configuration
 
-This directory contains GitHub Actions workflows for automated building, testing, and releasing of the QuickLook SQLite Viewer plugin.
+This directory contains GitHub Actions workflows for building, testing, documenting and releasing the QuickLook SQLite Viewer plugin.
 
 ## Workflows
 
 ### 1. Build and Release (`build-and-release.yml`)
-- **Triggers**: Push to main/master branch, new tags, and pull requests
-- **Purpose**: Builds the plugin and creates releases for tagged versions
+- **Triggers**: Push to `main`/`master`, version tags (`v*`), and pull requests.
+- **Purpose**: Builds the Release package, runs the database tests and creates GitHub releases.
 - **Features**:
-  - Builds both Debug and Release configurations
-  - Automatically updates version using git tags
-  - Creates `.qlplugin` package
-  - Uploads build artifacts
-  - Creates GitHub releases for tagged versions
-  - Separate PR build validation
+  - Restores NuGet packages with `dotnet restore` (including the `QuickLook.Common` project reference).
+  - Builds the Release configuration with MSBuild.
+  - Runs `tests/database.ps1` and uploads the `.qlplugin` package and `bin/Release/` artifacts.
+  - Pushes to `main` create a development pre-release; version tags create a stable GitHub Release with release notes.
 
 ### 2. Continuous Integration (`ci.yml`)
-- **Triggers**: Push to main/master/develop branches and pull requests
-- **Purpose**: Quick validation builds for development
+- **Triggers**: Push to `main`/`master`/`develop` and pull requests.
+- **Purpose**: Build validation and documentation site checks.
 - **Features**:
-  - Matrix build (Debug/Release configurations)
-  - Faster feedback for development
-  - Artifact retention for 14 days
+  - Matrix build for Debug and Release configurations (Release also runs `tests/database.ps1` and uploads `dist/*.qlplugin`).
+  - `docs` job: installs `Scripts/requirements-site.txt`, runs `python Scripts/build-site.py --check` and `python Scripts/validate-site.py`.
 
-### 3. CodeQL Security Analysis (`codeql.yml`)
-- **Triggers**: Push to main/master, pull requests, and weekly schedule
-- **Purpose**: Automated security and code quality analysis
+### 3. Deploy GitHub Pages (`pages.yml`)
+- **Triggers**: Push to `main` affecting docs inputs, plus `workflow_dispatch`.
+- **Purpose**: Publishes the static documentation site in `docs/` to GitHub Pages.
 - **Features**:
-  - Static code analysis for C# code
-  - Security vulnerability detection
-  - Code quality insights
+  - Rebuilds the site with `python Scripts/build-site.py`, verifies `docs/` is committed and up to date, and validates HTML/SEO/links/JSON-LD.
+  - Deploys with the official `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` actions.
+  - **One-time setup**: Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+### 4. Validate Workflows (`validate-workflows.yml`)
+- **Triggers**: Changes under `.github/workflows/**`.
+- **Purpose**: Parses every workflow file with PyYAML to catch YAML syntax errors.
+
+### 5. CodeQL Security Analysis (`codeql.yml`)
+- **Triggers**: Push to `main`/`master`, pull requests, and a weekly schedule.
+- **Purpose**: Automated security and code quality analysis for C# code.
+- **Note**: GitHub may automatically disable scheduled CodeQL runs after a period of inactivity; re-enable it from the Actions tab if needed.
 
 ## Usage
 
 ### For Developers
-1. **Regular Development**: Push to any branch triggers CI validation
-2. **Pull Requests**: Automated build verification runs on every PR
-3. **Security**: CodeQL analysis runs automatically and on schedule
+1. **Regular development**: push to a branch or open a pull request to run CI and the documentation checks.
+2. **Documentation changes**: edit `README.md`, `README_CN.md`, `README_EN.md` or `DEV_GUIDE.md`, then run `python Scripts/build-site.py` and commit `docs/`.
+3. **Local verification**: run `python Scripts/build-site.py --check` and `python Scripts/validate-site.py` before pushing.
 
 ### For Releases
-1. Create and push a tag: `git tag v1.2.3 && git push origin v1.2.3`
-2. GitHub Actions will automatically:
-   - Build the plugin
-   - Create a GitHub release
-   - Upload the `.qlplugin` file as a release asset
+1. Create and push a tag: `git tag v0.6.0 && git push origin v0.6.0`.
+2. GitHub Actions builds the plugin, runs the tests and publishes a GitHub Release with the `.qlplugin` asset.
 
 ### Build Artifacts
-- **Plugin Package**: `QuickLook.Plugin.SqliteViewer.qlplugin`
-- **Release Binaries**: Full build output from `bin/Release/`
+- **Plugin Package**: `QuickLook.Plugin.SqliteViewer.qlplugin` (from `dist/*.qlplugin`).
+- **Release Binaries**: full build output from `bin/Release/`.
 
 ## Requirements
-- Windows-based GitHub runners (required for .NET Framework builds)
-- Git history for version generation
-- Submodules support for QuickLook.Common dependency
+- Windows runners for the .NET Framework plugin build (MSBuild and .NET SDK 10.0.x).
+- Ubuntu runners with Python 3.12 for the documentation site jobs.
+- Git history and submodules for `QuickLook.Common`.
+- `docs/assets/` contains the static site assets; `docs/*.html` and metadata files are generated by `Scripts/build-site.py`.
 
 ## File Structure
 ```
 .github/
 ├── workflows/
-│   ├── build-and-release.yml    # Main build and release pipeline
-│   ├── ci.yml                   # Continuous integration
-│   ├── codeql.yml              # Security analysis
-│   └── README.md               # This file
+│   ├── build-and-release.yml    # Build, test and release pipeline
+│   ├── ci.yml                   # Build matrix and docs validation
+│   ├── pages.yml                # GitHub Pages build and deployment
+│   ├── validate-workflows.yml   # Workflow YAML syntax check
+│   ├── codeql.yml               # Security analysis
+│   └── README.md                # This file
 ```
 
 ## Status Badges
-Add these to your main README.md to show build status:
 
 ```markdown
-[![Build and Release](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/build-and-release.yml/badge.svg)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/build-and-release.yml)
-[![CI](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/codeql.yml/badge.svg)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/codeql.yml)
+[![CI](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/pages.yml)
+[![Build and Release](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/build-and-release.yml/badge.svg?branch=main)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/build-and-release.yml)
 ```

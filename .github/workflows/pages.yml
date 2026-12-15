@@ -60,6 +60,7 @@ jobs:
       - name: Verify committed docs are up to date
         run: |
           python Scripts/build-site.py --check
+          python Scripts/validate-site.py
           git diff --exit-code -- docs
           test -z "$(git status --porcelain -- docs)"
 

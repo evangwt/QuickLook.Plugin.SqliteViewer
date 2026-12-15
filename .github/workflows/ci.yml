@@ -28,8 +28,10 @@ jobs:
     - name: Setup .NET Framework
       uses: microsoft/setup-msbuild@v2
 
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
 
     - name: Cache NuGet packages
       uses: actions/cache@v4
@@ -39,14 +41,8 @@ jobs:
         restore-keys: |
           ${{ runner.os }}-nuget-
 
-    - name: Restore NuGet packages
-      run: nuget restore ${{ env.SOLUTION_FILE_PATH }}
-
-    - name: Update version
-      shell: powershell
-      run: |
-        Set-Location Scripts
-        .\update-version.ps1
+    - name: Restore dependencies
+      run: dotnet restore QuickLook.Plugin.SqliteViewer.csproj
 
     - name: Build solution
       run: msbuild /m /p:Configuration=${{ matrix.configuration }} /p:Platform="Any CPU" ${{ env.SOLUTION_FILE_PATH }}
@@ -85,3 +81,6 @@ jobs:
 
     - name: Check GitHub Pages site is up to date
       run: python Scripts/build-site.py --check
+
+    - name: Validate generated site SEO, links and structured data
+      run: python Scripts/validate-site.py
