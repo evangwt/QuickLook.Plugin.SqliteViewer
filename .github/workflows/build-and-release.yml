@@ -130,23 +130,30 @@ jobs:
         body: |
           ## ${{ steps.version_info.outputs.RELEASE_NAME }}
           
-          ### Features
-          - Enhanced SQLite database viewing with tabbed interface
-          - Sidebar navigation for quick table access
-          - Performance optimizations for large databases
-          - Modern UI with dark theme support
-          - Custom SQL query execution
-          - Read-only filtering, sorting, cell inspection and current-page CSV export
+          ### Highlights
+          - 只读预览 `.db` / `.db3` / `.sqlite` / `.sqlite3`，校验 SQLite 3 文件头，不修改数据库文件
+          - 表与视图搜索、全表字面筛选、列排序、分页、单元格详情与复制
+          - 结构查看：字段类型、主键顺序、非空、默认值与生成列
+          - 单条只读 `SELECT` / `WITH` 查询、本地 SQL 自动提示、12 秒超时与取消
+          - CSV 导出（当前页、结构或 SQL 结果；UTF-8 BOM 与公式防护）
+          - 按数据库完整路径哈希 + Windows DPAPI 加密的会话恢复
+          - 可选 AI 助手：11 个平台预设、5 种接口格式、Ollama 模型下载
+          - 浅色 / 深色 / 跟随系统主题，QuickLook 4.6 按键适配
           
           ### Installation
           1. Download the `QuickLook.Plugin.SqliteViewer.qlplugin` file below
-          2. Preview the package with QuickLook and click Install
-          3. Restart QuickLook
+          2. Select the downloaded `.qlplugin` file in Explorer, press Space and click **安装** (Install)
+          3. Restart QuickLook, then press Space on a `.db` / `.sqlite` file
           
           ### System Requirements
           - Windows 10/11
           - .NET Framework 4.6.2 or higher
           - QuickLook 4.0 or higher (verified on 4.6.0.0)
+          - Microsoft Edge WebView2 Runtime
+          
+          ### Documentation
+          - 中文 / English: https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/
+          - 开发与验证: https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/
           
           ### Build Information
           - Commit: ${{ github.sha }}

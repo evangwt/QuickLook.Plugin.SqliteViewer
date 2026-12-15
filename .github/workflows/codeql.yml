@@ -39,25 +39,21 @@ jobs:
     - name: Setup .NET Framework
       uses: microsoft/setup-msbuild@v2
 
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
 
     - name: Cache NuGet packages
       uses: actions/cache@v4
       with:
         path: ~/.nuget/packages
-        key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.config') }}
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
         restore-keys: |
           ${{ runner.os }}-nuget-
 
     - name: Restore dependencies
-      run: nuget restore QuickLook.Plugin.SqliteViewer.sln
-
-    - name: Update version
-      shell: powershell
-      run: |
-        Set-Location Scripts
-        .\update-version.ps1
+      run: dotnet restore QuickLook.Plugin.SqliteViewer.csproj
 
     - name: Build
       run: msbuild /m /p:Configuration=Release /p:Platform="Any CPU" QuickLook.Plugin.SqliteViewer.sln
