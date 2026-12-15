@@ -150,7 +150,7 @@ jobs:
           ### System Requirements
           - Windows 10/11
           - .NET Framework 4.6.2 or higher
-          - QuickLook 3.7 or higher
+          - QuickLook 4.0 or higher (verified on 4.6.0.0)
           
           ### Build Information
           - Commit: ${{ github.sha }}
