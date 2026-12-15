@@ -310,6 +310,7 @@ html[data-theme="dark"] .grad-text { background: linear-gradient(120deg, #93c5fd
 
 /* Sections */
 .section { padding: 84px 0; }
+.section, .cta-section { scroll-margin-top: 84px; }
 .section-alt { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .section-head { max-width: 720px; margin: 0 auto 40px; text-align: center; }
 .section-kicker { margin: 0 0 10px; font-size: 0.75rem; font-weight: 780; letter-spacing: 0.13em; text-transform: uppercase; color: var(--primary); }
