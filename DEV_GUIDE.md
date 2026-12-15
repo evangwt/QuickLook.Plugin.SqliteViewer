@@ -1,104 +1,58 @@
-# QuickLook.Plugin.SqliteViewer ¿ª·¢Ö¸ÄÏ
+# æ„å»ºä¸éªŒè¯
 
-## ÏîÄ¿ÉèÖÃ
+ä½¿ç”¨ Windowsã€.NET SDKã€.NET Framework 4.6.2 å¼€å‘åŒ…å’Œ Windows PowerShell 5.1ã€‚é¦–æ¬¡æ£€å‡ºååˆå§‹åŒ– `QuickLook.Common` å­æ¨¡å—ï¼Œå¹¶ç¡®è®¤ `QuickLook.Common/QuickLook.Common.csproj` å­˜åœ¨ã€‚
 
-±¾ÏîÄ¿Ê¹ÓÃ Git ×ÓÄ£¿éÒıÓÃ¹Ù·½ QuickLook.Common ¿â¡£
-
-### ³õÊ¼»¯ÏîÄ¿
-
-¿ËÂ¡²Ö¿âºó£¬ĞèÒª³õÊ¼»¯×ÓÄ£¿é£º
-
-```bash
-git clone https://github.com/evangwt/QuickLook.Plugin.SqliteViewer.git
-cd QuickLook.Plugin.SqliteViewer
+```powershell
 git submodule update --init --recursive
+dotnet build QuickLook.Plugin.SqliteViewer.csproj -c Release
+if ($LASTEXITCODE -ne 0) { throw 'æ„å»ºå¤±è´¥' }
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1
 ```
 
-»òÕßÒ»´ÎĞÔ¿ËÂ¡°üº¬×ÓÄ£¿é£º
+ç‰ˆæœ¬ç”±ä¸»é¡¹ç›®çš„ `Version` æŒ‡å®šã€‚æ„å»ºæ—¶ç”Ÿæˆç¨‹åºé›†ç‰ˆæœ¬ä¸æ’ä»¶å…ƒæ•°æ®ã€‚Release æ„å»ºè‡ªåŠ¨ç”Ÿæˆ `dist/QuickLook.Plugin.SqliteViewer-<ç‰ˆæœ¬>.qlplugin`ã€‚æ‰“åŒ…æ¸…å•åœ¨ `Scripts/pack-zip.ps1`ï¼ŒåŒ…å« x86 å’Œ x64 åŸç”Ÿä¾èµ–ã€‚è¿è¡Œæ—¶ä¸æ‰“åŒ… `QuickLook.Common.dll`ï¼Œç”± QuickLook å®¿ä¸»æä¾›ã€‚
 
-```bash
-git clone --recurse-submodules https://github.com/evangwt/QuickLook.Plugin.SqliteViewer.git
+## ä»£ç å…¥å£
+
+- `Plugin.cs` æ£€æŸ¥æ‰©å±•åå’Œæ–‡ä»¶å¤´ï¼Œç®¡ç†é¢„è§ˆç”Ÿå‘½å‘¨æœŸã€‚
+- `WebpagePanel.cs` åªå‘ WebView2 æä¾› DLL å†…åµŒçš„ HTMLã€CSS å’Œ JSã€‚ä¿®æ”¹åéœ€è¦é‡æ–°ç¼–è¯‘ã€‚
+- `static/js/app.js` ç®¡ç†è¡¨æ ¼ã€ç»“æ„ã€SQL ç»“æœã€å¤åˆ¶ã€CSV å¯¼å‡ºã€ä¸»é¢˜ä¸å¿«æ·é”®ã€‚
+- `static/js/completion.js` è§£æå…‰æ ‡ä¸Šä¸‹æ–‡å¹¶æŒ‰éœ€è¯»å–å­—æ®µã€‚`static/js/assistant.js` å¤„ç†æ¨¡å‹è®¾ç½®ã€æé—®å’Œ SQL é¢„è§ˆã€‚
+- `static/js/session.js` åªæå–ç•Œé¢çŠ¶æ€å’Œè‰ç¨¿ã€‚`Services/SessionStore.cs` æŒ‰å®Œæ•´è·¯å¾„å“ˆå¸ŒåŒºåˆ†æ–‡ä»¶ï¼Œé€šè¿‡ DPAPI åŠ å¯†å¹¶åŸå­æ›¿æ¢ `QuickLook.Plugin.SqliteViewer/Sessions/*.bin`ã€‚é¡µé¢è¾“å…¥åç«‹å³å‘å®¿ä¸»å‘é€çŠ¶æ€ï¼Œå®¿ä¸»åœ¨ 300 æ¯«ç§’å†…åˆå¹¶å†™å…¥ï¼Œæ’ä»¶å¸è½½å‰å†™å…¥æœ€åä¸€æ¬¡æ›´æ”¹ã€‚
+- `PreviewKeys.cs` è¯†åˆ« QuickLook 4.6 å†…éƒ¨çš„æ‰˜ç®¡æŒ‰é”®åˆ†å‘å™¨ã€‚çª—å£æ¿€æ´»æ—¶æŒ‰å½“å‰ç„¦ç‚¹åˆ†é…å†²çªæŒ‰é”®ï¼Œçª—å£å¤±ç„¦æˆ–æ’ä»¶å¸è½½æ—¶è¿˜åŸåŸå§‹å¤„ç†å™¨ã€‚æ²¡æœ‰æ–°å¢ç³»ç»Ÿé”®ç›˜é’©å­ã€‚å®¿ä¸»æ¥å£ä¸åŒ¹é…æ—¶ä¿ç•™åŸæ¥çš„æŒ‰é”®è¡Œä¸ºã€‚å®¿ä¸»å‡çº§ååº”é‡è·‘å…¼å®¹æµ‹è¯•å¹¶åœ¨çœŸå®çª—å£å¤æµ‹ã€‚
+- `Services/ModelService.cs` è´Ÿè´£æ¨¡å‹è¯·æ±‚ã€ä¸‹è½½è¿›åº¦å’Œå“åº”è§£æã€‚`Services/ModelSettings.cs` åœ¨ QuickLook ç”¨æˆ·ç›®å½•çš„ `QuickLook.Plugin.SqliteViewer/model.json` ä¸­ä¿å­˜é…ç½®ã€‚å¯†é’¥é€šè¿‡ DPAPI åŠ å¯†å¹¶ç»‘å®šæ¥å£åœ°å€å’Œæ ¼å¼ã€‚
+- `Bridge/ScriptBridge.cs` å¤„ç†è¯·æ±‚å’Œé”™è¯¯ã€‚é¡µé¢é€šè¿‡ WebView2 æ¶ˆæ¯ä¼ é€’è¯·æ±‚ç¼–å·ï¼Œåˆ‡æ¢æ“ä½œæ—¶å–æ¶ˆä¸Šä¸€æ¬¡è¯»å–ã€‚
+- `Services/DatabaseService.cs` ä½¿ç”¨ç‹¬ç«‹çš„åªè¯»è¿æ¥ï¼ŒæŸ¥è¯¢ç»“æŸåé‡Šæ”¾ã€‚è¡¨åå–è‡ªç›®å½•å¹¶å¼•ç”¨ï¼Œç­›é€‰å€¼ä½¿ç”¨å‚æ•°ã€‚SQL é€šè¿‡ SQLite æˆæƒå›è°ƒé™åˆ¶æ“ä½œã€‚
+
+## éªŒæ”¶
+
+æ•°æ®åº“æµ‹è¯•æ–°å»ºä¸´æ—¶åº“ï¼Œæ£€æŸ¥æ–‡ä»¶è¯†åˆ«ã€åµŒå…¥èµ„æºã€ç›®å½•ã€åˆ†é¡µã€ç­›é€‰ã€æ’åºã€åªè¯» SQLã€å–æ¶ˆå’Œæ–‡ä»¶å“ˆå¸Œã€‚å‘å¸ƒå‰è¿˜éœ€åœ¨ç›®æ ‡ QuickLook ç‰ˆæœ¬ä¸­å®‰è£…åŒ…ï¼Œæ£€æŸ¥åˆ‡æ¢æ–‡ä»¶ã€ç¼©æ”¾ã€ä¸»é¢˜ã€å¿«æ·é”®ã€å¤åˆ¶ã€ä¿å­˜ä¸å–æ¶ˆ CSVï¼Œä»¥åŠå…³é—­é¢„è§ˆåèƒ½å¦é‡Šæ”¾æ–‡ä»¶ã€‚
+
+### éš”ç¦»è¿è¡Œç•Œé¢å›å½’
+
+éœ€è¦ Python 3ã€Node.js åŠå¯ä» Node.js åŠ è½½çš„ `playwright-core`ï¼ˆå¯ç”¨ `NODE_PATH` æŒ‡å‘å·²æœ‰å®‰è£…ï¼Œæ— éœ€åœ¨ä»“åº“å†…å®‰è£…ä¾èµ–ï¼‰ã€‚ç”¨ Windows PowerShell 5.1 åœ¨ä»“åº“æ ¹ç›®å½•æ‰§è¡Œã€‚æµ‹è¯•åœ¨ç‹¬ç«‹ WPF çª—å£ä¸­åŠ è½½è§£å‹åçš„æ’ä»¶ï¼Œä½¿ç”¨å·²å®‰è£…çš„ QuickLook.Common å’Œç‹¬ç«‹çš„ WebView2 é…ç½®ç›®å½•ã€‚è¯·é€‰æ‹©ç©ºé—²çš„æœ¬åœ°è°ƒè¯•ç«¯å£ã€‚`tests/keys.ps1` é»˜è®¤è¯»å– `%LOCALAPPDATA%\Programs\QuickLook\QuickLook.exe`ï¼Œå…¶ä»–å®‰è£…ä½ç½®å¯é€šè¿‡ `-QuickLook` æŒ‡å®šã€‚
+
+```powershell
+$folder = (New-Item -ItemType Directory -Path "output/playwright/$([guid]::NewGuid())").FullName
+$package = (Get-ChildItem -Path dist -Filter 'QuickLook.Plugin.SqliteViewer-*.qlplugin' |
+    Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory($package, $folder)
+Copy-Item -LiteralPath "$env:LOCALAPPDATA\Programs\QuickLook\QuickLook.Common.dll" -Destination $folder
+New-Item -ItemType File -Path "$folder/portable.lock" | Out-Null
+powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests/keys.ps1 -Folder $folder
+if ($LASTEXITCODE -ne 0) { throw 'QuickLook æŒ‰é”®å…¼å®¹æ€§éªŒè¯å¤±è´¥' }
+python tests/fixture.py $folder
+if ($LASTEXITCODE -ne 0) { throw 'æµ‹è¯•åº“åˆ›å»ºå¤±è´¥' }
+$sample = (Get-ChildItem -Path $folder -Filter '*.sqlite').FullName
+$arguments = "-NoProfile -STA -ExecutionPolicy Bypass -File tests/host.ps1 -Folder `"$folder`" -Sample `"$sample`" -Port 19745"
+$hostProcess = Start-Process powershell.exe -WindowStyle Hidden -ArgumentList $arguments -PassThru
+try {
+    node tests/viewer.cjs 19745 $folder
+    if ($LASTEXITCODE -ne 0) { throw 'ç•Œé¢å›å½’å¤±è´¥' }
+} finally {
+    New-Item -ItemType File -Path "$folder/stop" | Out-Null
+    $hostProcess.WaitForExit(10000)
+}
 ```
 
-### ¹¹½¨ÏîÄ¿
-
-¹¹½¨ Release °æ±¾£¨»á×Ô¶¯Éú³É .qlplugin ²å¼ş°ü£©£º
-
-```bash
-dotnet build -c Release
-```
-
-Éú³ÉµÄ²å¼ş°üÎ»ÓÚ `dist/QuickLook.Plugin.SqliteViewer-{version}.qlplugin`
-
-### °æ±¾¹ÜÀí
-
-ÏîÄ¿Ö§³ÖÁ½ÖÖ°æ±¾¹ÜÀí·½Ê½£º
-
-1. **Git Tag ×Ô¶¯°æ±¾**£¨Ä¬ÈÏ£©£º
-   - ÉèÖÃ `UseGitTagVersion=true`£¨ÒÑÄ¬ÈÏÆôÓÃ£©
-   - °æ±¾ºÅ´Ó `git describe --tags --always` ×Ô¶¯ÍÆµ¼
-   - Èç¹ûÃ»ÓĞ tag£¬Ê¹ÓÃÊÖ¶¯ÉèÖÃµÄ `PluginVersion`
-
-2. **ÊÖ¶¯°æ±¾**£º
-   - ÔÚ `.csproj` ÖĞĞŞ¸Ä `<PluginVersion>` ÊôĞÔ
-   - »òÍ¨¹ıÃüÁîĞĞ¸²¸Ç£º`dotnet build -c Release /p:PluginVersion=1.0.0`
-
-### ×ÓÄ£¿é¸üĞÂ
-
-¸üĞÂ QuickLook.Common µ½×îĞÂ°æ±¾£º
-
-```bash
-cd QuickLook.Common
-git pull origin master
-cd ..
-git add QuickLook.Common
-git commit -m "Update QuickLook.Common submodule"
-```
-
-### ´ò°üËµÃ÷
-
-Release ¹¹½¨»á×Ô¶¯Ö´ĞĞÒÔÏÂ²Ù×÷£º
-
-1. ¸´ÖÆ²å¼ş DLL¡¢ÅäÖÃÎÄ¼şºÍ static ×ÊÔ´µ½ÁÙÊ±Ä¿Â¼
-2. ÅÅ³ı `QuickLook.Common.dll`£¨ÓÉËŞÖ÷³ÌĞòÌá¹©£©
-3. °üº¬ËùÓĞÆäËûÒÀÀµ DLL
-4. ¿ÉÑ¡°üº¬ PDB µ÷ÊÔ·ûºÅ
-5. ´ò°üÎª .qlplugin ÎÄ¼ş£¨±¾ÖÊÊÇ ZIP£©
-
-### ÏîÄ¿½á¹¹
-
-```
-QuickLook.Plugin.SqliteViewer/
-©À©¤©¤ QuickLook.Common/          # Git ×ÓÄ£¿é£¨¹Ù·½¿â£©
-©À©¤©¤ static/                    # Ç°¶Ë×ÊÔ´£¨HTML/CSS/JS£©
-©À©¤©¤ dist/                      # Éú³ÉµÄ²å¼ş°ü£¨²»ÄÉÈë°æ±¾¿ØÖÆ£©
-©À©¤©¤ Plugin.cs                  # ²å¼şÖ÷Âß¼­
-©À©¤©¤ WebpagePanel.cs           # WebView2 ·â×°
-©À©¤©¤ Logger.cs                  # ÈÕÖ¾¹¤¾ß
-©¸©¤©¤ QuickLook.Plugin.SqliteViewer.csproj
-```
-
-### ³£¼ûÎÊÌâ
-
-**Q: ×ÓÄ£¿éÎ´³õÊ¼»¯£¿**
-A: ÔËĞĞ `git submodule update --init --recursive`
-
-**Q: QuickLook.Common ±àÒëÊ§°Ü£¿**
-A: È·±£ÏÈ¹¹½¨ QuickLook.Common ÏîÄ¿£º`dotnet build QuickLook.Common\QuickLook.Common.csproj`
-
-**Q: ÈçºÎ½ûÓÃ Git Tag °æ±¾£¿**
-A: ÔÚ `.csproj` ÖĞÉèÖÃ `<UseGitTagVersion>false</UseGitTagVersion>`
-
-### ¹±Ï×Ö¸ÄÏ
-
-1. Fork ±¾²Ö¿â
-2. ´´½¨ÌØĞÔ·ÖÖ§£º`git checkout -b feature/your-feature`
-3. Ìá½»¸ü¸Ä£º`git commit -am 'Add some feature'`
-4. ÍÆËÍµ½·ÖÖ§£º`git push origin feature/your-feature`
-5. Ìá½» Pull Request
-
----
-
-¸ü¶àĞÅÏ¢Çë²Î¿¼£º
-- [QuickLook ¹Ù·½ÎÄµµ](https://github.com/QL-Win/QuickLook)
-- [QuickLook.Common ²Ö¿â](https://github.com/QL-Win/QuickLook.Common)
+æˆªå›¾ä¸æµ‹è¯•åº“ä¿ç•™åœ¨ `$folder`ã€‚è„šæœ¬æ£€æŸ¥é¡µé¢ç”Ÿæˆçš„ CSV å­—æ®µï¼Œä¸æ“ä½œç³»ç»Ÿå‰ªè´´æ¿å’Œæ–‡ä»¶å¯¹è¯æ¡†ã€‚`tests/session.cjs` åœ¨ä¸¤ä¸ªåŒåæ•°æ®åº“é—´åˆ‡æ¢ï¼Œæ£€æŸ¥æ¢å¤ã€æ”¾å¼ƒå’Œå…³é—­æ¢å¤ã€‚`tests/keys.ps1` åœ¨ç‹¬ç«‹è¿›ç¨‹åŠ è½½æœ¬æœº QuickLook ç¨‹åºé›†ï¼Œæ£€æŸ¥æŒ‰é”®å½’å±ä¸äº‹ä»¶è¿˜åŸï¼Œä¸å®‰è£…ç³»ç»Ÿé’©å­æˆ–å‘é€æ¡Œé¢æŒ‰é”®ã€‚`tests/assistant.cjs` åœ¨å›ç¯åœ°å€æ¨¡æ‹Ÿäº”ç§æ¥å£ï¼ŒéªŒè¯è¯·æ±‚å†…å®¹ã€ä¼šè¯æ¢å¤æ—¶ä¸é‡å¤è¯·æ±‚ã€å¯†é’¥å¤ç”¨èŒƒå›´ã€ä¸‹è½½ã€å–æ¶ˆå’Œé”™è¯¯å¤„ç†ã€‚è¯·ä½¿ç”¨ç‹¬ç«‹ä¸”æ²¡æœ‰æ¨¡å‹é…ç½®çš„ä¾¿æºç›®å½•ã€‚çœŸå®æ¨ç†éœ€å•ç‹¬å¯åŠ¨ Ollama éªŒè¯ã€‚
