@@ -1,238 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SQLite Viewer</title>
-    <link rel="stylesheet" href="./styles.css">
-    <script src="./vue2.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>SQLite 预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/completion.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/session.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
-
 <body>
-    <div id="app">
-        <!-- Global Loading Overlay -->
-        <div v-show="isLoading" class="loading-overlay">
-            <div class="loading-spinner"></div>
-            <div class="loading-text">{{ loadingMessage }}</div>
-        </div>
-
-        <!-- Header Section -->
-        <div class="header">
-            <h1 class="app-title">📊 SQLite Database Viewer</h1>
-            <div class="header-stats">
-                <span class="stat-item">{{ tableNames.length }} 表</span>
-                <span class="stat-item">{{ activeTabs.length }} 打开的标签</span>
-            </div>
-        </div>
-
-        <!-- Main Layout: Sidebar + Tabs -->
-        <div class="main-layout">
-            <!-- Sidebar: Table List -->
-            <div class="sidebar">
-                <div class="sidebar-header">
-                    <h3>📋 数据表</h3>
-                    <div class="sidebar-search">
-                        <input 
-                            type="text" 
-                            v-model="sidebarSearchQuery" 
-                            placeholder="🔍 搜索表..."
-                            class="sidebar-search-input"
-                        />
-                    </div>
-                </div>
-                
-                <div class="sidebar-content">
-                    <!-- Table List -->
-                    <div class="table-list">
-                        <div v-for="tableName in filteredTableNames" :key="tableName" 
-                             class="table-item" :class="{ 'active': hasActiveTab(tableName) }"
-                             @click="openTableTab(tableName)"
-                             @dblclick="openTableTab(tableName, true)">
-                            <div class="table-item-content">
-                                <div class="table-name">{{ tableName }}</div>
-                                <div class="table-info" v-if="tableInfoCache[tableName]">
-                                    <span class="table-row-count">{{ tableInfoCache[tableName].estimatedRowCount }} 行</span>
-                                    <span class="table-col-count">{{ tableInfoCache[tableName].columns.length }} 列</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Custom SQL Button -->
-                    <div class="sidebar-actions">
-                        <button @click="openCustomSqlTab()" class="custom-sql-btn">
-                            ⚡ 自定义 SQL 查询
-                        </button>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Main Content Area -->
-            <div class="main-content">
-                <!-- Tab Bar -->
-                <div class="tab-bar" v-if="activeTabs.length > 0">
-                    <div v-for="tab in activeTabs" :key="tab.id" 
-                         class="tab" 
-                         :class="{ 'active': tab.id === currentTabId }"
-                         @click="switchTab(tab.id)">
-                        <span class="tab-title">{{ tab.title }}</span>
-                        <button @click.stop="closeTab(tab.id)" class="tab-close">×</button>
-                    </div>
-                    <div class="tab-actions">
-                        <button @click="openCustomSqlTab()" class="new-tab-btn" title="新建 SQL 查询 (Ctrl+T)">+</button>
-                    </div>
-                </div>
-                
-                <!-- Tab Content -->
-                <div class="tab-content" v-if="currentTab">
-                    <!-- Table Data View -->
-                    <div v-if="currentTab.type === 'table'" class="table-view">
-                        <div v-if="currentTab.loading" class="tab-loading">
-                            <div class="loading-spinner"></div>
-                            <div>正在加载数据...</div>
-                        </div>
-                        
-                        <div v-else-if="currentTab.data" class="results-section">
-                            <div class="results-header">
-                                <h4>表: {{ currentTab.tableName }}</h4>
-                                <div class="results-info">
-                                    {{ currentTab.data.length }} 条记录 (限制显示前 100 条)
-                                </div>
-                            </div>
-                            
-                            <!-- Data Table -->
-                            <div class="table-container">
-                                <div class="table-wrapper">
-                                    <table class="data-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="row-number-header">#</th>
-                                                <th v-for="(column, columnIndex) in currentTab.columns" :key="columnIndex" class="column-header">
-                                                    {{ column }}
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr v-for="(row, rowIndex) in currentTab.data" :key="rowIndex" class="data-row">
-                                                <td class="row-number">{{ rowIndex + 1 }}</td>
-                                                <td v-for="(column, columnIndex) in currentTab.columns" :key="columnIndex" class="data-cell">
-                                                    <span class="cell-content" :title="row[column]">{{ formatCellValue(row[column]) }}</span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div v-else class="no-data">
-                            <p>没有数据可显示</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Custom SQL View -->
-                    <div v-else-if="currentTab.type === 'custom'" class="custom-sql-view">
-                        <!-- SQL Editor -->
-                        <div class="sql-editor-section">
-                            <div class="sql-editor-header">
-                                <h4>SQL 查询编辑器</h4>
-                                <div class="sql-actions">
-                                    <button @click="executeCustomSql()" 
-                                            class="execute-btn" 
-                                            :disabled="currentTab.loading">
-                                        {{ currentTab.loading ? '执行中...' : '▶ 执行查询' }}
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <textarea 
-                                v-model="currentTab.sql"
-                                placeholder="请输入 SQL 查询语句..."
-                                class="sql-textarea"
-                                rows="6"
-                            ></textarea>
-                        </div>
-                        
-                        <!-- Results Section -->
-                        <div v-if="currentTab.data" class="results-section">
-                            <div class="results-header">
-                                <h4>查询结果</h4>
-                                <div class="results-info">
-                                    {{ currentTab.data.length }} 条记录
-                                </div>
-                            </div>
-                            
-                            <!-- Data Table -->
-                            <div class="table-container">
-                                <div class="table-wrapper">
-                                    <table class="data-table">
-                                        <thead>
-                                            <tr>
-                                                <th class="row-number-header">#</th>
-                                                <th v-for="(column, columnIndex) in currentTab.columns" :key="columnIndex" class="column-header">
-                                                    {{ column }}
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr v-for="(row, rowIndex) in currentTab.data" :key="rowIndex" class="data-row">
-                                                <td class="row-number">{{ rowIndex + 1 }}</td>
-                                                <td v-for="(column, columnIndex) in currentTab.columns" :key="columnIndex" class="data-cell">
-                                                    <span class="cell-content" :title="row[column]">{{ formatCellValue(row[column]) }}</span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Loading State for Custom SQL -->
-                        <div v-else-if="currentTab.loading" class="tab-loading">
-                            <div class="loading-spinner"></div>
-                            <div>正在执行查询...</div>
-                        </div>
-                        
-                        <!-- Error State -->
-                        <div v-else-if="currentTab.error" class="error-state">
-                            <h4>查询出错</h4>
-                            <p>{{ currentTab.error }}</p>
-                        </div>
-                        
-                        <!-- Initial State -->
-                        <div v-else class="sql-placeholder">
-                            <div class="placeholder-content">
-                                <h3>💡 开始编写 SQL 查询</h3>
-                                <p>在上方编辑器中输入 SQL 查询语句，然后点击"执行查询"按钮。</p>
-                                <p>示例：<code>SELECT * FROM {{ tableNames[0] || 'table_name' }} LIMIT 10</code></p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Loading State -->
-                    <div v-if="currentTab.loading" class="tab-loading">
-                        <div class="loading-spinner"></div>
-                        <div>正在加载数据...</div>
-                    </div>
-                </div>
-
-                <!-- Welcome Screen -->
-                <div v-else class="welcome-screen">
-                    <div class="welcome-content">
-                        <h2>👋 欢迎使用 SQLite 数据库查看器</h2>
-                        <p>从左侧边栏选择一个表开始浏览数据，或创建自定义 SQL 查询。</p>
-                        <div class="welcome-actions">
-                            <button @click="openCustomSqlTab()" class="welcome-btn">
-                                ⚡ 创建 SQL 查询
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <button id="shade" aria-label="关闭侧栏" tabindex="-1"></button>
+  <aside id="sidebar" aria-label="数据库">
+    <header class="identity">
+      <div class="logo" data-icon="database"></div>
+      <div class="file">
+        <strong id="fileName">SQLite</strong>
+        <div class="meta"><span id="fileSize"></span><span data-icon="lock">只读</span></div>
+      </div>
+    </header>
+    <label class="search object-search" data-icon="search">
+      <input type="search" id="findObject" placeholder="搜索表和视图" aria-label="搜索表和视图" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </label>
+    <nav id="objects" aria-label="表和视图"></nav>
+    <footer>
+      <button id="sessionButton" data-icon="history" title="会话设置" disabled>会话</button>
+      <button id="keys" data-icon="keyboard">快捷键</button>
+      <button id="theme" class="icon-button" title="主题跟随系统" aria-label="切换主题" data-icon="monitor"></button>
+    </footer>
+  </aside>
+  <main>
+    <header class="top">
+      <button class="icon-button" id="toggle" data-icon="panel" title="切换侧栏 (Ctrl+B)" aria-label="切换侧栏" aria-controls="sidebar"></button>
+      <h1 id="title">SQLite</h1>
+      <div id="tabs" role="group" aria-label="查看方式">
+        <button data-tab="page" data-icon="grid" aria-pressed="true">数据</button>
+        <button data-tab="schema" data-icon="columns" aria-pressed="false">结构</button>
+        <button data-tab="query" data-icon="terminal" aria-pressed="false">SQL<span> 查询</span></button>
+      </div>
+      <div class="separator"></div>
+      <button id="refresh" class="icon-button" title="刷新 (Ctrl+R)" aria-label="刷新" data-icon="refresh"></button>
+    </header>
+    <div id="editor" hidden>
+      <textarea id="sql" rows="4" aria-label="SQL 查询" aria-autocomplete="list" aria-controls="suggestions" aria-haspopup="listbox" autocomplete="off" spellcheck="false" maxlength="65536" placeholder="输入 SELECT 或 WITH 查询"></textarea>
+      <div id="suggestions" role="listbox" aria-label="SQL 自动提示" hidden></div>
     </div>
-
-    <script src="./scripts.js"></script>
+    <section class="toolbar" aria-label="数据操作">
+      <label class="search" id="filterWrap" data-icon="search">
+        <input type="search" id="filter" placeholder="筛选当前表中的记录" aria-label="筛选记录" maxlength="256" autocomplete="off">
+        <kbd>Ctrl F</kbd>
+      </label>
+      <span id="schemaSummary" hidden></span>
+      <button id="run" data-icon="play" class="primary" title="运行查询 (Ctrl+Enter)" hidden>运行</button>
+      <button id="assistant" data-icon="spark" class="outlined" title="AI 助手" hidden>AI 助手</button>
+      <span id="queryHint" hidden>只读 · 最多 1,000 行</span>
+      <div class="spacer"></div>
+      <div class="copy-options">
+        <button id="copy" class="outlined" data-icon="copy" aria-expanded="false" aria-controls="copyList" title="复制">
+          <span class="action-text">复制</span><span data-icon="down"></span>
+        </button>
+        <div id="copyList" class="menu" hidden>
+          <button id="copyCell">复制单元格<kbd>Ctrl C</kbd></button>
+          <button id="copyRow">复制整行</button>
+          <button id="copyPage">复制当前页</button>
+        </div>
+      </div>
+      <button id="export" class="outlined" data-icon="download" title="导出当前页 CSV (Ctrl+E)"><span class="action-text">导出 CSV</span></button>
+    </section>
+    <section id="workspace" aria-label="预览">
+      <div id="viewport" tabindex="0" aria-label="结果表格"><table id="grid"></table></div>
+      <div id="status" role="status">
+        <div id="statusIcon" data-icon="grid"></div>
+        <strong id="statusTitle">正在读取数据库</strong>
+        <div id="message"></div>
+        <button class="outlined" id="recover" hidden></button>
+      </div>
+    </section>
+    <footer class="bottom">
+      <span id="summary" aria-live="polite"></span>
+      <div class="spacer"></div>
+      <div id="pager" hidden>
+        <label class="page-size">
+          <select aria-label="每页行数" id="size">
+            <option value="25">25 行 / 页</option>
+            <option value="50">50 行 / 页</option>
+            <option value="100" selected>100 行 / 页</option>
+            <option value="200">200 行 / 页</option>
+          </select>
+          <span data-icon="down"></span>
+        </label>
+        <div class="separator"></div>
+        <button id="first" data-icon="first" class="icon-button" title="首页" aria-label="首页"></button>
+        <button id="prev" data-icon="left" class="icon-button" title="上一页" aria-label="上一页"></button>
+        <input id="page" aria-label="页码" inputmode="numeric" autocomplete="off" value="1">
+        <span class="slash">/</span><span id="pages"></span>
+        <button id="next" data-icon="right" class="icon-button" title="下一页" aria-label="下一页"></button>
+        <button id="last" data-icon="last" class="icon-button" title="末页" aria-label="末页"></button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <header><h2 id="dialogTitle"></h2><button class="icon-button" id="close" data-icon="close" aria-label="关闭"></button></header>
+    <pre id="value"></pre>
+    <dl id="shortcuts" hidden>
+      <dt>搜索表和视图</dt><dd>Ctrl K</dd>
+      <dt>筛选记录</dt><dd>Ctrl F</dd>
+      <dt>切换侧栏</dt><dd>Ctrl B</dd>
+      <dt>切换单元格</dt><dd>↑ ↓ ← →</dd>
+      <dt>查看单元格</dt><dd>双击 / Enter</dd>
+      <dt>复制单元格</dt><dd>Ctrl C</dd>
+      <dt>导出当前页或查询结果</dt><dd>Ctrl E</dd>
+      <dt>运行 SQL</dt><dd>Ctrl Enter</dd>
+      <dt>显示自动提示</dt><dd>Ctrl Space</dd>
+      <dt>插入选中项</dt><dd>Tab / Enter</dd>
+      <dt>刷新数据库</dt><dd>Ctrl R</dd>
+      <dt>QuickLook 重载 / 全屏</dt><dd>F5 / F11</dd>
+    </dl>
+    <button id="copyValue" class="primary" data-icon="copy">复制</button>
+  </dialog>
+  <dialog id="sessionDialog" aria-labelledby="sessionTitle">
+    <header>
+      <h2 id="sessionTitle">当前文件的会话</h2>
+      <button class="icon-button" id="sessionClose" data-icon="close" aria-label="关闭会话设置"></button>
+    </header>
+    <label id="sessionChoice"><input type="checkbox" id="remember" checked>自动恢复上次会话</label>
+    <p id="sessionNote"></p>
+    <p id="sessionError" role="alert" hidden></p>
+    <div class="session-actions">
+      <button id="discard">放弃会话</button>
+      <div class="spacer"></div>
+      <button id="sessionCancel" class="outlined" hidden>取消</button>
+      <button id="sessionConfirm" class="primary">完成</button>
+    </div>
+  </dialog>
+  <dialog id="ai" aria-labelledby="aiTitle">
+    <header>
+      <h2 id="aiTitle">AI 助手</h2>
+      <div class="spacer"></div>
+      <button id="aiSettings" hidden>模型设置</button>
+      <button id="aiClose" class="icon-button" data-icon="close" aria-label="关闭助手"></button>
+    </header>
+    <fieldset id="aiSetup" hidden>
+      <div class="ai-pair">
+        <label>服务平台<select id="provider"></select></label>
+        <label>接口格式<select id="format">
+          <option value="ollama">Ollama</option>
+          <option value="chat">OpenAI Chat Completions</option>
+          <option value="responses">OpenAI Responses</option>
+          <option value="claude">Anthropic Messages</option>
+          <option value="gemini">Gemini GenerateContent</option>
+        </select></label>
+      </div>
+      <label>服务地址<input id="endpoint" type="url" autocomplete="off" spellcheck="false" maxlength="2048"></label>
+      <label>模型名称<span class="ai-line">
+        <input id="model" list="modelList" autocomplete="off" spellcheck="false" maxlength="180">
+        <button id="aiList" class="outlined" data-icon="refresh">读取本机模型</button>
+      </span></label>
+      <datalist id="modelList"></datalist>
+      <div id="offline">
+        <span>需启动本机 Ollama</span>
+        <button id="aiPull" data-icon="download">下载 Qwen2.5 Coder 1.5B（约 1 GB）</button>
+      </div>
+      <label id="keyWrap">API 密钥<input id="apiKey" type="password" autocomplete="new-password" maxlength="8192"></label>
+      <div class="ai-actions">
+        <button id="aiClear" hidden>清除设置</button>
+        <div class="spacer"></div>
+        <button id="aiBack" hidden>返回</button>
+        <button id="aiTest" class="outlined">测试连接</button>
+        <button id="aiSave" class="primary">保存</button>
+      </div>
+    </fieldset>
+    <fieldset id="aiQuery" hidden>
+      <div id="aiTarget"></div>
+      <textarea id="prompt" rows="4" maxlength="4000" aria-label="描述查询需求" placeholder="描述想查询的内容，例如按类别统计数量，取前 10 名" spellcheck="false"></textarea>
+      <label id="schemaChoice"><input type="checkbox" id="aiSchema" checked><span id="aiTable" class="ellipsis"></span></label>
+      <pre id="aiPreview" hidden></pre>
+      <div class="ai-actions">
+        <span id="aiScope"></span><div class="spacer"></div>
+        <button id="aiGenerate" class="primary" data-icon="spark">生成 SQL</button>
+        <button id="aiApply" class="primary" hidden>填入编辑器</button>
+      </div>
+    </fieldset>
+    <div class="ai-line" id="aiStatus" hidden>
+      <span id="aiNotice" role="status"></span><button id="aiCancel" class="outlined" hidden>取消</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
 </body>
-
 </html>
