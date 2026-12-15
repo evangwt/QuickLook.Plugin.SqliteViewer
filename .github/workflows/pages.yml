@@ -21,6 +21,7 @@ on:
       - 'DEV_GUIDE.md'
       - 'LICENSE.txt'
       - 'QuickLook.Plugin.SqliteViewer.csproj'
+      - 'site/**'
       - 'img/**'
       - 'Scripts/build-site.py'
       - 'Scripts/requirements-site.txt'

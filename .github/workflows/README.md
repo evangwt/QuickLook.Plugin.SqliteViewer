@@ -25,6 +25,7 @@ This directory contains GitHub Actions workflows for building, testing, document
 - **Purpose**: Publishes the static documentation site in `docs/` to GitHub Pages.
 - **Features**:
   - Rebuilds the site with `python Scripts/build-site.py`, verifies `docs/` is committed and up to date, and validates HTML/SEO/links/JSON-LD.
+  - The landing page is rendered from `site/landing.html` plus generated feature cards, screenshot gallery, FAQ and `assets/search-index.json`; docs pages are rendered from the READMEs and `DEV_GUIDE.md`.
   - Deploys with the official `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages` actions.
   - After deployment, the `notify` job submits the main URLs to IndexNow (Bing, Yandex, Seznam, Naver); failures are non-blocking.
   - **One-time setup**: Settings → Pages → Build and deployment → Source: GitHub Actions.
