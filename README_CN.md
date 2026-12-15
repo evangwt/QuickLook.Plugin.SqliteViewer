@@ -1,24 +1,54 @@
 # QuickLook.Plugin.SqliteViewer
 
+**QuickLook SQLite 数据库只读预览插件（Windows）**
+
 [![CI](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/evangwt/QuickLook.Plugin.SqliteViewer)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
+[![Releases](https://img.shields.io/badge/release-GitHub%20Releases-blue.svg)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/)
+[![Downloads](https://img.shields.io/github/downloads/evangwt/QuickLook.Plugin.SqliteViewer/total)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
 
-QuickLook 的 SQLite 只读预览插件。在 QuickLook 中按空格即可浏览表、视图和只读 SQL 结果，无需安装 SQLite 命令行工具。
+QuickLook.Plugin.SqliteViewer 是一款面向 Windows 的 QuickLook SQLite 插件，在资源管理器中按空格即可完成 SQLite 预览，无需安装单独的 SQLite 查看器或命令行工具。它以只读方式打开数据库，可浏览表和视图、筛选与排序记录、查看结构、运行只读 SQL 并导出 CSV；支持会话恢复、本地 SQL 自动提示，以及可选的 AI 助手（本机或云端模型生成 SQL）。
 
-[首页](README.md) · [English](README_EN.md) · [构建与验证](DEV_GUIDE.md) · [许可证](LICENSE.txt)
+预览界面运行在 WebView2 中，HTML、CSS 和 JavaScript 全部内嵌在插件 DLL 内；插件基于 .NET Framework 4.6.2，通过只读 SQLite 连接向页面提供数据。界面语言为简体中文。
 
-**目录**：[简介](#简介) · [功能特性](#功能特性) · [系统要求](#系统要求) · [安装](#安装) · [使用](#使用) · [会话恢复](#会话恢复) · [AI 助手](#ai-助手) · [只读与隐私安全](#只读与隐私安全) · [预览限制](#预览限制) · [数据保存位置](#数据保存位置) · [常见问题与排查](#常见问题与排查) · [构建与验证](#构建与验证) · [许可证与致谢](#许可证与致谢)
+> **只读提示**：插件不提供写入、建表、删除或修改数据的功能，也不会修改数据库文件；除可选的 AI 助手外，浏览、筛选、排序、自动提示和会话恢复都在本机完成，不需要联网。
+
+[首页](README.md) · [English](README_EN.md) · [在线文档（GitHub Pages）](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/) · [构建与验证](DEV_GUIDE.md) · [许可证](LICENSE.txt)
+
+**目录**
+
+- **入门**：[项目速览](#项目速览) · [适用场景](#适用场景) · [功能特性](#功能特性) · [系统要求](#系统要求) · [安装](#安装)
+- **使用**：[使用指南：浏览、筛选与只读 SQL](#使用指南浏览筛选与只读-sql) · [会话恢复](#会话恢复) · [AI 助手：本机与云端模型生成 SQL](#ai-助手本机与云端模型生成-sql)
+- **参考**：[只读与隐私安全](#只读与隐私安全) · [预览限制](#预览限制) · [数据保存位置](#数据保存位置) · [常见问题（FAQ）与排查](#常见问题faq与排查) · [文档导航](#文档导航) · [构建与验证](#构建与验证) · [反馈与贡献](#反馈与贡献) · [许可证与致谢](#许可证与致谢)
+
+> 界面语言为简体中文；下文中的按钮与提示均按界面原文引用。
 
 | 浅色主题 | 深色主题 |
 | --- | --- |
-| ![浅色主题：数据页签与侧栏](img/viewer-light.png) | ![深色主题：数据页签与侧栏](img/viewer-dark.png) |
+| ![QuickLook SQLite 插件浅色界面：只读预览 books 表、视图列表、筛选工具栏与分页](img/viewer-light.png) | ![QuickLook SQLite 插件深色界面：只读查看 SQLite 表数据、筛选与导出 CSV](img/viewer-dark.png) |
 
-## 简介
+## 项目速览
 
-QuickLook.Plugin.SqliteViewer 是一个适用于 Windows 的 [QuickLook](https://github.com/QL-Win/QuickLook) 插件。预览界面运行在 WebView2 中，HTML、CSS 和 JavaScript 全部内嵌在插件 DLL 内；插件基于 .NET Framework 4.6.2，通过只读 SQLite 连接向页面提供数据。界面语言为简体中文。
+| 项目 | 说明 |
+| --- | --- |
+| 类型 | QuickLook 插件（SQLite 数据库只读预览 / SQLite 查看器） |
+| 平台 | Windows 10 / 11（x64 或 x86） |
+| 支持格式 | `.db`、`.db3`、`.sqlite`、`.sqlite3`（校验 16 字节 SQLite 3 文件头） |
+| 宿主要求 | QuickLook 4.0 或更高版本；按键适配已在 QuickLook 4.6.0.0 上验证 |
+| 运行时 | .NET Framework 4.6.2+、Microsoft Edge WebView2 运行时 |
+| 界面语言 | 简体中文 |
+| 许可证 | MIT |
+| 在线文档 | [GitHub Pages](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/)（[中文完整手册](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/) · [English](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/) · [开发指南](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/)） |
 
-插件以只读方式打开数据库：不提供写入、建表、删除或修改数据的功能，也不会修改数据库文件。除可选的 AI 助手外，浏览、筛选、排序、自动提示和会话恢复都在本机完成，不需要联网。
+## 适用场景
+
+- 在资源管理器中快速查看 `.db` / `.sqlite` 文件，无需启动数据库管理工具。
+- 只读检查表结构、字段类型、主键顺序、默认值与生成列。
+- 浏览大表时按列筛选、排序、分页，定位并复制单元格值。
+- 用单条只读 SQL 做统计或核对，借助自动提示或 AI 助手生成查询草稿。
+- 将当前页、表结构或 SQL 结果导出为 CSV，交给表格软件分析。
+- 在同一路径反复打开数据库时，恢复筛选、排序、SQL 草稿和 AI 提问。
 
 ## 功能特性
 
@@ -61,9 +91,13 @@ QuickLook.Plugin.SqliteViewer 是一个适用于 Windows 的 [QuickLook](https:/
 - 文件头有效但内容损坏或无法读取的数据库，会在读取时提示“无法读取数据库，文件可能已加密或损坏”。
 - 仅预览主数据库（`main`）中的表和视图，名称以 `sqlite_` 开头的内部对象不会列出；不支持附加其他数据库。
 
-## 使用
+> **文件头校验**：加密 SQLite 文件（如 SQLCipher）通常因文件头不匹配而直接跳过预览；只有文件头有效但内容损坏或无法解析时，才会在读取时出现“无法读取数据库，文件可能已加密或损坏”。
 
-### 界面
+## 使用指南：浏览、筛选与只读 SQL
+
+以下按界面、浏览、筛选、单元格、结构、只读 SQL 与 CSV 顺序介绍；所有操作均为只读。
+
+### 界面与布局
 
 - **侧栏**：显示文件名、文件大小和“只读”标识；上方搜索表和视图，下方按“数据表”“视图”分组列出对象；底部有“会话”“快捷键”和主题切换按钮。
 - **主区域**：包含“数据”“结构”“SQL 查询”三个页签，以及刷新按钮。
@@ -72,7 +106,7 @@ QuickLook.Plugin.SqliteViewer 是一个适用于 Windows 的 [QuickLook](https:/
 - 窄窗口下侧栏变为抽屉，可通过 `Ctrl + B` 或点击遮罩关闭。
 - 主题默认跟随系统，点击主题按钮在“跟随系统 → 浅色 → 深色”之间切换；主题选择随会话保存。
 
-### 浏览数据
+### 浏览数据与分页
 
 - 打开数据库后默认选中列表中的第一个对象（优先数据表，按名称排序）。
 - 点击侧栏对象切换表或视图。切换对象会清空筛选、重置排序和页码；未修改的示例 SQL 会更新为新对象，已编辑的 SQL 草稿会保留。
@@ -105,7 +139,7 @@ QuickLook.Plugin.SqliteViewer 是一个适用于 Windows 的 [QuickLook](https:/
 - 视图同样可以查看结构；空表仍显示字段。
 - 结构页可复制全部结构行，或用 `Ctrl + E` 导出结构 CSV。
 
-### SQL 查询
+### 只读 SQL 查询与自动提示
 
 - 在“SQL 查询”页输入一条只读 `SELECT` 或 `WITH` 查询，按 `Ctrl + Enter` 或点击“运行”。
 - SQL 长度限制为 1 至 65,536 个字符，不能包含 NUL 字符；只能有一条语句。注释和引号内的分号不会被当作多语句。
@@ -126,7 +160,7 @@ ORDER BY 数量 DESC
 LIMIT 10;
 ```
 
-### 自动提示
+**自动提示**
 
 - 在 SQL 编辑器中输入时自动提示，也可按 `Ctrl + Space` 手动显示；光标位于注释或字符串内时不提示。
 - 提示内容包括关键字、常用函数、当前对象或查询中引用的表和视图、字段：语句开头提示 `SELECT` / `WITH`；`FROM` / `JOIN` 后提示表和视图；`表别名.` 提示该表字段；`main.` 提示表和视图；其他上下文提示字段、表和视图、关键字和函数。
@@ -191,10 +225,11 @@ LIMIT 10;
 ### 恢复行为
 
 - 切换文件、关闭预览或重启 QuickLook 后，重新打开同一路径的文件即可恢复。
-- 恢复 SQL 草稿和 AI 提问时**不会**自动运行 SQL，也不会请求模型；需要手动点击“运行”或“生成 SQL”。
 - 原表或视图仍存在时恢复所选对象、筛选、排序、分页、选中单元格和滚动位置；原对象不存在时回退到首个对象，已编辑的 SQL 草稿仍保留，并提示“原表已不存在，已保留查询草稿”。
 - 会话文件超过 2 MB、无法解密或损坏时，提示“上次会话无法读取，请重新开启恢复”，并以不启用恢复的状态打开。
 - 若数据库在会话保存后被修改，表结构或记录顺序的变化可能使会话恢复的行列位置指向不同记录。
+
+> **恢复安全**：恢复 SQL 草稿和 AI 提问时**不会**自动运行 SQL，也不会请求模型；需要手动点击“运行”或“生成 SQL”。
 
 ### 管理会话
 
@@ -206,7 +241,7 @@ LIMIT 10;
 
 移动或重命名数据库后路径哈希改变，不会恢复旧会话；若在同一路径替换为另一份数据库，建议先“放弃会话”再打开新文件。
 
-## AI 助手
+## AI 助手：本机与云端模型生成 SQL
 
 AI 助手是可选功能，仅用于根据自然语言问题生成只读 SQL；不配置模型时，浏览、筛选、排序、结构查看、SQL 查询和自动提示均可正常使用。
 
@@ -264,7 +299,8 @@ AI 助手是可选功能，仅用于根据自然语言问题生成只读 SQL；�
 - 模型输出会经过校验：必须是单条只读 `SELECT` 或 `WITH` 查询；插件会去除包裹的 `<think>...</think>` 内容和 Markdown 代码块围栏，再检查语句类型与长度。
 - 生成的 SQL 显示在预览区，不会自动执行。点击“填入编辑器”会关闭助手、用生成的 SQL 替换当前编辑器内容并聚焦编辑器；之后按 `Ctrl + Enter` 手动运行。
 - 请求失败时会显示具体原因（认证失败、接口或模型不存在、请求受限、HTTP 状态码、无法连接、响应格式错误等），可修改设置后重试。
-- 隐私提示：请确认服务地址可信，并避免在问题中粘贴敏感数据；附带结构会发送表名、字段名、类型和主键顺序，这些内容会离开本机发送到所选服务（本机模型除外）。
+
+> **隐私提示**：请确认服务地址可信，并避免在问题中粘贴敏感数据；附带结构会发送表名、字段名、类型和主键顺序，这些内容会离开本机发送到所选服务（本机模型除外）。
 
 ## 只读与隐私安全
 
@@ -311,7 +347,8 @@ AI 助手是可选功能，仅用于根据自然语言问题生成只读 SQL；�
 
 补充：
 
-- 筛选和排序可能扫描全表；大表上操作可能较慢，超过 12 秒会超时。
+> **性能提示**：筛选和排序可能扫描全表；大表操作可能较慢，超过 12 秒会超时。
+
 - 分页数据在每次翻页时重新查询；刷新（`Ctrl + R`）会重新读取目录和当前对象：当前对象仍存在时保留筛选、排序和页码并重新加载当前对象，对象不存在时回退到首个对象并重置。
 - 结构页和 SQL 查询页不分页；SQL 结果全部一次加载，最多受上述行数、单元格和文本总量限制。
 - 数据库文件在预览期间可能被其他程序写入；若表结构或记录顺序改变，会话恢复的行列位置可能对应不同记录。
@@ -337,7 +374,7 @@ QuickLook 通过 `QuickLook.Common` 的 `SettingHelper.LocalDataPath` 决定数�
 - `WebView2_SqliteViewer\` 是 WebView2 的用户数据目录，由运行时创建和管理。
 - 可在界面中使用“清除设置”“放弃会话”或“关闭并清除”清理对应数据；关闭 QuickLook 后也可以手动删除上述插件数据目录。删除 `WebView2_SqliteViewer` 会在下次预览时重新创建。
 
-## 常见问题与排查
+## 常见问题（FAQ）与排查
 
 ### 按空格没有预览，或文件没有反应？
 
@@ -428,6 +465,17 @@ QuickLook 通过 `QuickLook.Common` 的 `SettingHelper.LocalDataPath` 决定数�
 - 在“会话”中“放弃会话”或“关闭并清除”可清理会话。
 - 关闭 QuickLook 后，可手动删除 `QuickLook.Plugin.SqliteViewer` 和 `WebView2_SqliteViewer` 目录。
 
+## 文档导航
+
+| 文档 | 仓库链接 | 在线文档（GitHub Pages） | 内容 |
+| --- | --- | --- | --- |
+| 中文落地页 | [README.md](README.md) | [在线版](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/) | 项目速览、核心功能、快速安装、快捷键与精选 FAQ |
+| 完整中文手册（本页） | [README_CN.md](README_CN.md) | [在线版](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/) | 完整中文说明 |
+| English manual | [README_EN.md](README_EN.md) | [在线版](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/) | Full English guide (interface in Simplified Chinese) |
+| 开发与验证 | [DEV_GUIDE.md](DEV_GUIDE.md) | [在线版](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/) | 构建、打包与验证（当前为中文） |
+| MIT 许可证 | [LICENSE.txt](LICENSE.txt) | — | 许可证全文 |
+| 发布与下载 | [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases) | — | 最新 `.qlplugin` 与发布说明 |
+
 ## 构建与验证
 
 开发与验证步骤见 [DEV_GUIDE.md](DEV_GUIDE.md)（当前为中文）。概要：
@@ -436,7 +484,15 @@ QuickLook 通过 `QuickLook.Common` 的 `SettingHelper.LocalDataPath` 决定数�
 - 构建：`dotnet build QuickLook.Plugin.SqliteViewer.csproj -c Release`；Release 构建自动生成 `dist/QuickLook.Plugin.SqliteViewer-<版本>.qlplugin`（版本由项目文件指定，不在此处固定）。
 - 数据库测试：`powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1`，覆盖文件识别、嵌入资源、目录、分页、筛选、排序、只读 SQL、取消和文件哈希校验。
 - 界面与兼容性回归：`tests/keys.ps1`、`tests/viewer.cjs`、`tests/session.cjs`、`tests/assistant.cjs` 分别验证按键适配、界面流程、会话恢复和 AI 接口；详细步骤见 [DEV_GUIDE.md](DEV_GUIDE.md)。
-- CI：仓库包含 `Continuous Integration`、`Build and Release` 和 `CodeQL Security Analysis` 工作流，在 Windows 上构建并运行数据库测试；推送 `main` 会创建开发预发布，推送版本标签会创建 GitHub Release。
+- CI 与在线文档：仓库包含 `Continuous Integration`、`Build and Release`、`CodeQL Security Analysis`、`Deploy GitHub Pages` 和 `Validate Workflows` 工作流；CI 在 Windows 上构建并运行数据库测试，推送 `main` 会创建开发预发布，推送版本标签会创建 GitHub Release。在线文档由 `Scripts/build-site.py` 从三份 README 与 `DEV_GUIDE.md` 生成到 `docs/`，由 `.github/workflows/pages.yml` 部署到 GitHub Pages。
+
+## 反馈与贡献
+
+- **问题与建议**：通过 [GitHub Issues](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues) 报告问题或提出功能建议；报告时请注明 Windows 版本、QuickLook 版本、插件版本（见 [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)）以及复现步骤。
+- **获取新版本**：在 [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases) 下载最新 `.qlplugin`；版本与更新说明以 Releases 为准。
+- **QuickLook 宿主**：QuickLook 本身的安装与使用问题请前往 [QL-Win/QuickLook](https://github.com/QL-Win/QuickLook)。
+- **参与开发**：通过 [Pull Requests](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/pulls) 提交改进；提交前请阅读 [DEV_GUIDE.md](DEV_GUIDE.md)（[在线版](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/)），并运行相关测试；界面与按键回归测试说明见开发指南。
+- **隐私提醒**：请勿在 Issue、讨论或截图中公开 API 密钥、模型服务凭据或敏感数据库内容。
 
 ## 许可证与致谢
 

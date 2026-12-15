@@ -1,26 +1,54 @@
 # QuickLook.Plugin.SqliteViewer
 
+**Read-only SQLite viewer plugin for QuickLook on Windows**
+
 [![CI](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/evangwt/QuickLook.Plugin.SqliteViewer)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
+[![Releases](https://img.shields.io/badge/release-GitHub%20Releases-blue.svg)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/)
+[![Downloads](https://img.shields.io/github/downloads/evangwt/QuickLook.Plugin.SqliteViewer/total)](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)
 
-A read-only SQLite viewer plugin for [QuickLook](https://github.com/QL-Win/QuickLook) on Windows. Press Space on a database to browse tables, views and read-only SQL results without installing SQLite command-line tools.
+QuickLook.Plugin.SqliteViewer is a read-only SQLite viewer plugin for [QuickLook](https://github.com/QL-Win/QuickLook) on Windows. Press Space on a `.db` or `.sqlite` file in Explorer to preview SQLite databases without a separate SQLite viewer or command-line tool: browse tables and views, filter and sort rows, inspect schema, run read-only SQL, export CSV, restore sessions, and use local SQL completion or an optional AI assistant for SQL generation with local or cloud models.
 
-[Home (Chinese)](README.md) · [中文完整说明](README_CN.md) · [Developer guide](DEV_GUIDE.md) · [License](LICENSE.txt)
+The viewer runs in WebView2; its HTML, CSS and JavaScript are embedded in the plugin DLL. The plugin targets .NET Framework 4.6.2 and serves data to the page over read-only SQLite connections. The viewer interface is in Simplified Chinese.
 
-**Contents**: [Overview](#overview) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Session recovery](#session-recovery) · [AI assistant](#ai-assistant) · [Read-only and privacy](#read-only-and-privacy) · [Preview limits](#preview-limits) · [Data locations](#data-locations) · [FAQ and troubleshooting](#faq-and-troubleshooting) · [Build and verification](#build-and-verification) · [License and acknowledgments](#license-and-acknowledgments)
+> **Read-only note**: the plugin provides no write, schema-change, delete or data-modification features and does not modify the database file. Except for the optional AI assistant, browsing, filtering, sorting, completion and session recovery run locally without network access.
+
+[Home (Chinese)](README.md) · [中文完整手册](README_CN.md) · [Online docs (GitHub Pages)](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/) · [Developer guide](DEV_GUIDE.md) · [License](LICENSE.txt)
+
+**Contents**
+
+- **Getting started**: [At a glance](#at-a-glance) · [Use cases](#use-cases) · [Features](#features) · [Requirements](#requirements) · [Installation](#installation)
+- **Usage**: [Usage guide: browsing, filtering and read-only SQL](#usage-guide-browsing-filtering-and-read-only-sql) · [Session recovery](#session-recovery) · [AI assistant: SQL generation with local and cloud models](#ai-assistant-sql-generation-with-local-and-cloud-models)
+- **Reference**: [Read-only and privacy](#read-only-and-privacy) · [Preview limits](#preview-limits) · [Data locations](#data-locations) · [FAQ and troubleshooting](#faq-and-troubleshooting) · [Documentation](#documentation) · [Build and verification](#build-and-verification) · [Feedback and contributing](#feedback-and-contributing) · [License and acknowledgments](#license-and-acknowledgments)
 
 > The viewer interface is in Simplified Chinese. UI labels and messages are quoted in Chinese below, with English explanations.
 
 | Light theme | Dark theme |
 | --- | --- |
-| ![Light theme: data tab and sidebar](img/viewer-light.png) | ![Dark theme: data tab and sidebar](img/viewer-dark.png) |
+| ![QuickLook SQLite viewer plugin light theme: read-only preview of the books table, view list, filter toolbar and pagination on Windows](img/viewer-light.png) | ![QuickLook SQLite viewer plugin dark theme: read-only SQLite table data, filtering and CSV export](img/viewer-dark.png) |
 
-## Overview
+## At a glance
 
-QuickLook.Plugin.SqliteViewer is a plugin for [QuickLook](https://github.com/QL-Win/QuickLook) on Windows. The viewer runs in WebView2; its HTML, CSS and JavaScript are embedded in the plugin DLL. The plugin targets .NET Framework 4.6.2 and serves data to the page over read-only SQLite connections. The viewer interface is in Simplified Chinese.
+| Item | Details |
+| --- | --- |
+| Type | QuickLook plugin (read-only SQLite database preview / SQLite viewer) |
+| Platform | Windows 10 / 11 (x64 or x86) |
+| Supported formats | `.db`, `.db3`, `.sqlite`, `.sqlite3` (validated 16-byte SQLite 3 header) |
+| Host requirement | QuickLook 4.0 or later; key adaptation verified on QuickLook 4.6.0.0 |
+| Runtime | .NET Framework 4.6.2+, Microsoft Edge WebView2 Runtime |
+| UI language | Simplified Chinese |
+| License | MIT |
+| Online docs | [GitHub Pages](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/) ([full Chinese manual](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/) · [English](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/) · [developer guide](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/)) |
 
-The plugin opens databases read-only: it provides no write, schema-change, delete or data-modification features and does not modify the database file. Except for the optional AI assistant, browsing, filtering, sorting, completion and session recovery all run locally without network access.
+## Use cases
+
+- Quickly inspect `.db` / `.sqlite` files from Explorer without launching a database management tool.
+- Review schema, column types, primary key order, defaults and generated columns in read-only mode.
+- Filter, sort and page through large tables, then locate and copy cell values.
+- Run a single read-only SQL query for checks or summaries, with completion or an AI-generated draft.
+- Export the current page, schema or query results as CSV for spreadsheet analysis.
+- Resume filters, sorting, SQL drafts and AI questions when reopening the same database path.
 
 ## Features
 
@@ -63,9 +91,13 @@ To upgrade, install the newer `.qlplugin` the same way and restart QuickLook. Qu
 - A database with a valid header but corrupted or unreadable content reports “无法读取数据库，文件可能已加密或损坏” (cannot read the database; the file may be encrypted or corrupted) when read.
 - Only tables and views in the main database (`main`) are listed; internal objects whose names start with `sqlite_` are hidden. Attached databases are not supported.
 
-## Usage
+> **Header check**: encrypted SQLite files (such as SQLCipher) usually fail the 16-byte header check and never enter the preview; “无法读取数据库，文件可能已加密或损坏” appears only when a valid-header database has corrupted or unparseable content.
 
-### Interface
+## Usage guide: browsing, filtering and read-only SQL
+
+The sections below cover the interface, browsing, filtering, cells, schema, SQL and CSV export; all operations are read-only.
+
+### Interface and layout
 
 - **Sidebar**: file name, file size and a **只读** (read-only) badge; a search box for tables and views; objects grouped under **数据表** (Tables) and **视图** (Views); footer buttons **会话** (Session), **快捷键** (Shortcuts) and theme.
 - **Main area**: tabs **数据** (Data), **结构** (Schema) and **SQL 查询** (SQL Query), plus a refresh button.
@@ -74,7 +106,7 @@ To upgrade, install the newer `.qlplugin` the same way and restart QuickLook. Qu
 - In narrow windows the sidebar becomes a drawer; close it with `Ctrl + B` or by clicking the backdrop.
 - The theme follows the system by default; the theme button cycles system → light → dark. The choice is saved with the session.
 
-### Browsing data
+### Browsing and pagination
 
 - Opening a database selects the first object in the list (tables before views, sorted by name).
 - Click an object in the sidebar to switch tables or views. Switching clears the filter and resets sorting and paging; an unmodified sample SQL is replaced with the new object's sample, while an edited SQL draft is kept.
@@ -107,7 +139,7 @@ To upgrade, install the newer `.qlplugin` the same way and restart QuickLook. Qu
 - Views also have schema information; empty tables still show their fields.
 - You can copy all schema rows or export the schema as CSV with `Ctrl + E`.
 
-### SQL queries
+### Read-only SQL queries and completion
 
 - Enter one read-only `SELECT` or `WITH` query on the **SQL 查询** tab and press `Ctrl + Enter` or click **运行** (Run).
 - SQL length must be 1 to 65,536 characters and cannot contain NUL. Only one statement is allowed; semicolons inside comments and quoted text are not treated as multiple statements.
@@ -128,7 +160,7 @@ ORDER BY total DESC
 LIMIT 10;
 ```
 
-### SQL completion
+**SQL completion**
 
 - Suggestions appear while typing in the SQL editor, or press `Ctrl + Space` to show them manually. No suggestions appear while the caret is inside a comment or string.
 - Suggestions include keywords, common functions, tables and views referenced by the current query or selected object, and columns: at the start of a statement the viewer suggests `SELECT` / `WITH`; after `FROM` / `JOIN` it suggests tables and views; after `alias.` it suggests that table's columns; after `main.` it suggests tables and views; elsewhere it suggests columns, tables and views, keywords and functions.
@@ -193,10 +225,11 @@ Not saved: query results, data rows, model settings, API keys or password input 
 ### Restore behavior
 
 - After switching files, closing the preview or restarting QuickLook, reopening the same path restores the session.
-- Restoring an SQL draft and AI question **never** runs SQL or requests a model; click **运行** or **生成 SQL** manually.
 - If the original table or view exists, the viewer restores the selected object, filter, sort, page, selected cell and scroll positions. If it no longer exists, the viewer falls back to the first object, keeps an edited SQL draft, and reports “原表已不存在，已保留查询草稿” (the original table no longer exists; the query draft was kept).
 - If the session file exceeds 2 MB, cannot be decrypted or is corrupted, the viewer reports “上次会话无法读取，请重新开启恢复” (the previous session could not be read; enable recovery again) and opens with recovery disabled.
 - If the database is modified after a session is saved, schema or row-order changes may make the restored row and column positions refer to different records.
+
+> **Restore safety**: restoring an SQL draft and AI question **never** runs SQL or requests a model; click **运行** or **生成 SQL** manually.
 
 ### Managing sessions
 
@@ -208,7 +241,7 @@ Click **会话** (Session) at the bottom-left of the sidebar to open session set
 
 Moving or renaming a database changes its path hash, so the old session is not restored. To replace a database at the same path, discard the old session first.
 
-## AI assistant
+## AI assistant: SQL generation with local and cloud models
 
 The AI assistant is optional and only generates read-only SQL from natural-language questions. Without a model, browsing, filtering, sorting, schema viewing, SQL queries and completion all work normally.
 
@@ -266,7 +299,8 @@ Five API formats are supported:
 - Model output is validated: it must be a single read-only `SELECT` or `WITH` query. The plugin strips a wrapping `<think>...</think>` block and Markdown code fences, then checks statement type and length.
 - The generated SQL appears in the preview and is never executed automatically. Clicking **填入编辑器** (Insert into editor) closes the assistant, replaces the current editor contents with the generated SQL and focuses the editor; press `Ctrl + Enter` to run it manually.
 - Failures show the specific reason (authentication failure, missing endpoint or model, rate limit, HTTP status, connection failure, response format error, etc.); adjust settings and retry.
-- Privacy note: make sure the endpoint is trustworthy and avoid pasting sensitive data into questions. With schema included, table names, column names, types and primary key positions leave the machine for the configured service (except for local models).
+
+> **Privacy note**: make sure the endpoint is trustworthy and avoid pasting sensitive data into questions. With schema included, table names, column names, types and primary key positions leave the machine for the configured service (except for local models).
 
 ## Read-only and privacy
 
@@ -313,7 +347,8 @@ Five API formats are supported:
 
 Notes:
 
-- Filtering and sorting may scan the full table; operations on large tables can be slow and time out after 12 seconds.
+> **Performance note**: filtering and sorting may scan the full table; operations on large tables can be slow and time out after 12 seconds.
+
 - Data pages are queried again on every page change; refresh (`Ctrl + R`) rereads the catalog and current object: if the current object still exists, filter, sort and page are kept and the current object is reloaded; if it no longer exists, the viewer falls back to the first object and resets them.
 - Schema and SQL Query are not paginated; SQL results are loaded all at once and are limited by the row, cell and total-text limits above.
 - Another program may write to the database while it is being previewed; if the schema or row order changed, row and column positions restored from a session may refer to different records.
@@ -430,6 +465,17 @@ The viewer interface is Simplified Chinese only; there is no language switch. Th
 - In **会话**, use **放弃会话** or **关闭并清除** to clear sessions.
 - After closing QuickLook, you can manually delete the `QuickLook.Plugin.SqliteViewer` and `WebView2_SqliteViewer` folders.
 
+## Documentation
+
+| Document | Repository | Online docs (GitHub Pages) | Contents |
+| --- | --- | --- | --- |
+| Chinese landing page | [README.md](README.md) | [Online](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/) | Project overview, features, quick install, shortcuts and selected FAQ |
+| Full Chinese manual | [README_CN.md](README_CN.md) | [Online](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/) | Complete Chinese guide |
+| English manual (this page) | [README_EN.md](README_EN.md) | [Online](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/) | Complete English guide (interface in Simplified Chinese) |
+| Developer guide | [DEV_GUIDE.md](DEV_GUIDE.md) | [Online](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/) | Build, packaging and verification (currently in Chinese) |
+| MIT License | [LICENSE.txt](LICENSE.txt) | — | Full license text |
+| Releases | [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases) | — | Latest `.qlplugin` and release notes |
+
 ## Build and verification
 
 See [DEV_GUIDE.md](DEV_GUIDE.md) for development and verification steps (currently written in Chinese). Summary:
@@ -438,7 +484,15 @@ See [DEV_GUIDE.md](DEV_GUIDE.md) for development and verification steps (current
 - Build: `dotnet build QuickLook.Plugin.SqliteViewer.csproj -c Release`; a Release build creates `dist/QuickLook.Plugin.SqliteViewer-<version>.qlplugin` automatically (the version is defined in the project file and is not fixed here).
 - Database tests: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1`, covering file detection, embedded resources, catalog, paging, filtering, sorting, read-only SQL, cancellation and the file hash check.
 - UI and compatibility regression: `tests/keys.ps1`, `tests/viewer.cjs`, `tests/session.cjs` and `tests/assistant.cjs` cover key adaptation, UI flows, session recovery and AI formats; see [DEV_GUIDE.md](DEV_GUIDE.md) for details.
-- CI: the repository includes `Continuous Integration`, `Build and Release` and `CodeQL Security Analysis` workflows that build on Windows and run the database tests; pushes to `main` create development pre-releases, and version tags create GitHub Releases.
+- CI and online docs: the repository includes `Continuous Integration`, `Build and Release`, `CodeQL Security Analysis`, `Deploy GitHub Pages` and `Validate Workflows` workflows; CI builds on Windows and runs the database tests, pushes to `main` create development pre-releases, and version tags create GitHub Releases. The online documentation is generated by `Scripts/build-site.py` from the three READMEs and `DEV_GUIDE.md` into `docs/`, and deployed to GitHub Pages by `.github/workflows/pages.yml`.
+
+## Feedback and contributing
+
+- **Issues and ideas**: report bugs or request features via [GitHub Issues](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues). Include your Windows version, QuickLook version, plugin version (see [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases)) and reproduction steps.
+- **New releases**: download the latest `.qlplugin` from [Releases](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases); releases are the source of truth for versions and changes.
+- **QuickLook host**: for QuickLook itself, see [QL-Win/QuickLook](https://github.com/QL-Win/QuickLook).
+- **Pull requests**: submit improvements via [Pull Requests](https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/pulls); read [DEV_GUIDE.md](DEV_GUIDE.md) ([online](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/)) before submitting and run the relevant tests; UI and key regression steps are documented there.
+- **Privacy**: do not post API keys, model credentials or sensitive database contents in issues, discussions or screenshots.
 
 ## License and acknowledgments
 
