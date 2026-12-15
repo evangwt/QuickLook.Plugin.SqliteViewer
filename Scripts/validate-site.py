@@ -44,6 +44,9 @@ class DocParser(HTMLParser):
         self._a = None
         self._a_text = []
         self.cur = None
+        self._footer_depth = 0
+        self._search_depth = 0
+        self._heading_excluded = False
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -56,9 +59,17 @@ class DocParser(HTMLParser):
             self.ids.append(d["id"])
         if tag == "title":
             self._in_title = True
+        if tag == "footer":
+            self._footer_depth += 1
+        if tag == "div":
+            if self._search_depth > 0:
+                self._search_depth += 1
+            elif d.get("id") == "search-overlay":
+                self._search_depth = 1
         if tag in ("h1", "h2", "h3", "h4"):
             self._heading = (tag, d.get("id", ""))
             self._heading_text = []
+            self._heading_excluded = self._footer_depth > 0 or self._search_depth > 0
         if tag == "a":
             self._a = d
             self._a_text = []
@@ -79,9 +90,15 @@ class DocParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        if tag == "footer" and self._footer_depth:
+            self._footer_depth -= 1
+        if tag == "div" and self._search_depth:
+            self._search_depth -= 1
         if tag in ("h1", "h2", "h3", "h4") and self._heading:
-            self.headings.append((self._heading[0], self._heading[1], "".join(self._heading_text).strip()))
+            if not self._heading_excluded:
+                self.headings.append((self._heading[0], self._heading[1], "".join(self._heading_text).strip()))
             self._heading = None
+            self._heading_excluded = False
         if tag == "a" and self._a is not None:
             self.links.append((self._a, "".join(self._a_text).strip()))
             self._a = None
@@ -130,13 +147,13 @@ for rel, (text, p) in parsed.items():
     check(len(p.ids) == len(set(p.ids)), f"{label}: duplicate ids {[i for i in p.ids if p.ids.count(i) > 1][:5]}")
     check(p.tags.count("main") == 1, f"{label}: main count {p.tags.count('main')}")
     check(p.tags.count("header") >= 1 and p.tags.count("footer") >= 1, f"{label}: missing header/footer")
-    if rel != "404.html":
+    if rel not in ("404.html", "index.html"):
         check(p.tags.count("article") == 1 and p.tags.count("aside") == 1, f"{label}: missing article/aside")
     h1s = [h for h in p.headings if h[0] == "h1"]
     check(len(h1s) == 1, f"{label}: h1 count {len(h1s)}")
     # TOC links should match h2/h3 ids
     toc_match = re.search(r'<nav class="toc"[\s\S]*?</nav>', text)
-    if rel != "404.html":
+    if rel not in ("404.html", "index.html"):
         check(toc_match is not None, f"{label}: missing sidebar toc")
         if toc_match:
             toc_hrefs = re.findall(r'href="#([^"]+)"', toc_match.group(0))
@@ -287,8 +304,9 @@ for rel, (text, p) in parsed.items():
             target = resolve_internal(src.split("#")[0].split("?")[0])
             check(target is not None and target.is_file(), f"{label}: missing image {src}")
             if "/assets/img/" in src:
-                check(img.get("loading") == "eager", f"{label}: hero image should be eager {src}")
                 check(bool(img.get("width")) and bool(img.get("height")), f"{label}: image missing width/height {src}")
+                if img.get("fetchpriority") == "high":
+                    check(img.get("loading") == "eager", f"{label}: high-priority image should be eager {src}")
             continue
         errors.append(f"{label}: unrewritten image src {src}")
     # no CRLF
@@ -345,11 +363,35 @@ for icon in manifest.get("icons", []):
 check((DOCS / "assets/site.webmanifest").read_text(encoding="utf-8").strip().endswith("}"), "manifest JSON")
 
 # source anchors in READMEs should resolve on generated pages
-for source, page in (("README.md", "index.html"), ("README_CN.md", "zh/index.html"), ("README_EN.md", "en/index.html"), ("DEV_GUIDE.md", "dev/index.html")):
+for source, page in (("README_CN.md", "zh/index.html"), ("README_EN.md", "en/index.html"), ("DEV_GUIDE.md", "dev/index.html")):
     src = (ROOT / source).read_text(encoding="utf-8")
     for anchor in re.findall(r"\]\(#([^)]+)\)", src):
         frag = urllib.parse.unquote(anchor)
         check(frag in all_ids[page], f"{source}: source anchor #{frag} missing in docs/{page}")
+
+# landing page structure and search index
+home_text, home_parser = parsed["index.html"]
+for section_id in ("hero", "features", "screenshots", "security", "quickstart", "faq", "download"):
+    check(section_id in all_ids["index.html"], f"index.html: missing section #{section_id}")
+check(len(re.findall(r'class="feature-card"', home_text)) >= 6, "index.html: feature cards")
+check(len(re.findall(r'class="thumb"', home_text)) >= 4, "index.html: gallery thumbnails")
+check(len(re.findall(r'<details class="faq-item"', home_text)) >= 5, "index.html: FAQ items")
+check(len(re.findall(r'fetchpriority="high"', home_text)) >= 1, "index.html: hero image priority")
+search_index = json.loads((DOCS / "assets" / "search-index.json").read_text(encoding="utf-8"))
+search_items = search_index.get("items", [])
+check(len(search_items) >= 80, f"search-index: too few items ({len(search_items)})")
+for item in search_items:
+    url = item.get("url", "")
+    check(bool(item.get("title")) and bool(item.get("pageLabel")), f"search-index: incomplete item {item.get('title')}")
+    if not url.startswith(BASE):
+        errors.append(f"search-index: url without base {url}")
+        continue
+    path, _, frag = url.partition("#")
+    target = resolve_internal(path)
+    check(target is not None and target.is_file(), f"search-index: missing target {url}")
+    if frag and target is not None and target.is_file():
+        trel = target.relative_to(DOCS).as_posix()
+        check(urllib.parse.unquote(frag) in all_ids.get(trel, set()), f"search-index: missing anchor {url}")
 
 if errors:
     print(f"FAILED ({len(errors)} errors):")
