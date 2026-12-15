@@ -32,6 +32,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1
 python -m pip install -r Scripts/requirements-site.txt
 python Scripts/build-site.py
 python Scripts/build-site.py --check
+python Scripts/validate-site.py
 ```
 
 本地预览可输出到 `output/` 并使用本地基址：
@@ -41,7 +42,7 @@ python Scripts/build-site.py --base "http://127.0.0.1:8000" --out output/site-pr
 python -m http.server 8000 --directory output/site-preview/site
 ```
 
-`docs/assets/` 中的样式、脚本、图标与 Open Graph 图是手工维护的静态资源，生成器会保留；`docs/` 下的 HTML、`sitemap.xml`、`robots.txt`、`llms.txt` 由生成器写入，不要直接编辑。首次启用 GitHub Pages 时，在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions；之后推送 `main` 会由 `.github/workflows/pages.yml` 校验 `docs/` 最新并部署。CI 的 `docs` 任务也会运行 `--check`。
+`docs/assets/` 中的样式、脚本、图标与 Open Graph 图是手工维护的静态资源，生成器会保留；`docs/` 下的 HTML、`sitemap.xml`、`robots.txt`、`llms.txt` 由生成器写入，不要直接编辑。首次启用 GitHub Pages 时，在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions；之后推送 `main` 会由 `.github/workflows/pages.yml` 校验 `docs/` 最新、运行 `Scripts/validate-site.py` 并部署。CI 的 `docs` 任务也会运行 `--check` 与站点校验。`robots.txt` 位于项目子路径，搜索引擎只会读取站点根目录的 `/robots.txt`，请将 `sitemap.xml` 提交到 Google Search Console 与 Bing Webmaster Tools。
 
 ## 验收
 
