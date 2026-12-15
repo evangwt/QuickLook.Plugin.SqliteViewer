@@ -1,0 +1,135 @@
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const port = Number(process.argv[2]);
+if (!port || !process.argv[3]) throw new Error('Expected the test WebView2 port and screenshot directory');
+const folder = path.resolve(process.argv[3]);
+const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+(async () => {
+  let browser;
+  for (let i=0;i<45;i++) {
+    try {
+      const base='http://127.0.0.1:'+port;
+      const pages=await (await fetch(base+'/json/list')).json();
+      if (!pages.some(page=>page.url==='https://sqliteviewer.invalid/index.html')) throw new Error('Preview not loaded');
+      const info=await (await fetch(base+'/json/version')).json();
+      browser=await chromium.connectOverCDP(info.webSocketDebuggerUrl,{timeout:5000});
+      break;
+    }
+    catch(e) { if (i===44) throw e; await delay(1000); }
+  }
+  const p=browser.contexts()[0].pages().find(page=>page.url()==='https://sqliteviewer.invalid/index.html') || browser.contexts()[0].pages()[0];
+  try {
+    await p.waitForURL('https://sqliteviewer.invalid/index.html',{timeout:10000});
+    console.log('CDP target',p.url(), 'viewport',await p.evaluate(()=>[innerWidth,innerHeight]));
+    const errors=[];
+    p.on('pageerror', e=>{errors.push(e);console.error(e)});
+    p.on('console', msg=>{if(msg.type()==='error') console.error(msg.text())});
+    p.setDefaultTimeout(5000);
+    const $=q=>p.locator(q);
+    const shot=async name=>p.screenshot({path:path.join(folder,name+'.png'),timeout:7000});
+    const see=async str=>p.getByText(str,{exact:true}).filter({visible:true}).first().waitFor();
+    const click=async q=>$(q).click();
+    const waitRows=async n=>p.waitForFunction(n=>document.querySelectorAll('#grid tbody tr').length===n,n);
+    const setSize=async(width,height)=>p.setViewportSize({width,height});
+
+    await waitRows(100);
+    assert.equal(p.url(), 'https://sqliteviewer.invalid/index.html');
+    assert.equal(await $('#fileName').textContent(),'书店库存.sqlite');
+    await shot('initial');
+    await waitRows(100);
+    await setSize(1120,720);
+    if (await p.evaluate(()=>document.documentElement.dataset.theme==='dark')) await click('#theme');
+    await shot('light');
+    await p.keyboard.press('Control+k');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'findObject');
+    await p.keyboard.press('Control+f');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'filter');
+    await $('#size').selectOption('25');await waitRows(25);
+    await $('#page').fill('4');await $('#page').press('Enter');await see('1076');
+    await $('#size').selectOption('100');await waitRows(100);
+    await click('#next');await waitRows(100);
+    await see('1101');
+    await click('#last');await waitRows(35);
+    await click('#first');await waitRows(100);
+    await click('#grid th:nth-child(2) button');await waitRows(100);
+    await click('#grid th:nth-child(2) button');await waitRows(100);
+    assert.equal(await $('#grid tbody tr:first-child td:nth-child(2)').textContent(),'2235');
+    await $('#filter').fill('小王子');await waitRows(73);
+    await $('#filter').fill('无此记录');await see('没有匹配的记录');
+    await click('#recover');await waitRows(100);
+    console.log('PASS data, pagination, ordering, filter and clear');
+    await click('[data-tab=schema]');await waitRows(7);await see('PK 1');await shot('schema');
+    await click('[data-tab=query]');
+    await $('#sql').fill('sel');
+    await $('#suggestions [aria-selected=true]').waitFor();
+    await $('#sql').press('Tab');
+    assert.equal(await $('#sql').inputValue(),'SELECT');
+    await $('#sql').fill('SELECT * FROM 退');
+    await $('#suggestions [aria-selected=true]').waitFor();
+    await $('#sql').press('Enter');
+    assert.equal(await $('#sql').inputValue(),'SELECT * FROM "退货 记录"');
+    await $('#sql').fill('SELECT b. FROM books AS b');
+    await $('#sql').evaluate(el=>el.setSelectionRange(9,9));
+    await $('#sql').press('Control+Space');
+    await $('#suggestions').getByText('书名',{exact:true}).click();
+    assert.equal(await $('#sql').inputValue(),'SELECT b."书名" FROM books AS b');
+    assert.equal(await $('#grid tbody tr').count(),0);
+    await require('./assistant.cjs')(p);
+    await $('#sql').fill("SELECT 9223372036854775807 AS n, 'safe' AS n");
+    await $('#sql').press('Control+Enter');
+    await see('9223372036854775807');await see('safe');
+    await $('#sql').fill('delete from books');await click('#run');await see('查询失败');
+    await $('#sql').fill('SELECT 分类, count(*) AS 数量, sum(库存) AS 库存 FROM books GROUP BY 分类 ORDER BY 数量 DESC;');
+    await click('#run');await see('数量');
+    await shot('sql');
+    await $('#sql').fill('WITH RECURSIVE c(i) AS (VALUES(0) UNION ALL SELECT i+1 FROM c) SELECT sum(i) FROM c;');
+    await click('#run');await click('#recover');await see('已取消');
+    console.log('PASS schema, duplicate labels, SQL reads and blocked writes');
+    await $('#findObject').fill('退货');
+    await $('#findObject').press('Enter');await waitRows(4);
+    assert.equal(await $('#grid img').count(),0);
+    await see('NULL');await see('空字符串');
+    await $('#grid tbody tr:first-child td:nth-child(3)').dblclick();
+    await $('#dialog[open]').waitFor();
+    await click('#close');
+    const csv=await p.evaluate(()=>matrix().map(r=>r.map(csvField).join(',')).join('\r\n'));
+    assert(csv.includes("'=SUM(1,2)"));
+    await $('#findObject').fill('');
+    await p.getByRole('button',{name:'customers',exact:true}).click();
+    await see('暂无记录');
+    await p.getByRole('button',{name:'low_stock',exact:true}).click();
+    await see('书名');
+    await p.getByRole('button',{name:'books',exact:true}).click();
+    await waitRows(100);
+    console.log('PASS escaped markup, NULL, empty values, details, CSV encoding, empty table and view');
+    await click('#grid tbody tr:first-child td:nth-child(3)');
+    await p.keyboard.press('ArrowDown');
+    assert.equal(await $('td.selected').textContent(),'小王子');
+    await p.keyboard.press('Enter');
+    await $('#dialog[open]').waitFor();
+    await click('#close');
+    await click('#refresh');await waitRows(100);
+    await click('#theme');
+    if (await p.evaluate(()=>document.documentElement.dataset.theme!=='dark')) await click('#theme');
+    await setSize(900,590);
+    await shot('dark');
+    await setSize(480,480);
+    await delay(200);
+    await shot('compact');
+    await click('#toggle');
+    await $('#sidebar').waitFor({state:'visible'});
+    await $('#shade').click({position:{x:410,y:100}});
+    await setSize(1120,720);
+    await click('#keys');await $('#shortcuts').waitFor();await click('#close');
+    assert.deepEqual(errors,[]);
+    console.log('PASS theme, drawer, shortcuts, no page errors');
+    await require('./session.cjs')(browser,p,folder);
+  } catch(e) {
+    if (p && !p.isClosed()) {
+      console.error((await p.locator('body').innerText().catch(()=> '')).slice(0,560));
+      await p.screenshot({path:path.join(folder,'failure.png'),timeout:5000}).catch(()=>{});
+    }
+    throw e;
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});
