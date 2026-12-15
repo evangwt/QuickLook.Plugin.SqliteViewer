@@ -22,6 +22,26 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1
 - `Services/ModelService.cs` 负责模型请求、下载进度和响应解析。`Services/ModelSettings.cs` 在 QuickLook 用户目录的 `QuickLook.Plugin.SqliteViewer/model.json` 中保存配置。密钥通过 DPAPI 加密并绑定接口地址和格式。
 - `Bridge/ScriptBridge.cs` 处理请求和错误。页面通过 WebView2 消息传递请求编号，切换操作时取消上一次读取。
 - `Services/DatabaseService.cs` 使用独立的只读连接，查询结束后释放。表名取自目录并引用，筛选值使用参数。SQL 通过 SQLite 授权回调限制操作。
+- `Scripts/build-site.py` 从三份 README 与本指南生成 GitHub Pages 静态站点到 `docs/`，静态资源位于 `docs/assets/`；`--check` 用于校验 `docs/` 是否最新。
+
+## 文档站点（GitHub Pages）
+
+`docs/` 是由仓库文档生成的静态站点，线上地址为 <https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/>：`/` 来自 `README.md`，`/zh/` 来自 `README_CN.md`，`/en/` 来自 `README_EN.md`，`/dev/` 来自本指南。修改文档后重新生成并提交 `docs/`：
+
+```powershell
+python -m pip install -r Scripts/requirements-site.txt
+python Scripts/build-site.py
+python Scripts/build-site.py --check
+```
+
+本地预览可输出到 `output/` 并使用本地基址：
+
+```powershell
+python Scripts/build-site.py --base "http://127.0.0.1:8000" --out output/site-preview/site
+python -m http.server 8000 --directory output/site-preview/site
+```
+
+`docs/assets/` 中的样式、脚本、图标与 Open Graph 图是手工维护的静态资源，生成器会保留；`docs/` 下的 HTML、`sitemap.xml`、`robots.txt`、`llms.txt` 由生成器写入，不要直接编辑。首次启用 GitHub Pages 时，在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions；之后推送 `main` 会由 `.github/workflows/pages.yml` 校验 `docs/` 最新并部署。CI 的 `docs` 任务也会运行 `--check`。
 
 ## 验收
 
