@@ -1,0 +1,19 @@
+# Keep generated site and its Markdown sources stable across platforms.
+* text=auto
+.gitattributes text eol=lf
+README.md text eol=lf
+README_CN.md text eol=lf
+README_EN.md text eol=lf
+DEV_GUIDE.md text eol=lf
+Scripts/build-site.py text eol=lf
+Scripts/requirements-site.txt text eol=lf
+docs/** text eol=lf
+.github/workflows/pages.yml text eol=lf
+
+# Binary assets are stored without line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary

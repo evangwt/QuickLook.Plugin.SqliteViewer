@@ -1,0 +1,28 @@
+# QuickLook.Plugin.SqliteViewer
+
+> QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。
+
+## Documentation
+
+- [首页（中文）](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/): 项目概览、核心功能、快速安装与快捷键速览。
+- [中文完整说明](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/): 系统要求、安装、使用与快捷键、会话恢复、AI 助手、只读与隐私安全、预览限制、数据保存位置、常见问题、构建与验证、许可证。
+- [English Guide](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/): Full English documentation. The viewer interface is in Simplified Chinese.
+- [构建与验证](https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/): 构建、打包与验证流程，包含隔离界面回归测试。
+
+## Project
+
+- Repository: https://github.com/evangwt/QuickLook.Plugin.SqliteViewer
+- Releases: https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases
+- Issues: https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues
+- License: MIT (https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/LICENSE.txt)
+- Version: 0.6.0
+- Platform: Windows 10/11 (x64/x86), .NET Framework 4.6.2+, QuickLook 4.0+, Microsoft Edge WebView2 Runtime
+
+## Key facts
+
+- Supported files: .db, .db3, .sqlite, .sqlite3 with a valid 16-byte SQLite 3 header.
+- Read-only: no write, schema-change, delete or data-modification operations; database files are not modified.
+- Read-only SQL: one SELECT or WITH statement; up to 1,000 rows, 24,000 cells and 12 seconds per read.
+- CSV export: current page, schema or SQL results; UTF-8 with BOM and spreadsheet formula protection.
+- Session recovery: keyed by the full database path hash and encrypted with Windows DPAPI for the current user.
+- AI assistant (optional): local Ollama or LM Studio, or HTTPS cloud services; sends only the question and optional table schema.

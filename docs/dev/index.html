@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-theme-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>构建与验证 — QuickLook.Plugin.SqliteViewer</title>
+  <meta name="description" content="QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。">
+  <meta name="keywords" content="QuickLook, SQLite Viewer, 构建, 打包, 测试, 验证, 回归测试, WebView2, Playwright, GitHub Actions, .NET Framework">
+  <meta name="author" content="evangwt">
+  <meta name="generator" content="Scripts/build-site.py">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <script>(function(){try{var m=localStorage.getItem('ql-site-theme')||'auto';if(m!=='auto'&&m!=='light'&&m!=='dark')m='auto';var d=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themeMode=m;}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.themeMode='auto';}})();</script>
+  <link rel="canonical" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/">
+  <link rel="alternate" hreflang="zh-CN" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/">
+  <link rel="alternate" hreflang="x-default" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="QuickLook.Plugin.SqliteViewer">
+  <meta property="og:title" content="构建与验证 — QuickLook.Plugin.SqliteViewer">
+  <meta property="og:description" content="QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。">
+  <meta property="og:url" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickLook.Plugin.SqliteViewer 开发与验证">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="构建与验证 — QuickLook.Plugin.SqliteViewer">
+  <meta name="twitter:description" content="QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。">
+  <meta name="twitter:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
+  <meta name="twitter:image:alt" content="QuickLook.Plugin.SqliteViewer 开发与验证">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/QuickLook.Plugin.SqliteViewer/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/QuickLook.Plugin.SqliteViewer/assets/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/QuickLook.Plugin.SqliteViewer/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="/QuickLook.Plugin.SqliteViewer/llms.txt" title="LLMs documentation">
+  <link rel="stylesheet" href="/QuickLook.Plugin.SqliteViewer/assets/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"sameAs":["https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"]},{"@type":"WebPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/","name":"构建与验证 — QuickLook.Plugin.SqliteViewer","description":"QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。","inLanguage":"zh-CN","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"breadcrumb":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png"}},{"@type":"SoftwareApplication","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#software","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"File Viewer","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"QuickLook 4.0 or later; .NET Framework 4.6.2 or later; Microsoft Edge WebView2 Runtime","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","installUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"featureList":["Read-only SQLite browsing","Schema viewer","Read-only SELECT and WITH queries","Local SQL completion","CSV export with formula protection","DPAPI-encrypted session recovery","Optional local or cloud AI assistant"],"softwareVersion":"0.6.0","screenshot":["https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png","https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png"]},{"@type":"TechArticle","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/#article","headline":"构建与验证","description":"QuickLook.Plugin.SqliteViewer 构建与验证指南：介绍 Windows 构建环境、.NET SDK 与 QuickLook.Common 子模块初始化、版本与打包脚本、代码入口、数据库测试，以及隔离界面回归测试的完整步骤。","inLanguage":"zh-CN","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/","mainEntityOfPage":{"@type":"WebPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/"},"isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"about":{"@type":"SoftwareApplication","name":"QuickLook.Plugin.SqliteViewer","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/"},"author":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"keywords":"QuickLook, SQLite Viewer, 构建, 打包, 测试, 验证, 回归测试, WebView2, Playwright, GitHub Actions, .NET Framework"},{"@type":"BreadcrumbList","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/"},{"@type":"ListItem","position":2,"name":"构建与验证","item":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/"}]}]}</script>
+</head>
+<body class="page-dev">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/QuickLook.Plugin.SqliteViewer/" aria-label="QuickLook.Plugin.SqliteViewer 首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
+        <span class="brand-text"><span class="brand-full">QuickLook.Plugin.SqliteViewer</span><span class="brand-short">SQLite Viewer</span></span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="/QuickLook.Plugin.SqliteViewer/">首页</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/en/">English</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/dev/" aria-current="page">开发指南</a>
+        <a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开导航" title="打开导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="页面导航">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">开发指南</span>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="关闭导航" title="关闭导航"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <nav class="toc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+<ul>
+<li class="toc-h2"><a href="#代码入口">代码入口</a>
+</li>
+<li class="toc-h2"><a href="#文档站点github-pages">文档站点（GitHub Pages）</a>
+</li>
+<li class="toc-h2"><a href="#验收">验收</a>
+<ul>
+<li class="toc-h3"><a href="#隔离运行界面回归">隔离运行界面回归</a></li>
+</ul>
+</li>
+</ul>
+      </nav>
+      <nav class="side-links" aria-label="站点导航">
+        <p class="toc-title">站点导航</p>
+        <ul>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/">首页</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/en/">English</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/dev/">开发指南</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues" target="_blank" rel="noopener noreferrer">问题反馈</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT 许可证</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/edit/main/DEV_GUIDE.md" target="_blank" rel="noopener noreferrer">在 GitHub 上编辑本页</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main" id="main">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <ol>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/">首页</a></li><li aria-current="page">构建与验证</li>
+        </ol>
+      </nav>
+      <article class="prose">
+<h1 id="构建与验证">构建与验证</h1>
+<p>使用 Windows、.NET SDK、.NET Framework 4.6.2 开发包和 Windows PowerShell 5.1。首次检出后初始化 <code>QuickLook.Common</code> 子模块，并确认 <code>QuickLook.Common/QuickLook.Common.csproj</code> 存在。</p>
+<pre><code class="language-powershell">git submodule update --init --recursive
+dotnet build QuickLook.Plugin.SqliteViewer.csproj -c Release
+if ($LASTEXITCODE -ne 0) { throw '构建失败' }
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1
+</code></pre>
+<p>版本由主项目的 <code>Version</code> 指定。构建时生成程序集版本与插件元数据。Release 构建自动生成 <code>dist/QuickLook.Plugin.SqliteViewer-&lt;版本&gt;.qlplugin</code>。打包清单在 <code>Scripts/pack-zip.ps1</code>，包含 x86 和 x64 原生依赖。运行时不打包 <code>QuickLook.Common.dll</code>，由 QuickLook 宿主提供。</p>
+<h2 id="代码入口">代码入口</h2>
+<ul>
+<li><code>Plugin.cs</code> 检查扩展名和文件头，管理预览生命周期。</li>
+<li><code>WebpagePanel.cs</code> 只向 WebView2 提供 DLL 内嵌的 HTML、CSS 和 JS。修改后需要重新编译。</li>
+<li><code>static/js/app.js</code> 管理表格、结构、SQL 结果、复制、CSV 导出、主题与快捷键。</li>
+<li><code>static/js/completion.js</code> 解析光标上下文并按需读取字段。<code>static/js/assistant.js</code> 处理模型设置、提问和 SQL 预览。</li>
+<li><code>static/js/session.js</code> 只提取界面状态和草稿。<code>Services/SessionStore.cs</code> 按完整路径哈希区分文件，通过 DPAPI 加密并原子替换 <code>QuickLook.Plugin.SqliteViewer/Sessions/*.bin</code>。页面输入后立即向宿主发送状态，宿主在 300 毫秒内合并写入，插件卸载前写入最后一次更改。</li>
+<li><code>PreviewKeys.cs</code> 识别 QuickLook 4.6 内部的托管按键分发器。窗口激活时按当前焦点分配冲突按键，窗口失焦或插件卸载时还原原始处理器。没有新增系统键盘钩子。宿主接口不匹配时保留原来的按键行为。宿主升级后应重跑兼容测试并在真实窗口复测。</li>
+<li><code>Services/ModelService.cs</code> 负责模型请求、下载进度和响应解析。<code>Services/ModelSettings.cs</code> 在 QuickLook 用户目录的 <code>QuickLook.Plugin.SqliteViewer/model.json</code> 中保存配置。密钥通过 DPAPI 加密并绑定接口地址和格式。</li>
+<li><code>Bridge/ScriptBridge.cs</code> 处理请求和错误。页面通过 WebView2 消息传递请求编号，切换操作时取消上一次读取。</li>
+<li><code>Services/DatabaseService.cs</code> 使用独立的只读连接，查询结束后释放。表名取自目录并引用，筛选值使用参数。SQL 通过 SQLite 授权回调限制操作。</li>
+<li><code>Scripts/build-site.py</code> 从三份 README 与本指南生成 GitHub Pages 静态站点到 <code>docs/</code>，静态资源位于 <code>docs/assets/</code>；<code>--check</code> 用于校验 <code>docs/</code> 是否最新。</li>
+</ul>
+<h2 id="文档站点github-pages">文档站点（GitHub Pages）</h2>
+<p><code>docs/</code> 是由仓库文档生成的静态站点，线上地址为 <a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer">https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/</a>：<code>/</code> 来自 <code>README.md</code>，<code>/zh/</code> 来自 <code>README_CN.md</code>，<code>/en/</code> 来自 <code>README_EN.md</code>，<code>/dev/</code> 来自本指南。修改文档后重新生成并提交 <code>docs/</code>：</p>
+<pre><code class="language-powershell">python -m pip install -r Scripts/requirements-site.txt
+python Scripts/build-site.py
+python Scripts/build-site.py --check
+</code></pre>
+<p>本地预览可输出到 <code>output/</code> 并使用本地基址：</p>
+<pre><code class="language-powershell">python Scripts/build-site.py --base &quot;http://127.0.0.1:8000&quot; --out output/site-preview/site
+python -m http.server 8000 --directory output/site-preview/site
+</code></pre>
+<p><code>docs/assets/</code> 中的样式、脚本、图标与 Open Graph 图是手工维护的静态资源，生成器会保留；<code>docs/</code> 下的 HTML、<code>sitemap.xml</code>、<code>robots.txt</code>、<code>llms.txt</code> 由生成器写入，不要直接编辑。首次启用 GitHub Pages 时，在仓库 Settings → Pages → Build and deployment 将 Source 设为 GitHub Actions；之后推送 <code>main</code> 会由 <code>.github/workflows/pages.yml</code> 校验 <code>docs/</code> 最新并部署。CI 的 <code>docs</code> 任务也会运行 <code>--check</code>。</p>
+<h2 id="验收">验收</h2>
+<p>数据库测试新建临时库，检查文件识别、嵌入资源、目录、分页、筛选、排序、只读 SQL、取消和文件哈希。发布前还需在目标 QuickLook 版本中安装包，检查切换文件、缩放、主题、快捷键、复制、保存与取消 CSV，以及关闭预览后能否释放文件。</p>
+<h3 id="隔离运行界面回归">隔离运行界面回归</h3>
+<p>需要 Python 3、Node.js 及可从 Node.js 加载的 <code>playwright-core</code>（可用 <code>NODE_PATH</code> 指向已有安装，无需在仓库内安装依赖）。用 Windows PowerShell 5.1 在仓库根目录执行。测试在独立 WPF 窗口中加载解压后的插件，使用已安装的 QuickLook.Common 和独立的 WebView2 配置目录。请选择空闲的本地调试端口。<code>tests/keys.ps1</code> 默认读取 <code>%LOCALAPPDATA%\Programs\QuickLook\QuickLook.exe</code>，其他安装位置可通过 <code>-QuickLook</code> 指定。</p>
+<pre><code class="language-powershell">$folder = (New-Item -ItemType Directory -Path &quot;output/playwright/$([guid]::NewGuid())&quot;).FullName
+$package = (Get-ChildItem -Path dist -Filter 'QuickLook.Plugin.SqliteViewer-*.qlplugin' |
+    Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory($package, $folder)
+Copy-Item -LiteralPath &quot;$env:LOCALAPPDATA\Programs\QuickLook\QuickLook.Common.dll&quot; -Destination $folder
+New-Item -ItemType File -Path &quot;$folder/portable.lock&quot; | Out-Null
+powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tests/keys.ps1 -Folder $folder
+if ($LASTEXITCODE -ne 0) { throw 'QuickLook 按键兼容性验证失败' }
+python tests/fixture.py $folder
+if ($LASTEXITCODE -ne 0) { throw '测试库创建失败' }
+$sample = (Get-ChildItem -Path $folder -Filter '*.sqlite').FullName
+$arguments = &quot;-NoProfile -STA -ExecutionPolicy Bypass -File tests/host.ps1 -Folder `&quot;$folder`&quot; -Sample `&quot;$sample`&quot; -Port 19745&quot;
+$hostProcess = Start-Process powershell.exe -WindowStyle Hidden -ArgumentList $arguments -PassThru
+try {
+    node tests/viewer.cjs 19745 $folder
+    if ($LASTEXITCODE -ne 0) { throw '界面回归失败' }
+} finally {
+    New-Item -ItemType File -Path &quot;$folder/stop&quot; | Out-Null
+    $hostProcess.WaitForExit(10000)
+}
+</code></pre>
+<p>截图与测试库保留在 <code>$folder</code>。脚本检查页面生成的 CSV 字段，不操作系统剪贴板和文件对话框。<code>tests/session.cjs</code> 在两个同名数据库间切换，检查恢复、放弃和关闭恢复。<code>tests/keys.ps1</code> 在独立进程加载本机 QuickLook 程序集，检查按键归属与事件还原，不安装系统钩子或发送桌面按键。<code>tests/assistant.cjs</code> 在回环地址模拟五种接口，验证请求内容、会话恢复时不重复请求、密钥复用范围、下载、取消和错误处理。请使用独立且没有模型配置的便携目录。真实推理需单独启动 Ollama 验证。</p>
+      </article>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>QuickLook.Plugin.SqliteViewer</strong>
+        <p>在 QuickLook 中只读预览 SQLite 数据库</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="/QuickLook.Plugin.SqliteViewer/">首页</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/en/">English</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/dev/">开发指南</a>
+        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">下载最新版</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT 许可证</a>
+      </nav>
+      <p class="footer-meta">MIT License · Copyright (c) 2018 Paddy Xu · 版本 0.6.0 · 基于仓库 README 生成</p>
+    </div>
+  </footer>
+  <script src="/QuickLook.Plugin.SqliteViewer/assets/site.js" defer></script>
+</body>
+</html>

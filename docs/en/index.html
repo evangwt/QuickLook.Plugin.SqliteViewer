@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>QuickLook.Plugin.SqliteViewer — Read-only SQLite Viewer for QuickLook</title>
+  <meta name="description" content="QuickLook SQLite viewer for Windows: browse tables and views, filter, sort, run read-only SQL, export CSV, restore sessions and use an optional AI assistant.">
+  <meta name="keywords" content="SQLite, QuickLook, QuickLook plugin, SQLite viewer, SQLite preview, database viewer, read-only SQL, CSV export, session recovery, AI assistant, Windows, WebView2, WPF">
+  <meta name="author" content="evangwt">
+  <meta name="generator" content="Scripts/build-site.py">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <script>(function(){try{var m=localStorage.getItem('ql-site-theme')||'auto';if(m!=='auto'&&m!=='light'&&m!=='dark')m='auto';var d=m==='dark'||(m==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themeMode=m;}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.themeMode='auto';}})();</script>
+  <link rel="canonical" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/">
+  <link rel="alternate" hreflang="en" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/">
+  <link rel="alternate" hreflang="x-default" href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickLook.Plugin.SqliteViewer">
+  <meta property="og:title" content="QuickLook.Plugin.SqliteViewer — Read-only SQLite Viewer for QuickLook">
+  <meta property="og:description" content="QuickLook SQLite viewer for Windows: browse tables and views, filter, sort, run read-only SQL, export CSV, restore sessions and use an optional AI assistant.">
+  <meta property="og:url" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QuickLook.Plugin.SqliteViewer preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuickLook.Plugin.SqliteViewer — Read-only SQLite Viewer for QuickLook">
+  <meta name="twitter:description" content="QuickLook SQLite viewer for Windows: browse tables and views, filter, sort, run read-only SQL, export CSV, restore sessions and use an optional AI assistant.">
+  <meta name="twitter:image" content="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png">
+  <meta name="twitter:image:alt" content="QuickLook.Plugin.SqliteViewer preview">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/QuickLook.Plugin.SqliteViewer/assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/QuickLook.Plugin.SqliteViewer/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/QuickLook.Plugin.SqliteViewer/assets/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/QuickLook.Plugin.SqliteViewer/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="/QuickLook.Plugin.SqliteViewer/llms.txt" title="LLMs documentation">
+  <link rel="stylesheet" href="/QuickLook.Plugin.SqliteViewer/assets/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","inLanguage":["zh-CN","en"],"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"sameAs":["https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"]},{"@type":"WebPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/","name":"QuickLook.Plugin.SqliteViewer — Read-only SQLite Viewer for QuickLook","description":"QuickLook SQLite viewer for Windows: browse tables and views, filter, sort, run read-only SQL, export CSV, restore sessions and use an optional AI assistant.","inLanguage":"en","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"breadcrumb":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/og-image.png"}},{"@type":"SoftwareApplication","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#software","name":"QuickLook.Plugin.SqliteViewer","alternateName":"QuickLook SQLite Viewer","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/","description":"QuickLook.Plugin.SqliteViewer 是面向 Windows 的 QuickLook SQLite 只读预览插件：在资源管理器中按空格即可浏览表和视图、筛选排序、查看结构、运行只读 SQL、导出 CSV，并支持会话恢复、本地自动提示与可选 AI 助手。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"File Viewer","operatingSystem":"Windows 10, Windows 11","softwareRequirements":"QuickLook 4.0 or later; .NET Framework 4.6.2 or later; Microsoft Edge WebView2 Runtime","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","installUrl":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases","license":"https://opensource.org/licenses/MIT","author":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"publisher":{"@type":"Organization","name":"QuickLook.Plugin.SqliteViewer contributors","url":"https://github.com/evangwt/QuickLook.Plugin.SqliteViewer"},"inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"featureList":["Read-only SQLite browsing","Schema viewer","Read-only SELECT and WITH queries","Local SQL completion","CSV export with formula protection","DPAPI-encrypted session recovery","Optional local or cloud AI assistant"],"softwareVersion":"0.6.0","screenshot":["https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png","https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png"]},{"@type":"FAQPage","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/#faq","url":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/","name":"FAQ and troubleshooting","inLanguage":"en","isPartOf":{"@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/#website"},"mainEntity":[{"@type":"Question","name":"Pressing Space does not preview the file?","acceptedAnswer":{"@type":"Answer","text":"Confirm the extension is .db, .db3, .sqlite or .sqlite3 (case-insensitive) and the first 16 bytes are SQLite format 3\\0. Empty files, encrypted SQLite files and renamed non-SQLite files are not previewed.\nConfirm QuickLook is running, the plugin is installed and QuickLook has been restarted.\nIf the viewer reports “缺少 Microsoft Edge WebView2 运行时” (Microsoft Edge WebView2 Runtime is missing), install the WebView2 Runtime and reopen the file.\nIf the viewer reports “无法启动 SQLite 预览” (cannot start SQLite preview) or “无法加载 SQLite，请重新安装插件” (cannot load SQLite; reinstall the plugin), reinstall the plugin package; if it persists, check whether security software is blocking SQLite.Interop.dll."}},{"@type":"Question","name":"Blank preview, “无法加载预览页面” or “预览已停止”?","acceptedAnswer":{"@type":"Answer","text":"Close the preview and reopen it; if it still fails, restart QuickLook.\nMake sure the WebView2 Runtime is complete and not disabled by policy; restricted environments or a damaged WebView2 profile can prevent loading.\nThe plugin loads only the page embedded in its DLL; it does not download the UI from the network."}},{"@type":"Question","name":"“无法读取数据库，文件可能已加密或损坏” or “数据库正忙”?","acceptedAnswer":{"@type":"Answer","text":"“无法读取数据库，文件可能已加密或损坏” usually means the file has a valid header but its contents are corrupted or cannot be parsed; typical encrypted databases (such as SQLCipher) have a different header and usually do not reach the preview stage at all (they fail the header check). The file may also have been modified incompatibly by another program while open; confirm SQLite can open it normally.\n“数据库正忙，请稍后重试” (database is busy; try again later) means another connection holds a lock; retry later or close the program using the database.\n“无法打开文件，请检查路径和读取权限” (cannot open the file; check the path and read permission) means the plugin lacks read access or the file no longer exists."}},{"@type":"Question","name":"Why is my SQL rejected?","acceptedAnswer":{"@type":"Answer","text":"Only one read-only SELECT or WITH query is supported; INSERT, UPDATE, DELETE, REPLACE, DDL, PRAGMA statements, ATTACH, load_extension and multiple statements (including WITH ... DELETE) are not supported.\nSQL must be 1 to 65,536 characters long; semicolons inside comments and quoted text are not treated as multiple statements.\nSQL can access only objects in the main database (main); attached databases are not available.\nRead-only SQL can still fail because of timeouts, oversized results or database schema issues; check the error in the result area and use 重试 (Retry)."}},{"@type":"Question","name":"Query timed out, result too large or page too large?","acceptedAnswer":{"@type":"Answer","text":"A single read times out after 12 seconds; narrow the query, add WHERE or LIMIT, or reduce aggregation/recursion depth.\nSQL results are limited to 1,000 rows and 24,000 cells, and total result text is limited to 2 Mi UTF-16 code units. For data pages, reduce rows per page; for SQL queries, select fewer fields or use LIMIT to read in batches.\nIf the current data page has too much text, click 每页显示 N 行 to halve the page size, or choose a smaller page size / fewer fields.\nCancelling a running query interrupts the read; if the page shows “已取消” (cancelled), click 重试 (Retry)."}},{"@type":"Question","name":"Why does the filter not match a record?","acceptedAnswer":{"@type":"Answer","text":"The filter applies to all records of the current table or view and matches literal substrings; % and _ are not wildcards.\nOnly ASCII letters are case-insensitive; BLOB values are not searched and NULL is not matched by a non-empty filter.\nIf you are on Schema or SQL Query, Ctrl + F switches to Data and focuses the filter.\nUse a SQL query for complex conditions (numeric comparisons, dates, LIKE, multiple columns, etc.)."}},{"@type":"Question","name":"Are filtering, sorting and paging preserved after refresh?","acceptedAnswer":{"@type":"Answer","text":"If the current table or view still exists, Ctrl + R keeps the filter, sort, page and page size, rereads the catalog and refreshes the current object; the Data tab queries again with the preserved filter, sort and page. An edited SQL draft is also kept. If the previous sort column no longer exists, sorting is cleared. A page beyond the new result range is clamped to a valid page.\nIf the current object was deleted or renamed, refresh falls back to the first object, clears the filter, removes sorting and resets the page to 1; an edited SQL draft is still kept.\nRefresh rereads the database file; if the database changed while previewed, current page content or positions restored in a later session may be affected."}},{"@type":"Question","name":"CSV has garbled text, empty values or incomplete data?","acceptedAnswer":{"@type":"Answer","text":"CSV is UTF-8 with a BOM; if your spreadsheet still shows garbled text, import it as UTF-8.\nNULL and empty strings both export as empty fields; BLOBs export only their size, long text exports only the truncated preview, and exports over 16 MB are rejected.\nText starting with =, +, @ or - gets a leading apostrophe so spreadsheets do not evaluate it as a formula; plain numbers, including negative numbers, are unaffected.\nThe Data tab exports only the current page; for more rows, use SQL queries in batches or SQLite tools. CSV is not a database backup."}},{"@type":"Question","name":"Why was my session not restored?","acceptedAnswer":{"@type":"Answer","text":"Sessions are keyed by the full database path hash; they are not restored after moving or renaming the file or switching to another Windows account or computer.\nMake sure the file was not disabled by 关闭并清除; open 会话, check 自动恢复上次会话 and click 开启恢复.\nIf the original table or view was removed, the viewer falls back to the first object and keeps an edited SQL draft.\nIf the viewer reports “上次会话无法读取，请重新开启恢复”, the session file is corrupted, cannot be decrypted or exceeds 2 MB; enabling recovery again overwrites the old session.\nRestore never runs SQL or requests a model automatically; click 运行 or 生成 SQL manually.\nIf saving fails, check write permission on %APPDATA%\\pooi.moe\\QuickLook\\QuickLook.Plugin.SqliteViewer\\Sessions\\ (or the portable equivalent)."}},{"@type":"Question","name":"AI assistant fails to connect or generate?","acceptedAnswer":{"@type":"Answer","text":"Check that the endpoint includes the correct version path (for example https://api.openai.com/v1) and that remote endpoints use HTTPS; only loopback addresses can use HTTP.\nFor Ollama, confirm local Ollama is running on the right port (default http://127.0.0.1:11434) and the model is downloaded; the Ollama format supports loopback addresses only.\nCheck that the model name is available to your account/service: 401/403 means authentication failed, 404 means the endpoint or model was not found, 429 means quota or rate limits, and redirects such as 302 are rejected.\nChanging the API format or endpoint requires re-entering the API key; the old key is not sent to a new address.\n测试连接 asks the model to return SELECT 1 and may incur fees; tests and generation wait up to 3 minutes and can be cancelled.\nIf a model download fails, confirm Ollama is running and network/disk space are sufficient (about 1 GB); keep the preview window open, up to 45 minutes."}},{"@type":"Question","name":"Shortcuts do not work as expected?","acceptedAnswer":{"@type":"Answer","text":"When QuickLook's key-dispatcher interface matches (verified on QuickLook 4.6.0.0), the viewer handles conflicting keys by focus: inputs and dialogs keep typing and navigation; the grid uses arrow keys to move and Enter for details; buttons use Space / Enter. Keys not handled by the viewer go to QuickLook (for example Space / Esc close the preview and arrow keys switch files); when the grid has focus, Esc usually still closes the preview.\nF5 and F11 are always handled by QuickLook (reload preview, fullscreen) and are not intercepted by the viewer.\nIn the SQL editor, Esc first dismisses completion and then leaves editor focus; it does not close the preview at that point.\nWith another QuickLook version or a host whose key dispatcher interface does not match, the plugin does not intercept keys and keeps QuickLook's default shortcuts; use the toolbar buttons instead.\nClick 快捷键 at the bottom of the sidebar to see the in-viewer shortcut list."}},{"@type":"Question","name":"Can the interface be switched to English?","acceptedAnswer":{"@type":"Answer","text":"The viewer interface is Simplified Chinese only; there is no language switch. This English guide describes the labels as they appear."}},{"@type":"Question","name":"How do I clear plugin data?","acceptedAnswer":{"@type":"Answer","text":"In 模型设置, click 清除设置 and then 确认清除 to delete the model configuration and key.\nIn 会话, use 放弃会话 or 关闭并清除 to clear sessions.\nAfter closing QuickLook, you can manually delete the QuickLook.Plugin.SqliteViewer and WebView2_SqliteViewer folders."}}]},{"@type":"BreadcrumbList","@id":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/"},{"@type":"ListItem","position":2,"name":"English Guide","item":"https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/"}]}]}</script>
+</head>
+<body class="page-en">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/QuickLook.Plugin.SqliteViewer/" aria-label="QuickLook.Plugin.SqliteViewer home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="3"/><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></span>
+        <span class="brand-text"><span class="brand-full">QuickLook.Plugin.SqliteViewer</span><span class="brand-short">SQLite Viewer</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="/QuickLook.Plugin.SqliteViewer/">Home</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/en/" aria-current="page">English Guide</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/dev/">Dev Guide</a>
+        <a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation" title="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Page navigation">
+      <div class="sidebar-head">
+        <span class="sidebar-kicker">English Guide</span>
+        <button class="icon-btn sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation" title="Close navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+<ul>
+<li class="toc-h2"><a href="#at-a-glance">At a glance</a>
+</li>
+<li class="toc-h2"><a href="#use-cases">Use cases</a>
+</li>
+<li class="toc-h2"><a href="#features">Features</a>
+</li>
+<li class="toc-h2"><a href="#requirements">Requirements</a>
+</li>
+<li class="toc-h2"><a href="#installation">Installation</a>
+<ul>
+<li class="toc-h3"><a href="#supported-files">Supported files</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#usage-guide-browsing-filtering-and-read-only-sql">Usage guide: browsing, filtering and read-only SQL</a>
+<ul>
+<li class="toc-h3"><a href="#interface-and-layout">Interface and layout</a></li>
+<li class="toc-h3"><a href="#browsing-and-pagination">Browsing and pagination</a></li>
+<li class="toc-h3"><a href="#filtering-and-sorting">Filtering and sorting</a></li>
+<li class="toc-h3"><a href="#cell-details-and-copying">Cell details and copying</a></li>
+<li class="toc-h3"><a href="#viewing-schema">Viewing schema</a></li>
+<li class="toc-h3"><a href="#read-only-sql-queries-and-completion">Read-only SQL queries and completion</a></li>
+<li class="toc-h3"><a href="#csv-export">CSV export</a></li>
+<li class="toc-h3"><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#session-recovery">Session recovery</a>
+<ul>
+<li class="toc-h3"><a href="#how-it-is-stored">How it is stored</a></li>
+<li class="toc-h3"><a href="#what-is-saved">What is saved</a></li>
+<li class="toc-h3"><a href="#restore-behavior">Restore behavior</a></li>
+<li class="toc-h3"><a href="#managing-sessions">Managing sessions</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#ai-assistant-sql-generation-with-local-and-cloud-models">AI assistant: SQL generation with local and cloud models</a>
+<ul>
+<li class="toc-h3"><a href="#opening-and-setup">Opening and setup</a></li>
+<li class="toc-h3"><a href="#preset-platforms-and-api-formats">Preset platforms and API formats</a></li>
+<li class="toc-h3"><a href="#local-models">Local models</a></li>
+<li class="toc-h3"><a href="#cloud-services">Cloud services</a></li>
+<li class="toc-h3"><a href="#generating-and-running-sql">Generating and running SQL</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#read-only-and-privacy">Read-only and privacy</a>
+<ul>
+<li class="toc-h3"><a href="#read-only-guarantees">Read-only guarantees</a></li>
+<li class="toc-h3"><a href="#data-and-network">Data and network</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#preview-limits">Preview limits</a>
+</li>
+<li class="toc-h2"><a href="#data-locations">Data locations</a>
+</li>
+<li class="toc-h2"><a href="#faq-and-troubleshooting">FAQ and troubleshooting</a>
+<ul>
+<li class="toc-h3"><a href="#pressing-space-does-not-preview-the-file">Pressing Space does not preview the file?</a></li>
+<li class="toc-h3"><a href="#blank-preview-无法加载预览页面-or-预览已停止">Blank preview, “无法加载预览页面” or “预览已停止”?</a></li>
+<li class="toc-h3"><a href="#无法读取数据库文件可能已加密或损坏-or-数据库正忙">“无法读取数据库，文件可能已加密或损坏” or “数据库正忙”?</a></li>
+<li class="toc-h3"><a href="#why-is-my-sql-rejected">Why is my SQL rejected?</a></li>
+<li class="toc-h3"><a href="#query-timed-out-result-too-large-or-page-too-large">Query timed out, result too large or page too large?</a></li>
+<li class="toc-h3"><a href="#why-does-the-filter-not-match-a-record">Why does the filter not match a record?</a></li>
+<li class="toc-h3"><a href="#are-filtering-sorting-and-paging-preserved-after-refresh">Are filtering, sorting and paging preserved after refresh?</a></li>
+<li class="toc-h3"><a href="#csv-has-garbled-text-empty-values-or-incomplete-data">CSV has garbled text, empty values or incomplete data?</a></li>
+<li class="toc-h3"><a href="#why-was-my-session-not-restored">Why was my session not restored?</a></li>
+<li class="toc-h3"><a href="#ai-assistant-fails-to-connect-or-generate">AI assistant fails to connect or generate?</a></li>
+<li class="toc-h3"><a href="#shortcuts-do-not-work-as-expected">Shortcuts do not work as expected?</a></li>
+<li class="toc-h3"><a href="#can-the-interface-be-switched-to-english">Can the interface be switched to English?</a></li>
+<li class="toc-h3"><a href="#how-do-i-clear-plugin-data">How do I clear plugin data?</a></li>
+</ul>
+</li>
+<li class="toc-h2"><a href="#documentation">Documentation</a>
+</li>
+<li class="toc-h2"><a href="#build-and-verification">Build and verification</a>
+</li>
+<li class="toc-h2"><a href="#feedback-and-contributing">Feedback and contributing</a>
+</li>
+<li class="toc-h2"><a href="#license-and-acknowledgments">License and acknowledgments</a>
+</li>
+</ul>
+      </nav>
+      <nav class="side-links" aria-label="Site links">
+        <p class="toc-title">Site links</p>
+        <ul>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/">Home</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/en/">English Guide</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/dev/">Dev Guide</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT License</a></li>
+          <li><a class="external" href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/edit/main/README_EN.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/QuickLook.Plugin.SqliteViewer/">Home</a></li><li aria-current="page">English Guide</li>
+        </ol>
+      </nav>
+      <article class="prose">
+<h1 id="quicklookpluginsqliteviewer">QuickLook.Plugin.SqliteViewer</h1>
+<p><strong>Read-only SQLite viewer plugin for QuickLook on Windows</strong></p>
+<p><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer"><img src="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a>
+<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/release-GitHub%20Releases-blue.svg" alt="Releases" loading="lazy" decoding="async"></a>
+<a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" loading="lazy" decoding="async"></a>
+<a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg" alt="Docs" loading="lazy" decoding="async"></a>
+<a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/downloads/evangwt/QuickLook.Plugin.SqliteViewer/total" alt="Downloads" loading="lazy" decoding="async"></a></p>
+<p>QuickLook.Plugin.SqliteViewer is a read-only SQLite viewer plugin for <a href="https://github.com/QL-Win/QuickLook" target="_blank" rel="noopener noreferrer">QuickLook</a> on Windows. Press Space on a <code>.db</code> or <code>.sqlite</code> file in Explorer to preview SQLite databases without a separate SQLite viewer or command-line tool: browse tables and views, filter and sort rows, inspect schema, run read-only SQL, export CSV, restore sessions, and use local SQL completion or an optional AI assistant for SQL generation with local or cloud models.</p>
+<p>The viewer runs in WebView2; its HTML, CSS and JavaScript are embedded in the plugin DLL. The plugin targets .NET Framework 4.6.2 and serves data to the page over read-only SQLite connections. The viewer interface is in Simplified Chinese.</p>
+<blockquote>
+<p><strong>Read-only note</strong>: the plugin provides no write, schema-change, delete or data-modification features and does not modify the database file. Except for the optional AI assistant, browsing, filtering, sorting, completion and session recovery run locally without network access.</p>
+</blockquote>
+<p><a href="/QuickLook.Plugin.SqliteViewer/">Home (Chinese)</a> · <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文完整手册</a> · <a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer">Online docs (GitHub Pages)</a> · <a href="/QuickLook.Plugin.SqliteViewer/dev/">Developer guide</a> · <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">License</a></p>
+<p><strong>Contents</strong></p>
+<ul>
+<li><strong>Getting started</strong>: <a href="#at-a-glance">At a glance</a> · <a href="#use-cases">Use cases</a> · <a href="#features">Features</a> · <a href="#requirements">Requirements</a> · <a href="#installation">Installation</a></li>
+<li><strong>Usage</strong>: <a href="#usage-guide-browsing-filtering-and-read-only-sql">Usage guide: browsing, filtering and read-only SQL</a> · <a href="#session-recovery">Session recovery</a> · <a href="#ai-assistant-sql-generation-with-local-and-cloud-models">AI assistant: SQL generation with local and cloud models</a></li>
+<li><strong>Reference</strong>: <a href="#read-only-and-privacy">Read-only and privacy</a> · <a href="#preview-limits">Preview limits</a> · <a href="#data-locations">Data locations</a> · <a href="#faq-and-troubleshooting">FAQ and troubleshooting</a> · <a href="#documentation">Documentation</a> · <a href="#build-and-verification">Build and verification</a> · <a href="#feedback-and-contributing">Feedback and contributing</a> · <a href="#license-and-acknowledgments">License and acknowledgments</a></li>
+</ul>
+<blockquote>
+<p>The viewer interface is in Simplified Chinese. UI labels and messages are quoted in Chinese below, with English explanations.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Light theme</th>
+<th>Dark theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-light.png" alt="QuickLook SQLite viewer plugin light theme: read-only preview of the books table, view list, filter toolbar and pagination on Windows" loading="lazy" decoding="async"></td>
+<td><img src="/QuickLook.Plugin.SqliteViewer/assets/img/viewer-dark.png" alt="QuickLook SQLite viewer plugin dark theme: read-only SQLite table data, filtering and CSV export" loading="lazy" decoding="async"></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="at-a-glance">At a glance</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>QuickLook plugin (read-only SQLite database preview / SQLite viewer)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Windows 10 / 11 (x64 or x86)</td>
+</tr>
+<tr>
+<td>Supported formats</td>
+<td><code>.db</code>, <code>.db3</code>, <code>.sqlite</code>, <code>.sqlite3</code> (validated 16-byte SQLite 3 header)</td>
+</tr>
+<tr>
+<td>Host requirement</td>
+<td>QuickLook 4.0 or later; key adaptation verified on QuickLook 4.6.0.0</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>.NET Framework 4.6.2+, Microsoft Edge WebView2 Runtime</td>
+</tr>
+<tr>
+<td>UI language</td>
+<td>Simplified Chinese</td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Online docs</td>
+<td><a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> (<a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/" target="_blank" rel="noopener noreferrer">full Chinese manual</a> · <a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/" target="_blank" rel="noopener noreferrer">English</a> · <a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/" target="_blank" rel="noopener noreferrer">developer guide</a>)</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="use-cases">Use cases</h2>
+<ul>
+<li>Quickly inspect <code>.db</code> / <code>.sqlite</code> files from Explorer without launching a database management tool.</li>
+<li>Review schema, column types, primary key order, defaults and generated columns in read-only mode.</li>
+<li>Filter, sort and page through large tables, then locate and copy cell values.</li>
+<li>Run a single read-only SQL query for checks or summaries, with completion or an AI-generated draft.</li>
+<li>Export the current page, schema or query results as CSV for spreadsheet analysis.</li>
+<li>Resume filters, sorting, SQL drafts and AI questions when reopening the same database path.</li>
+</ul>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Read-only data browsing</strong>: lists tables and views in the main database (<code>main</code>) with search, paging, filtering, sorting, cell details and copying.</li>
+<li><strong>Schema view</strong>: field name, declared type, primary key position, not-null, default value and generated column; hidden columns are omitted.</li>
+<li><strong>Read-only SQL queries</strong>: run one <code>SELECT</code> or <code>WITH</code> query, limited to 1,000 rows and 24,000 cells, with cancellation and clear errors.</li>
+<li><strong>SQL completion</strong>: parses the editor context locally and suggests keywords, functions, tables, views and columns; supports table aliases, <code>main.</code> qualification and manual <code>Ctrl + Space</code>.</li>
+<li><strong>CSV export</strong>: export the current page, schema or SQL results with UTF-8 BOM, formula protection and consistent quoting.</li>
+<li><strong>Session recovery</strong>: saves UI state, SQL drafts and AI questions keyed by a hash of the full database path and encrypted with Windows DPAPI for the current user; results and keys are not saved, and restoring never runs SQL or requests a model.</li>
+<li><strong>Optional AI assistant</strong>: 11 platform presets and 5 API formats; supports local Ollama (with a built-in download of Qwen2.5 Coder 1.5B), LM Studio and HTTPS cloud services; sends only the question and optional schema.</li>
+<li><strong>Interface and keys</strong>: light, dark and system themes; key adaptation is verified on QuickLook 4.6.0.0 — when the host interface matches, the plugin takes over conflicting keys based on focus; other versions or mismatched interfaces keep the host's default shortcuts; <code>F5</code> and <code>F11</code> remain QuickLook shortcuts.</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Windows 10 or Windows 11 (x64 or x86)</td>
+</tr>
+<tr>
+<td>QuickLook</td>
+<td>4.0 or later; verified on QuickLook 4.6.0.0 (key adaptation applies only when the host interface matches; other versions keep the host's default shortcuts)</td>
+</tr>
+<tr>
+<td>.NET Framework</td>
+<td>4.6.2 or later</td>
+</tr>
+<tr>
+<td>WebView2</td>
+<td>Microsoft Edge WebView2 Runtime; the viewer prompts to install it if missing</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>No SQLite command-line tools required; the AI assistant is optional — browsing, filtering and SQL work without it</td>
+</tr>
+</tbody>
+</table>
+</div><p>The package includes x64 and x86 SQLite native libraries and WebView2Loader; <code>QuickLook.Common</code> is provided by the QuickLook host.</p>
+<h2 id="installation">Installation</h2>
+<ol>
+<li>Download the latest <code>.qlplugin</code> file from <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a>.</li>
+<li>With QuickLook running, select the downloaded <code>.qlplugin</code> file in Explorer and press Space.</li>
+<li>Click <strong>安装</strong> (Install) in QuickLook's installation prompt.</li>
+<li>Restart QuickLook.</li>
+<li>Select a <code>.db</code>, <code>.db3</code>, <code>.sqlite</code> or <code>.sqlite3</code> file and press Space to preview it.</li>
+</ol>
+<p>To upgrade, install the newer <code>.qlplugin</code> the same way and restart QuickLook. QuickLook installs and manages the plugin; there is no separate installer.</p>
+<h3 id="supported-files">Supported files</h3>
+<ul>
+<li>Extensions: <code>.db</code>, <code>.db3</code>, <code>.sqlite</code>, <code>.sqlite3</code> (case-insensitive).</li>
+<li>Header: the first 16 bytes must be <code>SQLite format 3\0</code>.</li>
+<li>Empty files, non-SQLite files with a matching extension, and encrypted SQLite files (such as SQLCipher) are not previewed.</li>
+<li>A database with a valid header but corrupted or unreadable content reports “无法读取数据库，文件可能已加密或损坏” (cannot read the database; the file may be encrypted or corrupted) when read.</li>
+<li>Only tables and views in the main database (<code>main</code>) are listed; internal objects whose names start with <code>sqlite_</code> are hidden. Attached databases are not supported.</li>
+</ul>
+<blockquote>
+<p><strong>Header check</strong>: encrypted SQLite files (such as SQLCipher) usually fail the 16-byte header check and never enter the preview; “无法读取数据库，文件可能已加密或损坏” appears only when a valid-header database has corrupted or unparseable content.</p>
+</blockquote>
+<h2 id="usage-guide-browsing-filtering-and-read-only-sql">Usage guide: browsing, filtering and read-only SQL</h2>
+<p>The sections below cover the interface, browsing, filtering, cells, schema, SQL and CSV export; all operations are read-only.</p>
+<h3 id="interface-and-layout">Interface and layout</h3>
+<ul>
+<li><strong>Sidebar</strong>: file name, file size and a <strong>只读</strong> (read-only) badge; a search box for tables and views; objects grouped under <strong>数据表</strong> (Tables) and <strong>视图</strong> (Views); footer buttons <strong>会话</strong> (Session), <strong>快捷键</strong> (Shortcuts) and theme.</li>
+<li><strong>Main area</strong>: tabs <strong>数据</strong> (Data), <strong>结构</strong> (Schema) and <strong>SQL 查询</strong> (SQL Query), plus a refresh button.</li>
+<li><strong>Toolbar</strong>: the Data tab shows the filter box; the copy menu and export button are available on Data, Schema and SQL Query (disabled when there are no result rows). Schema shows the field count; SQL Query shows <strong>运行</strong> (Run), <strong>AI 助手</strong> (AI Assistant) and “只读 · 最多 1,000 行” (read-only, up to 1,000 rows).</li>
+<li><strong>Footer</strong>: Data and SQL Query show total rows and columns (Data also shows the current range on multi-page results); Schema shows “表结构” (table schema); Data provides page size and pagination controls.</li>
+<li>In narrow windows the sidebar becomes a drawer; close it with <code>Ctrl + B</code> or by clicking the backdrop.</li>
+<li>The theme follows the system by default; the theme button cycles system → light → dark. The choice is saved with the session.</li>
+</ul>
+<h3 id="browsing-and-pagination">Browsing and pagination</h3>
+<ul>
+<li>Opening a database selects the first object in the list (tables before views, sorted by name).</li>
+<li>Click an object in the sidebar to switch tables or views. Switching clears the filter and resets sorting and paging; an unmodified sample SQL is replaced with the new object's sample, while an edited SQL draft is kept.</li>
+<li>Page size is 25, 50, 100 (default) or 200 rows. With many columns, the page limit is reduced automatically to stay within 24,000 cells, and the selector tooltip says “字段较多，每页最多 N 行” (many columns; at most N rows per page).</li>
+<li>The footer shows total rows and columns and, on multi-page results, the current range. Use first, previous, page number + Enter, next and last. Out-of-range page numbers entered by the user are ignored; the server also clamps out-of-range pages to a valid page.</li>
+<li>If the text on the current page exceeds the result limit, the viewer shows “当前页内容过多” (too much content on this page) and offers <strong>每页显示 N 行</strong> (show N rows per page) to halve the page size and retry.</li>
+<li>Separate messages appear for no tables or views, an empty table, an empty query result and no filter matches; when a filter has no matches, click <strong>清除筛选</strong> (Clear filter).</li>
+</ul>
+<h3 id="filtering-and-sorting">Filtering and sorting</h3>
+<ul>
+<li>The filter box searches <strong>all records</strong> of the current table or view, not just the current page. Matching is literal: <code>%</code> and <code>_</code> are not wildcards.</li>
+<li>Matching is case-insensitive for ASCII letters; BLOB values are not searched, and NULL is not matched by a non-empty filter.</li>
+<li>Filtering applies about 280 ms after typing, or immediately on <code>Enter</code>; the limit is 256 characters.</li>
+<li>Click a column header on the Data tab to cycle ascending → descending → unsorted. The active sort is shown with an arrow on the header.</li>
+<li>Filtering and sorting run in the database and may require a full table scan on large tables. Schema and SQL Query do not offer filtering, sorting or paging; use SQL itself to control order and row count for query results.</li>
+<li><code>Ctrl + F</code> switches to the Data tab and focuses the filter box. When there are no matches, click <strong>清除筛选</strong>, or press <code>Esc</code> while the filter box has focus to clear it.</li>
+</ul>
+<h3 id="cell-details-and-copying">Cell details and copying</h3>
+<ul>
+<li>Click a cell to select it and use the arrow keys to move; double-click a cell, or select it and press <code>Enter</code>, to open the details dialog.</li>
+<li>Table cells display up to 500 characters, with line breaks, carriage returns and tabs shown as spaces; long text is marked “已截断” (truncated) in the details dialog.</li>
+<li>Values are displayed by their actual SQLite storage type: integers keep full precision, floating-point values use round-trip formatting, BLOBs show only their byte size (for example <code>BLOB · 16 B</code>), NULL shows <code>NULL</code>, and an empty string shows “空字符串” (empty string).</li>
+<li>The copy menu contains <strong>复制单元格</strong> (Copy cell; <code>Ctrl + C</code> when focus is not in an input or text area), <strong>复制整行</strong> (Copy row; tab-separated) and <strong>复制当前页</strong> (Copy current page; includes the header row, tab-separated, CRLF line endings; on Schema and SQL Query this is <strong>复制全部结果</strong>, Copy all results).</li>
+<li><strong>复制单元格</strong> and <strong>复制整行</strong> are disabled when no cell is selected; copy and export are disabled when there are no result rows. If clipboard access fails, the viewer shows “无法访问剪贴板” (cannot access the clipboard).</li>
+</ul>
+<h3 id="viewing-schema">Viewing schema</h3>
+<ul>
+<li>The <strong>结构</strong> (Schema) tab shows field name, type, primary key position (<code>PK 1</code>, etc.), not-null, default value and generated column.</li>
+<li>Hidden columns (<code>PRAGMA table_xinfo</code> with hidden = 1) are not shown; generated columns (hidden ≥ 2) are marked “是” (yes).</li>
+<li>Views also have schema information; empty tables still show their fields.</li>
+<li>You can copy all schema rows or export the schema as CSV with <code>Ctrl + E</code>.</li>
+</ul>
+<h3 id="read-only-sql-queries-and-completion">Read-only SQL queries and completion</h3>
+<ul>
+<li>Enter one read-only <code>SELECT</code> or <code>WITH</code> query on the <strong>SQL 查询</strong> tab and press <code>Ctrl + Enter</code> or click <strong>运行</strong> (Run).</li>
+<li>SQL length must be 1 to 65,536 characters and cannot contain NUL. Only one statement is allowed; semicolons inside comments and quoted text are not treated as multiple statements.</li>
+<li>Only read-only queries are allowed: writes, DDL, <code>PRAGMA</code> statements, <code>ATTACH</code>, <code>load_extension</code>, <code>WITH ... DELETE/UPDATE/INSERT/REPLACE INTO</code> and multiple statements are rejected.</li>
+<li>Results return at most 1,000 rows and are also limited to 24,000 cells; when truncated, the footer says “仅显示前 … 行” (showing only the first ... rows). If total result text exceeds 2 Mi UTF-16 code units, the viewer reports “结果过大，请减少每页行数或选择部分字段” (result too large; reduce rows per page or select fewer fields).</li>
+<li>Duplicate column names are preserved and empty results keep their headers; column headers show the field name and the full name on hover.</li>
+<li>A read times out after 12 seconds; on timeout the viewer reports “查询超时，请缩小查询范围” (query timed out; narrow the query). Clicking <strong>取消</strong> (Cancel) stops the read and shows “已取消” (cancelled). Both offer <strong>重试</strong> (Retry).</li>
+<li>Errors appear in the result area (for example “仅支持一条只读 SELECT 或 WITH 查询” — only one read-only SELECT or WITH query is supported — or “无法读取数据库，文件可能已加密或损坏”), with a <strong>重试</strong> (Retry) button.</li>
+<li>Each run uses its own read-only connection and releases it afterwards; the database file is not modified.</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-sql">SELECT category, COUNT(*) AS total
+FROM books
+GROUP BY category
+ORDER BY total DESC
+LIMIT 10;
+</code></pre>
+<p><strong>SQL completion</strong></p>
+<ul>
+<li>Suggestions appear while typing in the SQL editor, or press <code>Ctrl + Space</code> to show them manually. No suggestions appear while the caret is inside a comment or string.</li>
+<li>Suggestions include keywords, common functions, tables and views referenced by the current query or selected object, and columns: at the start of a statement the viewer suggests <code>SELECT</code> / <code>WITH</code>; after <code>FROM</code> / <code>JOIN</code> it suggests tables and views; after <code>alias.</code> it suggests that table's columns; after <code>main.</code> it suggests tables and views; elsewhere it suggests columns, tables and views, keywords and functions.</li>
+<li>Table aliases are supported (for example, <code>b.</code> after <code>FROM books AS b</code>).</li>
+<li>Completion parses the caret context locally; it never executes the editor SQL and makes no network requests.</li>
+<li>Use <code>↑</code> / <code>↓</code> to choose, <code>Tab</code> or <code>Enter</code> to insert, and <code>Esc</code> to dismiss.</li>
+<li>Inserting a table, view or column name adds double quotes automatically (embedded double quotes are doubled); inserting a function adds <code>()</code> and places the caret inside the parentheses.</li>
+<li>At most 60 suggestions are shown. Column lists are read from the database on demand and cached; refresh (<code>Ctrl + R</code>) clears the cache.</li>
+</ul>
+<h3 id="csv-export">CSV export</h3>
+<ul>
+<li>Click <strong>导出本页</strong> / <strong>导出 CSV</strong> (Export this page / Export CSV) or press <code>Ctrl + E</code>. The export depends on the active tab:
+<ul>
+<li>Data: current page rows, default name <code>&lt;object&gt;-p&lt;page&gt;.csv</code>;</li>
+<li>Schema: field schema of the current object, default name <code>&lt;object&gt;-schema.csv</code>;</li>
+<li>SQL Query: all loaded query results, default name <code>query.csv</code>.</li>
+</ul>
+</li>
+<li>Choose a location in the system save dialog; the extension must be <code>.csv</code> (case-insensitive). In the name, <code>\ / : * ? &quot; &lt; &gt; |</code> and control characters are replaced with <code>_</code>, and the name part is truncated to 120 characters.</li>
+<li>Files are UTF-8 with a BOM; every field is wrapped in double quotes with embedded quotes doubled; lines end with CRLF; the header row is included.</li>
+<li>NULL and empty strings are both exported as empty fields (<code>&quot;&quot;</code>); BLOBs are exported as <code>BLOB · size</code>; truncated long text is exported as the preview text plus <code>…</code>.</li>
+<li>Formula protection: text starting with <code>=</code>, <code>+</code>, <code>@</code> or <code>-</code> (leading whitespace allowed) gets a leading apostrophe <code>'</code>; plain numbers, including negative numbers such as <code>-42</code> and <code>-1.5e3</code>, are exempt.</li>
+<li>A single export is capped at 16 MB of text (counted in characters); empty content or an oversized export reports “导出失败，导出内容为空或过大” (export failed; content is empty or too large).</li>
+<li>CSV contains preview values only, without full BLOBs or text beyond the preview length, and is not a database backup. Use SQLite tools when you need complete data or a lossless backup.</li>
+</ul>
+<h3 id="keyboard-shortcuts">Keyboard shortcuts</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl + K</code></td>
+<td>Focus the sidebar search; press <code>Enter</code> to open the first matching table or view</td>
+</tr>
+<tr>
+<td><code>Ctrl + F</code></td>
+<td>Switch to Data and focus the filter box (requires a selected object)</td>
+</tr>
+<tr>
+<td><code>Ctrl + B</code></td>
+<td>Toggle the sidebar</td>
+</tr>
+<tr>
+<td><code>↑</code> <code>↓</code> <code>←</code> <code>→</code></td>
+<td>Move the selected cell in the result grid</td>
+</tr>
+<tr>
+<td><code>Enter</code> / double-click</td>
+<td>Open cell details (when the grid has focus)</td>
+</tr>
+<tr>
+<td><code>Ctrl + C</code></td>
+<td>Copy the selected cell (when focus is not in an input or text area)</td>
+</tr>
+<tr>
+<td><code>Ctrl + E</code></td>
+<td>Export the current page, schema or SQL result as CSV</td>
+</tr>
+<tr>
+<td><code>Ctrl + Enter</code></td>
+<td>Run the query on SQL Query; generate SQL in the AI prompt box</td>
+</tr>
+<tr>
+<td><code>Ctrl + Space</code></td>
+<td>Show SQL completion manually in the SQL editor</td>
+</tr>
+<tr>
+<td><code>↑</code> / <code>↓</code>, <code>Tab</code> / <code>Enter</code>, <code>Esc</code></td>
+<td>Choose, insert and dismiss suggestions</td>
+</tr>
+<tr>
+<td><code>Ctrl + R</code></td>
+<td>Refresh the catalog and current object, keeping an edited SQL draft; if the current object still exists, keep filter, sort and page; if not, fall back to the first object and reset them</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Close suggestions, menus or dialogs; clear the filter or search box when it has focus; leave input focus; otherwise handled by QuickLook</td>
+</tr>
+<tr>
+<td><code>F5</code> / <code>F11</code></td>
+<td>QuickLook reload preview / fullscreen (handled by QuickLook)</td>
+</tr>
+</tbody>
+</table>
+</div><p>Notes:</p>
+<ul>
+<li>The <strong>快捷键</strong> (Shortcuts) button at the bottom of the sidebar shows the in-viewer shortcut list.</li>
+<li>In the SQL editor, <code>Esc</code> first dismisses completion and then leaves editor focus; it does not close the preview at that point.</li>
+<li>When focus is in an input or dialog, <code>Space</code>, <code>Enter</code>, arrow keys and <code>Esc</code> are handled by the viewer first. In the grid, arrow keys move and <code>Enter</code> opens details (<code>Esc</code> still goes to QuickLook and usually closes the preview, and <code>Space</code> does not close it). On buttons, <code>Space</code> and <code>Enter</code> activate the button. Keys not handled by the viewer go to QuickLook (for example, <code>Space</code> / <code>Esc</code> close the preview and arrow keys switch files when focus is not in a control).</li>
+<li>Key adaptation is verified on QuickLook 4.6.0.0: when the host key-dispatcher interface matches, the plugin temporarily takes over conflicting keys according to focus while the preview window is active, and restores the original handlers when the window loses focus or the plugin unloads; it installs no system keyboard hook. If the host interface does not match (another QuickLook version or host), the plugin does not intercept keys and keeps the host's default behavior. <code>F5</code> and <code>F11</code> are always handled by QuickLook.</li>
+</ul>
+<h2 id="session-recovery">Session recovery</h2>
+<h3 id="how-it-is-stored">How it is stored</h3>
+<ul>
+<li>Automatic recovery is on by default. Sessions are keyed by the SHA-256 hash of the database's <strong>full path</strong> (uppercased) and stored as <code>QuickLook.Plugin.SqliteViewer\Sessions\&lt;hash&gt;.bin</code>; databases with the same file name in different folders are independent.</li>
+<li>Session contents are encrypted with Windows DPAPI (current user) and bound to the path hash; another Windows account or computer cannot decrypt them.</li>
+<li>UI changes are sent to the host immediately and the host coalesces disk writes (about 300 ms); the final change is written before the plugin unloads. If writing fails, the <strong>会话</strong> (Session) button shows a failure state and reports “会话保存失败，请检查目录权限” (session save failed; check folder permissions); when the session dialog is open, it shows “无法更新会话，请检查目录权限” (cannot update the session; check folder permissions).</li>
+</ul>
+<h3 id="what-is-saved">What is saved</h3>
+<p>Saved: selected table or view, active tab, filter, sidebar search term, page and page size, sort column and direction, grid scroll position and selected cell, sidebar scroll position and collapsed groups, theme, sidebar collapse state, edited SQL draft with caret/selection, AI question, include-schema toggle, generated SQL and its table.</p>
+<p>Not saved: query results, data rows, model settings, API keys or password input contents. Model settings are stored separately in <code>model.json</code> with the key encrypted by DPAPI.</p>
+<h3 id="restore-behavior">Restore behavior</h3>
+<ul>
+<li>After switching files, closing the preview or restarting QuickLook, reopening the same path restores the session.</li>
+<li>If the original table or view exists, the viewer restores the selected object, filter, sort, page, selected cell and scroll positions. If it no longer exists, the viewer falls back to the first object, keeps an edited SQL draft, and reports “原表已不存在，已保留查询草稿” (the original table no longer exists; the query draft was kept).</li>
+<li>If the session file exceeds 2 MB, cannot be decrypted or is corrupted, the viewer reports “上次会话无法读取，请重新开启恢复” (the previous session could not be read; enable recovery again) and opens with recovery disabled.</li>
+<li>If the database is modified after a session is saved, schema or row-order changes may make the restored row and column positions refer to different records.</li>
+</ul>
+<blockquote>
+<p><strong>Restore safety</strong>: restoring an SQL draft and AI question <strong>never</strong> runs SQL or requests a model; click <strong>运行</strong> or <strong>生成 SQL</strong> manually.</p>
+</blockquote>
+<h3 id="managing-sessions">Managing sessions</h3>
+<p>Click <strong>会话</strong> (Session) at the bottom-left of the sidebar to open session settings for the current file:</p>
+<ul>
+<li><strong>放弃会话</strong> (Discard session): click <strong>放弃会话</strong>, then <strong>确认放弃</strong> (Confirm discard). Clears the file's SQL draft, AI question and browsing position and returns to the initial page; this cannot be undone. If recovery was enabled, later changes are saved again; if it was disabled, it stays disabled.</li>
+<li><strong>关闭并清除</strong> (Disable and clear): uncheck <strong>自动恢复上次会话</strong> (Restore last session automatically) and click <strong>关闭并清除</strong>. This deletes the saved session and stops saving the file in future; the current page stays open.</li>
+<li><strong>开启恢复</strong> (Enable recovery): check <strong>自动恢复上次会话</strong> again and click <strong>开启恢复</strong>. This immediately saves the current state and re-enables recovery.</li>
+</ul>
+<p>Moving or renaming a database changes its path hash, so the old session is not restored. To replace a database at the same path, discard the old session first.</p>
+<h2 id="ai-assistant-sql-generation-with-local-and-cloud-models">AI assistant: SQL generation with local and cloud models</h2>
+<p>The AI assistant is optional and only generates read-only SQL from natural-language questions. Without a model, browsing, filtering, sorting, schema viewing, SQL queries and completion all work normally.</p>
+<h3 id="opening-and-setup">Opening and setup</h3>
+<ol>
+<li>Select a table or view in the sidebar.</li>
+<li>Open <strong>SQL 查询</strong> (SQL Query) and click <strong>AI 助手</strong> (AI Assistant).</li>
+<li>On first use, <strong>模型设置</strong> (Model Settings) appears: choose a platform and API format, enter the endpoint and model name (some platforms also need an API key), then click <strong>保存</strong> (Save).</li>
+<li>After saving, the question screen opens. Click <strong>模型设置</strong> at any time to edit settings, or <strong>清除设置</strong> (Clear settings; click <strong>确认清除</strong> / Confirm clear again) to delete the configuration and key.</li>
+</ol>
+<h3 id="preset-platforms-and-api-formats">Preset platforms and API formats</h3>
+<p>Eleven platform presets are built in: Ollama, LM Studio, OpenAI, Claude, Gemini, DeepSeek, 通义千问 (Qwen), 智谱 GLM (Zhipu GLM), Kimi, 硅基流动 (SiliconFlow) and 自定义 (Custom). Choosing a preset fills in the API format, endpoint and preset model name; some presets leave the model name empty, so enter or adjust a model available to your account.</p>
+<p>Five API formats are supported:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>UI option</th>
+<th>Internal format</th>
+<th>Request path (appended to endpoint)</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ollama</td>
+<td><code>ollama</code></td>
+<td><code>/api/chat</code>; model list <code>/api/tags</code>; download <code>/api/pull</code></td>
+<td>Local Ollama, loopback only</td>
+</tr>
+<tr>
+<td>OpenAI Chat Completions</td>
+<td><code>chat</code></td>
+<td><code>/chat/completions</code></td>
+<td>LM Studio, OpenAI-compatible services, DeepSeek, Qwen, Zhipu GLM, Kimi, SiliconFlow, custom</td>
+</tr>
+<tr>
+<td>OpenAI Responses</td>
+<td><code>responses</code></td>
+<td><code>/responses</code></td>
+<td>OpenAI Responses API</td>
+</tr>
+<tr>
+<td>Anthropic Messages</td>
+<td><code>claude</code></td>
+<td><code>/messages</code></td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>Gemini GenerateContent</td>
+<td><code>gemini</code></td>
+<td><code>/models/{model}:generateContent</code></td>
+<td>Gemini</td>
+</tr>
+</tbody>
+</table>
+</div><ul>
+<li>Enter an absolute endpoint, usually including the version path, for example <code>https://api.openai.com/v1</code>. For test, generation and model-list requests, if the endpoint already ends with the request path, the plugin does not append it again; Ollama model downloads always use the endpoint plus <code>/api/pull</code>.</li>
+<li>Remote services must use HTTPS; HTTP is allowed only for loopback addresses (<code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>).</li>
+<li>Endpoints cannot contain user info, query parameters or fragments; the endpoint input is limited to 2048 characters.</li>
+<li>The Ollama format supports loopback addresses only. LM Studio and other local OpenAI-compatible services can use the Chat Completions format with an <code>http://127.0.0.1:...</code> endpoint.</li>
+</ul>
+<h3 id="local-models">Local models</h3>
+<ul>
+<li>To use Ollama, install and start <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama</a> first; the plugin does not bundle Ollama. The default endpoint is <code>http://127.0.0.1:11434</code>.</li>
+<li>With the Ollama format selected, <strong>读取本机模型</strong> (Load local models) calls Ollama's <code>/api/tags</code> and fills the model list; if no models are installed, it reports “本机尚未安装模型” (no local models installed).</li>
+<li>With the Ollama format selected, <strong>下载 Qwen2.5 Coder 1.5B（约 1 GB）</strong> (Download Qwen2.5 Coder 1.5B, about 1 GB) downloads <code>qwen2.5-coder:1.5b</code> through Ollama's <code>/api/pull</code>. The first download needs internet access and about 1 GB of disk space; keep the preview window open, cancel at any time, and allow up to 45 minutes. Click <strong>保存</strong> after the download to use it.</li>
+<li>For LM Studio and other local OpenAI-compatible servers, choose the LM Studio preset or Custom, select OpenAI Chat Completions, enter a local endpoint such as <code>http://127.0.0.1:1234/v1</code>, and enter a model loaded in the server. Local services can leave the API key empty.</li>
+<li>Local models can work offline, but the Ollama / LM Studio service must remain running.</li>
+</ul>
+<h3 id="cloud-services">Cloud services</h3>
+<ul>
+<li>Choose a platform preset, or <strong>自定义</strong> (Custom) with an explicit API format; adjust the model name to one your account can access.</li>
+<li>Remote services require an API key (unless a matching saved key already exists). Keys are limited to 8192 characters and cannot contain line breaks.</li>
+<li>Keys are encrypted with Windows DPAPI for the current user and stored in <code>model.json</code>; they are never stored in plain text and never appear in settings responses, sessions or error messages.</li>
+<li>A key is bound to the <strong>API format + endpoint</strong>. Changing either one means the old key is not sent to the new address and you must enter it again. The key field is cleared, and its placeholder explains whether a key is already saved.</li>
+<li>When a key is present, authentication headers follow the API format: Anthropic uses <code>x-api-key</code> and <code>anthropic-version: 2023-06-01</code>, Gemini uses <code>x-goog-api-key</code>, and other formats that need a key use <code>Authorization: Bearer</code>; Ollama sends no key.</li>
+<li>Test, generation and model-list requests use the system proxy (loopback requests bypass it), do not follow redirects and do not store cookies; responses are capped at 1 MB. Ollama downloads also do not follow redirects, store cookies or use a proxy. Redirect responses fail with their HTTP status code, so a key is never forwarded to another host.</li>
+<li><strong>测试连接</strong> (Test connection) sends a fixed request asking the model to return <code>SELECT 1</code>. It does not save settings but may incur API fees. If no new key is entered for a remote test, the saved key is reused only when the endpoint and format match the saved configuration.</li>
+<li><strong>保存</strong> replaces the current configuration (one active profile); <strong>清除设置</strong> deletes the configuration and key.</li>
+<li>Test and generation requests time out after 3 minutes and can be cancelled; on timeout the viewer reports “请求超时，请稍后重试” (request timed out; try again later).</li>
+</ul>
+<h3 id="generating-and-running-sql">Generating and running SQL</h3>
+<ul>
+<li>Enter a question (1 to 4,000 characters) and click <strong>生成 SQL</strong> (Generate SQL) or press <code>Ctrl + Enter</code>.</li>
+<li><strong>附带结构</strong> (Include schema) is checked by default: it sends the selected table or view name, column names, declared types and primary key positions (JSON, at most 32,000 characters after serialization). It does not include data rows, default values, not-null flags, file paths or editor contents. If the schema is too large, the viewer asks you to uncheck it and describe the needed fields in the question.</li>
+<li>Unchecking <strong>附带结构</strong> sends only the question; if no table or view is selected, the checkbox is hidden and only the question is sent.</li>
+<li>Model output is validated: it must be a single read-only <code>SELECT</code> or <code>WITH</code> query. The plugin strips a wrapping <code>&lt;think&gt;...&lt;/think&gt;</code> block and Markdown code fences, then checks statement type and length.</li>
+<li>The generated SQL appears in the preview and is never executed automatically. Clicking <strong>填入编辑器</strong> (Insert into editor) closes the assistant, replaces the current editor contents with the generated SQL and focuses the editor; press <code>Ctrl + Enter</code> to run it manually.</li>
+<li>Failures show the specific reason (authentication failure, missing endpoint or model, rate limit, HTTP status, connection failure, response format error, etc.); adjust settings and retry.</li>
+</ul>
+<blockquote>
+<p><strong>Privacy note</strong>: make sure the endpoint is trustworthy and avoid pasting sensitive data into questions. With schema included, table names, column names, types and primary key positions leave the machine for the configured service (except for local models).</p>
+</blockquote>
+<h2 id="read-only-and-privacy">Read-only and privacy</h2>
+<h3 id="read-only-guarantees">Read-only guarantees</h3>
+<ul>
+<li>Each request uses its own read-only connection (<code>ReadOnly=true</code>, <code>FailIfMissing=true</code>, <code>Pooling=false</code>) and releases it afterwards; closing the preview does not keep the database file occupied.</li>
+<li>Connection setup runs <code>PRAGMA query_only=ON; PRAGMA trusted_schema=OFF; BEGIN;</code> and keeps the transaction uncommitted for the whole request.</li>
+<li>Table names are validated against the catalog and double-quoted; filter values are parameterized; sorting accepts only a column index. Neither filtering nor sorting interpolates user input into SQL.</li>
+<li>Read-only SQL is constrained by an SQLite authorizer callback: only read, <code>SELECT</code> and recursive CTE operations are allowed; writes, DDL, <code>PRAGMA</code> statements, <code>ATTACH</code>, <code>load_extension</code> and similar actions are denied. Ordinary functions are allowed; <code>load_extension</code> is explicitly denied.</li>
+<li>Extension loading is disabled on the connection (<code>NoLoadExtension</code>, <code>NoExtensionFunctions</code>), and <code>SQLITE_LIMIT_ATTACHED=0</code> prevents attaching other databases; a single value is limited to 64 MB.</li>
+<li>SQL text is validated before execution: only a single <code>SELECT</code> or <code>WITH</code> is allowed; <code>WITH ... DELETE/UPDATE/INSERT/REPLACE INTO</code>, multiple statements, NUL and overlong text are rejected.</li>
+<li>Automated tests compare the database file's SHA-256 before and after operations to confirm the bytes are unchanged; they also cover literal filtering, sorting, paging, cancellation and rejection of writes.</li>
+</ul>
+<h3 id="data-and-network">Data and network</h3>
+<ul>
+<li>The plugin offers no write operations, does not modify the database file and does not write query results or data rows into its data folder.</li>
+<li>The preview page loads only the HTML, CSS and JavaScript embedded in the DLL; a Content Security Policy (<code>default-src 'none'</code>) blocks external scripts, styles and network requests; page code does not use <code>localStorage</code>, cookies or IndexedDB.</li>
+<li>WebView2 disables host objects, the default context menu, browser accelerator keys, developer tools, the status bar, autofill and password autosave; new windows and downloads are blocked; navigation is limited to the embedded page; resource requests are answered only from embedded files.</li>
+<li>Apart from AI requests the user configures and triggers, the plugin makes no network requests. Completion, filtering, sorting, SQL queries, CSV export and session recovery all run locally.</li>
+<li>Session files are encrypted with DPAPI for the current user; model keys are encrypted with DPAPI for the current user and bound to the API format and endpoint; neither sessions nor settings responses contain plaintext keys.</li>
+<li>The plugin itself does not log query contents or keys; its own writes are limited to model settings, session files, CSV files the user chooses to export and WebView2 user data.</li>
+<li>Read-only does not mean redacted: the viewer can read every table and view in the database, and once the AI assistant is enabled, questions and optional schema are sent to the chosen service. Decide whether to use cloud models based on data sensitivity.</li>
+</ul>
+<h2 id="preview-limits">Preview limits</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limit or behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL length</td>
+<td>1 to 65,536 characters, single read-only <code>SELECT</code> / <code>WITH</code></td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>Up to 256 characters; literal match, ASCII case-insensitive, BLOB values not searched; full table scan</td>
+</tr>
+<tr>
+<td>Read timeout</td>
+<td>12 seconds (catalog, schema, data pages, SQL queries); interrupts and reports on timeout</td>
+</tr>
+<tr>
+<td>Page size</td>
+<td>25 / 50 / 100 (default) / 200; reduced automatically for many columns to stay within 24,000 cells</td>
+</tr>
+<tr>
+<td>Cells per request</td>
+<td>Up to 24,000 (shared by data pages and SQL queries)</td>
+</tr>
+<tr>
+<td>SQL result rows</td>
+<td>Up to 1,000 rows and 24,000 cells; marked as truncated when exceeded</td>
+</tr>
+<tr>
+<td>Long text preview</td>
+<td>Up to 32,768 UTF-16 code units without splitting surrogate pairs; details mark “已截断” (truncated)</td>
+</tr>
+<tr>
+<td>Total result text</td>
+<td>Up to 2 Mi (2,097,152) UTF-16 code units (text values only); otherwise asks you to narrow the query or reduce rows per page</td>
+</tr>
+<tr>
+<td>BLOB</td>
+<td>Size only, no content; CSV exports <code>BLOB · size</code></td>
+</tr>
+<tr>
+<td>CSV export</td>
+<td>16 MB of text (counted in characters); preview values only</td>
+</tr>
+<tr>
+<td>AI question</td>
+<td>1 to 4,000 characters</td>
+</tr>
+<tr>
+<td>Included schema</td>
+<td>At most 32,000 characters after serialization</td>
+</tr>
+<tr>
+<td>Session state</td>
+<td>Write limit 1 MB; files over 2 MB are treated as unavailable</td>
+</tr>
+<tr>
+<td>Model settings</td>
+<td>Endpoint input up to 2048 characters; model name up to 180 characters, API key up to 8192 characters</td>
+</tr>
+<tr>
+<td>AI requests</td>
+<td>Test/generation up to 3 minutes; Ollama model download up to 45 minutes; test/generation/model-list responses up to 1 MB</td>
+</tr>
+<tr>
+<td>Attached databases</td>
+<td><code>main</code> only; <code>ATTACH</code> disabled; single value limited to 64 MB</td>
+</tr>
+</tbody>
+</table>
+</div><p>Notes:</p>
+<blockquote>
+<p><strong>Performance note</strong>: filtering and sorting may scan the full table; operations on large tables can be slow and time out after 12 seconds.</p>
+</blockquote>
+<ul>
+<li>Data pages are queried again on every page change; refresh (<code>Ctrl + R</code>) rereads the catalog and current object: if the current object still exists, filter, sort and page are kept and the current object is reloaded; if it no longer exists, the viewer falls back to the first object and resets them.</li>
+<li>Schema and SQL Query are not paginated; SQL results are loaded all at once and are limited by the row, cell and total-text limits above.</li>
+<li>Another program may write to the database while it is being previewed; if the schema or row order changed, row and column positions restored from a session may refer to different records.</li>
+</ul>
+<h2 id="data-locations">Data locations</h2>
+<p>QuickLook determines the data root through <code>SettingHelper.LocalDataPath</code> in <code>QuickLook.Common</code>:</p>
+<ul>
+<li><strong>Installed QuickLook</strong>: <code>%APPDATA%\pooi.moe\QuickLook\</code> (that is, <code>C:\Users\&lt;user&gt;\AppData\Roaming\pooi.moe\QuickLook\</code>).</li>
+<li><strong>Portable QuickLook</strong>: when <code>portable.lock</code> exists in the QuickLook program folder, <code>&lt;QuickLook program folder&gt;\UserData\</code>.</li>
+</ul>
+<p>Plugin-related paths:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Installed</th>
+<th>Portable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plugin data folder</td>
+<td><code>%APPDATA%\pooi.moe\QuickLook\QuickLook.Plugin.SqliteViewer\</code></td>
+<td><code>&lt;QuickLook program folder&gt;\UserData\QuickLook.Plugin.SqliteViewer\</code></td>
+</tr>
+<tr>
+<td>Model settings and key</td>
+<td><code>...\QuickLook.Plugin.SqliteViewer\model.json</code></td>
+<td><code>...\UserData\QuickLook.Plugin.SqliteViewer\model.json</code></td>
+</tr>
+<tr>
+<td>Session files</td>
+<td><code>...\QuickLook.Plugin.SqliteViewer\Sessions\&lt;SHA-256&gt;.bin</code></td>
+<td><code>...\UserData\QuickLook.Plugin.SqliteViewer\Sessions\&lt;SHA-256&gt;.bin</code></td>
+</tr>
+<tr>
+<td>WebView2 user data</td>
+<td><code>%APPDATA%\pooi.moe\QuickLook\WebView2_SqliteViewer\</code></td>
+<td><code>&lt;QuickLook program folder&gt;\UserData\WebView2_SqliteViewer\</code></td>
+</tr>
+</tbody>
+</table>
+</div><ul>
+<li><code>model.json</code> stores the current model configuration (platform, format, endpoint, model name) and the DPAPI-encrypted key; the key is never plaintext.</li>
+<li><code>Sessions\&lt;SHA-256&gt;.bin</code> stores the DPAPI-encrypted session for that database; the hash is computed from the uppercased full database path and does not contain the plaintext path.</li>
+<li><code>WebView2_SqliteViewer\</code> is the WebView2 user data folder, created and managed by the runtime.</li>
+<li>Use <strong>清除设置</strong>, <strong>放弃会话</strong> or <strong>关闭并清除</strong> in the UI to clear the corresponding data; after closing QuickLook you can also delete the plugin data folders manually. Deleting <code>WebView2_SqliteViewer</code> recreates it on the next preview.</li>
+</ul>
+<h2 id="faq-and-troubleshooting">FAQ and troubleshooting</h2>
+<h3 id="pressing-space-does-not-preview-the-file">Pressing Space does not preview the file?</h3>
+<ul>
+<li>Confirm the extension is <code>.db</code>, <code>.db3</code>, <code>.sqlite</code> or <code>.sqlite3</code> (case-insensitive) and the first 16 bytes are <code>SQLite format 3\0</code>. Empty files, encrypted SQLite files and renamed non-SQLite files are not previewed.</li>
+<li>Confirm QuickLook is running, the plugin is installed and QuickLook has been restarted.</li>
+<li>If the viewer reports “缺少 Microsoft Edge WebView2 运行时” (Microsoft Edge WebView2 Runtime is missing), install the <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">WebView2 Runtime</a> and reopen the file.</li>
+<li>If the viewer reports “无法启动 SQLite 预览” (cannot start SQLite preview) or “无法加载 SQLite，请重新安装插件” (cannot load SQLite; reinstall the plugin), reinstall the plugin package; if it persists, check whether security software is blocking <code>SQLite.Interop.dll</code>.</li>
+</ul>
+<h3 id="blank-preview-无法加载预览页面-or-预览已停止">Blank preview, “无法加载预览页面” or “预览已停止”?</h3>
+<ul>
+<li>Close the preview and reopen it; if it still fails, restart QuickLook.</li>
+<li>Make sure the WebView2 Runtime is complete and not disabled by policy; restricted environments or a damaged WebView2 profile can prevent loading.</li>
+<li>The plugin loads only the page embedded in its DLL; it does not download the UI from the network.</li>
+</ul>
+<h3 id="无法读取数据库文件可能已加密或损坏-or-数据库正忙">“无法读取数据库，文件可能已加密或损坏” or “数据库正忙”?</h3>
+<ul>
+<li>“无法读取数据库，文件可能已加密或损坏” usually means the file has a valid header but its contents are corrupted or cannot be parsed; typical encrypted databases (such as SQLCipher) have a different header and usually do not reach the preview stage at all (they fail the header check). The file may also have been modified incompatibly by another program while open; confirm SQLite can open it normally.</li>
+<li>“数据库正忙，请稍后重试” (database is busy; try again later) means another connection holds a lock; retry later or close the program using the database.</li>
+<li>“无法打开文件，请检查路径和读取权限” (cannot open the file; check the path and read permission) means the plugin lacks read access or the file no longer exists.</li>
+</ul>
+<h3 id="why-is-my-sql-rejected">Why is my SQL rejected?</h3>
+<ul>
+<li>Only <strong>one</strong> read-only <code>SELECT</code> or <code>WITH</code> query is supported; <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>REPLACE</code>, DDL, <code>PRAGMA</code> statements, <code>ATTACH</code>, <code>load_extension</code> and multiple statements (including <code>WITH ... DELETE</code>) are not supported.</li>
+<li>SQL must be 1 to 65,536 characters long; semicolons inside comments and quoted text are not treated as multiple statements.</li>
+<li>SQL can access only objects in the main database (<code>main</code>); attached databases are not available.</li>
+<li>Read-only SQL can still fail because of timeouts, oversized results or database schema issues; check the error in the result area and use <strong>重试</strong> (Retry).</li>
+</ul>
+<h3 id="query-timed-out-result-too-large-or-page-too-large">Query timed out, result too large or page too large?</h3>
+<ul>
+<li>A single read times out after 12 seconds; narrow the query, add <code>WHERE</code> or <code>LIMIT</code>, or reduce aggregation/recursion depth.</li>
+<li>SQL results are limited to 1,000 rows and 24,000 cells, and total result text is limited to 2 Mi UTF-16 code units. For data pages, reduce rows per page; for SQL queries, select fewer fields or use <code>LIMIT</code> to read in batches.</li>
+<li>If the current data page has too much text, click <strong>每页显示 N 行</strong> to halve the page size, or choose a smaller page size / fewer fields.</li>
+<li>Cancelling a running query interrupts the read; if the page shows “已取消” (cancelled), click <strong>重试</strong> (Retry).</li>
+</ul>
+<h3 id="why-does-the-filter-not-match-a-record">Why does the filter not match a record?</h3>
+<ul>
+<li>The filter applies to all records of the current table or view and matches literal substrings; <code>%</code> and <code>_</code> are not wildcards.</li>
+<li>Only ASCII letters are case-insensitive; BLOB values are not searched and NULL is not matched by a non-empty filter.</li>
+<li>If you are on Schema or SQL Query, <code>Ctrl + F</code> switches to Data and focuses the filter.</li>
+<li>Use a SQL query for complex conditions (numeric comparisons, dates, <code>LIKE</code>, multiple columns, etc.).</li>
+</ul>
+<h3 id="are-filtering-sorting-and-paging-preserved-after-refresh">Are filtering, sorting and paging preserved after refresh?</h3>
+<ul>
+<li>If the current table or view still exists, <code>Ctrl + R</code> keeps the filter, sort, page and page size, rereads the catalog and refreshes the current object; the Data tab queries again with the preserved filter, sort and page. An edited SQL draft is also kept. If the previous sort column no longer exists, sorting is cleared. A page beyond the new result range is clamped to a valid page.</li>
+<li>If the current object was deleted or renamed, refresh falls back to the first object, clears the filter, removes sorting and resets the page to 1; an edited SQL draft is still kept.</li>
+<li>Refresh rereads the database file; if the database changed while previewed, current page content or positions restored in a later session may be affected.</li>
+</ul>
+<h3 id="csv-has-garbled-text-empty-values-or-incomplete-data">CSV has garbled text, empty values or incomplete data?</h3>
+<ul>
+<li>CSV is UTF-8 with a BOM; if your spreadsheet still shows garbled text, import it as UTF-8.</li>
+<li>NULL and empty strings both export as empty fields; BLOBs export only their size, long text exports only the truncated preview, and exports over 16 MB are rejected.</li>
+<li>Text starting with <code>=</code>, <code>+</code>, <code>@</code> or <code>-</code> gets a leading apostrophe so spreadsheets do not evaluate it as a formula; plain numbers, including negative numbers, are unaffected.</li>
+<li>The Data tab exports only the current page; for more rows, use SQL queries in batches or SQLite tools. CSV is not a database backup.</li>
+</ul>
+<h3 id="why-was-my-session-not-restored">Why was my session not restored?</h3>
+<ul>
+<li>Sessions are keyed by the full database path hash; they are not restored after moving or renaming the file or switching to another Windows account or computer.</li>
+<li>Make sure the file was not disabled by <strong>关闭并清除</strong>; open <strong>会话</strong>, check <strong>自动恢复上次会话</strong> and click <strong>开启恢复</strong>.</li>
+<li>If the original table or view was removed, the viewer falls back to the first object and keeps an edited SQL draft.</li>
+<li>If the viewer reports “上次会话无法读取，请重新开启恢复”, the session file is corrupted, cannot be decrypted or exceeds 2 MB; enabling recovery again overwrites the old session.</li>
+<li>Restore never runs SQL or requests a model automatically; click <strong>运行</strong> or <strong>生成 SQL</strong> manually.</li>
+<li>If saving fails, check write permission on <code>%APPDATA%\pooi.moe\QuickLook\QuickLook.Plugin.SqliteViewer\Sessions\</code> (or the portable equivalent).</li>
+</ul>
+<h3 id="ai-assistant-fails-to-connect-or-generate">AI assistant fails to connect or generate?</h3>
+<ul>
+<li>Check that the endpoint includes the correct version path (for example <code>https://api.openai.com/v1</code>) and that remote endpoints use HTTPS; only loopback addresses can use HTTP.</li>
+<li>For Ollama, confirm local Ollama is running on the right port (default <code>http://127.0.0.1:11434</code>) and the model is downloaded; the Ollama format supports loopback addresses only.</li>
+<li>Check that the model name is available to your account/service: <code>401/403</code> means authentication failed, <code>404</code> means the endpoint or model was not found, <code>429</code> means quota or rate limits, and redirects such as <code>302</code> are rejected.</li>
+<li>Changing the API format or endpoint requires re-entering the API key; the old key is not sent to a new address.</li>
+<li><strong>测试连接</strong> asks the model to return <code>SELECT 1</code> and may incur fees; tests and generation wait up to 3 minutes and can be cancelled.</li>
+<li>If a model download fails, confirm Ollama is running and network/disk space are sufficient (about 1 GB); keep the preview window open, up to 45 minutes.</li>
+</ul>
+<h3 id="shortcuts-do-not-work-as-expected">Shortcuts do not work as expected?</h3>
+<ul>
+<li>When QuickLook's key-dispatcher interface matches (verified on QuickLook 4.6.0.0), the viewer handles conflicting keys by focus: inputs and dialogs keep typing and navigation; the grid uses arrow keys to move and <code>Enter</code> for details; buttons use <code>Space</code> / <code>Enter</code>. Keys not handled by the viewer go to QuickLook (for example <code>Space</code> / <code>Esc</code> close the preview and arrow keys switch files); when the grid has focus, <code>Esc</code> usually still closes the preview.</li>
+<li><code>F5</code> and <code>F11</code> are always handled by QuickLook (reload preview, fullscreen) and are not intercepted by the viewer.</li>
+<li>In the SQL editor, <code>Esc</code> first dismisses completion and then leaves editor focus; it does not close the preview at that point.</li>
+<li>With another QuickLook version or a host whose key dispatcher interface does not match, the plugin does not intercept keys and keeps QuickLook's default shortcuts; use the toolbar buttons instead.</li>
+<li>Click <strong>快捷键</strong> at the bottom of the sidebar to see the in-viewer shortcut list.</li>
+</ul>
+<h3 id="can-the-interface-be-switched-to-english">Can the interface be switched to English?</h3>
+<p>The viewer interface is Simplified Chinese only; there is no language switch. This English guide describes the labels as they appear.</p>
+<h3 id="how-do-i-clear-plugin-data">How do I clear plugin data?</h3>
+<ul>
+<li>In <strong>模型设置</strong>, click <strong>清除设置</strong> and then <strong>确认清除</strong> to delete the model configuration and key.</li>
+<li>In <strong>会话</strong>, use <strong>放弃会话</strong> or <strong>关闭并清除</strong> to clear sessions.</li>
+<li>After closing QuickLook, you can manually delete the <code>QuickLook.Plugin.SqliteViewer</code> and <code>WebView2_SqliteViewer</code> folders.</li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Repository</th>
+<th>Online docs (GitHub Pages)</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chinese landing page</td>
+<td><a href="/QuickLook.Plugin.SqliteViewer/">README.md</a></td>
+<td><a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/" target="_blank" rel="noopener noreferrer">Online</a></td>
+<td>Project overview, features, quick install, shortcuts and selected FAQ</td>
+</tr>
+<tr>
+<td>Full Chinese manual</td>
+<td><a href="/QuickLook.Plugin.SqliteViewer/zh/">README_CN.md</a></td>
+<td><a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/zh/" target="_blank" rel="noopener noreferrer">Online</a></td>
+<td>Complete Chinese guide</td>
+</tr>
+<tr>
+<td>English manual (this page)</td>
+<td><a href="/QuickLook.Plugin.SqliteViewer/en/">README_EN.md</a></td>
+<td><a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/en/" target="_blank" rel="noopener noreferrer">Online</a></td>
+<td>Complete English guide (interface in Simplified Chinese)</td>
+</tr>
+<tr>
+<td>Developer guide</td>
+<td><a href="/QuickLook.Plugin.SqliteViewer/dev/">DEV_GUIDE.md</a></td>
+<td><a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/" target="_blank" rel="noopener noreferrer">Online</a></td>
+<td>Build, packaging and verification (currently in Chinese)</td>
+</tr>
+<tr>
+<td>MIT License</td>
+<td><a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">LICENSE.txt</a></td>
+<td>—</td>
+<td>Full license text</td>
+</tr>
+<tr>
+<td>Releases</td>
+<td><a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a></td>
+<td>—</td>
+<td>Latest <code>.qlplugin</code> and release notes</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="build-and-verification">Build and verification</h2>
+<p>See <a href="/QuickLook.Plugin.SqliteViewer/dev/">DEV_GUIDE.md</a> for development and verification steps (currently written in Chinese). Summary:</p>
+<ul>
+<li>Requirements: Windows, .NET SDK, .NET Framework 4.6.2 Developer Pack and Windows PowerShell 5.1; fetch <code>QuickLook.Common</code> with <code>git submodule update --init --recursive</code>.</li>
+<li>Build: <code>dotnet build QuickLook.Plugin.SqliteViewer.csproj -c Release</code>; a Release build creates <code>dist/QuickLook.Plugin.SqliteViewer-&lt;version&gt;.qlplugin</code> automatically (the version is defined in the project file and is not fixed here).</li>
+<li>Database tests: <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database.ps1</code>, covering file detection, embedded resources, catalog, paging, filtering, sorting, read-only SQL, cancellation and the file hash check.</li>
+<li>UI and compatibility regression: <code>tests/keys.ps1</code>, <code>tests/viewer.cjs</code>, <code>tests/session.cjs</code> and <code>tests/assistant.cjs</code> cover key adaptation, UI flows, session recovery and AI formats; see <a href="/QuickLook.Plugin.SqliteViewer/dev/">DEV_GUIDE.md</a> for details.</li>
+<li>CI and online docs: the repository includes <code>Continuous Integration</code>, <code>Build and Release</code>, <code>CodeQL Security Analysis</code>, <code>Deploy GitHub Pages</code> and <code>Validate Workflows</code> workflows; CI builds on Windows and runs the database tests, pushes to <code>main</code> create development pre-releases, and version tags create GitHub Releases. The online documentation is generated by <code>Scripts/build-site.py</code> from the three READMEs and <code>DEV_GUIDE.md</code> into <code>docs/</code>, and deployed to GitHub Pages by <code>.github/workflows/pages.yml</code>.</li>
+</ul>
+<h2 id="feedback-and-contributing">Feedback and contributing</h2>
+<ul>
+<li><strong>Issues and ideas</strong>: report bugs or request features via <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Include your Windows version, QuickLook version, plugin version (see <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a>) and reproduction steps.</li>
+<li><strong>New releases</strong>: download the latest <code>.qlplugin</code> from <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a>; releases are the source of truth for versions and changes.</li>
+<li><strong>QuickLook host</strong>: for QuickLook itself, see <a href="https://github.com/QL-Win/QuickLook" target="_blank" rel="noopener noreferrer">QL-Win/QuickLook</a>.</li>
+<li><strong>Pull requests</strong>: submit improvements via <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/pulls" target="_blank" rel="noopener noreferrer">Pull Requests</a>; read <a href="/QuickLook.Plugin.SqliteViewer/dev/">DEV_GUIDE.md</a> (<a href="https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/dev/" target="_blank" rel="noopener noreferrer">online</a>) before submitting and run the relevant tests; UI and key regression steps are documented there.</li>
+<li><strong>Privacy</strong>: do not post API keys, model credentials or sensitive database contents in issues, discussions or screenshots.</li>
+</ul>
+<h2 id="license-and-acknowledgments">License and acknowledgments</h2>
+<p>Released under the <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT License</a>; copyright notice: Copyright (c) 2018 Paddy Xu.</p>
+<p>Acknowledgments:</p>
+<ul>
+<li><a href="https://github.com/QL-Win/QuickLook" target="_blank" rel="noopener noreferrer">QuickLook</a> and QuickLook.Common (QL-Win Contributors): host application and shared plugin library.</li>
+<li><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft Edge WebView2</a>: embedded viewer runtime.</li>
+<li><a href="https://system.data.sqlite.org/" target="_blank" rel="noopener noreferrer">System.Data.SQLite</a> and SQLite: database access and read-only queries.</li>
+<li><a href="https://www.newtonsoft.com/json" target="_blank" rel="noopener noreferrer">Newtonsoft.Json</a>: JSON serialization between host and page.</li>
+<li>The original plugin author and all contributors.</li>
+</ul>
+<p>Third-party components bundled in the package remain under their respective licenses.</p>
+      </article>
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>QuickLook.Plugin.SqliteViewer</strong>
+        <p>Read-only SQLite viewer for QuickLook on Windows</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/QuickLook.Plugin.SqliteViewer/">Home</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/zh/">中文文档</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/en/">English Guide</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/dev/">Dev Guide</a>
+        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/evangwt/QuickLook.Plugin.SqliteViewer/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="/QuickLook.Plugin.SqliteViewer/LICENSE.txt">MIT License</a>
+      </nav>
+      <p class="footer-meta">MIT License · Copyright (c) 2018 Paddy Xu · Version 0.6.0 · Generated from the repository READMEs</p>
+    </div>
+  </footer>
+  <script src="/QuickLook.Plugin.SqliteViewer/assets/site.js" defer></script>
+</body>
+</html>

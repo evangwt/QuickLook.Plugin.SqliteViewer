@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# LLM-friendly documentation: https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/llms.txt
+Sitemap: https://evangwt.github.io/QuickLook.Plugin.SqliteViewer/sitemap.xml
